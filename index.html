@@ -1,5 +1,4362 @@
 <!DOCTYPE html>
+<html lang="en"><!DOCTYPE html>
 <html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Next SI - AI Intelligence Platform | Smart AI Chatbot</title>
+
+<meta name="description" content="Next SI is a free AI intelligence platform for smart conversations, coding help, maths, science, education and AI technology.">
+
+<meta name="keywords" content="Next SI, AI Chatbot, AI Assistant, Free AI Tools, Coding Help, AI Technology">
+
+<meta name="author" content="Next SI">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://next-si.pages.dev/">
+
+<meta property="og:title" content="Next SI - AI Intelligence Platform">
+
+<meta property="og:description" content="Explore smart AI conversations, coding help and AI technology with Next SI.">
+
+<meta property="og:url" content="https://next-si.pages.dev/">
+
+<meta property="og:type" content="website">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080f20;
+  color: white;
+}
+
+header {
+  background: #111d35;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid #168bff;
+}
+
+header h1 {
+  color: #28baff;
+  font-size: 32px;
+}
+
+header p {
+  color: #b8c9e5;
+}
+
+.container {
+  display: flex;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+#chatDashboard.chat-active {
+  display: flex !important;
+  flex-direction: row !important;
+  width: 100% !important;
+  height: 100vh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+#chatDashboard.chat-active .main {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+#chatDashboard.chat-active .chatbox {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Premium Sidebar Design */
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: linear-gradient(160deg, #0b1120, #142746, #172f55);
+  padding: 24px 16px;
+  box-sizing: border-box;
+  border-right: 1px solid rgba(100, 160, 255, 0.18);
+  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Sidebar Buttons */
+
+.sidebar button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 10px 0;
+  padding: 14px 15px;
+
+  background: rgba(255, 255, 255, 0.05);
+  color: #e5edff;
+
+  border: 1px solid rgba(120, 160, 255, 0.13);
+  border-radius: 12px;
+
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+
+.sidebar button:hover {
+  background: linear-gradient(100deg, #2563eb, #7048e8);
+  border-color: #5594ff;
+  color: white;
+
+  transform: translateX(5px);
+  box-shadow: 0 5px 18px rgba(37, 99, 235, 0.3);
+}
+
+/* Active Button */
+
+.sidebar button:active {
+  transform: scale(0.97);
+}
+
+/* Mobile Responsive */
+
+  .sidebar button {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+}
+.main {
+  display: flex;
+  flex-direction: column;
+ flex: 1 1 0;
+  width: 100%;
+  height: 100vh;
+  min-width: 0;
+  min-height: 0;
+  padding: 65px 25px 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.welcome {
+  background: linear-gradient(120deg,#102a55,#123b70);
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid #168bff;
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  color: #37c5ff;
+}
+
+.chatbox {
+  background: linear-gradient(145deg, #101a30, #172747);
+  border: 1px solid rgba(22, 139, 255, 0.5);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  box-sizing: border-box;
+}
+#chatDashboard .chatbox {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#chatDashboard .input-area {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+.chatbox h2 {
+  color: #ffffff;
+  font-size: 23px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  padding-bottom: 12px;
+}
+
+#chatDashboard #messages {
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+#chatDashboard .input-area {
+  flex: 0 0 auto !important;
+  margin-top: auto !important;
+}
+.message {
+  white-space: pre-wrap;
+  padding: 14px 18px;
+  border-radius: 16px;
+  margin: 14px 0;
+  max-width: 85%;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.bot {
+  background: #f1f3f5;
+  color: #202124;
+  border: 1px solid #e2e5e9;
+  border-top-left-radius: 4px;
+}
+
+.user {
+  background: #dceafe;
+  color: #12345a;
+  margin-left: auto;
+  border-top-right-radius: 4px;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 8px;
+  background: #f5f6f8;
+  border: 1px solid #dce1e8;
+  border-radius: 16px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #202124;
+  font-size: 15px;
+}
+.action {
+  padding: 13px 17px;
+  background: #087fe0;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.clear {
+  background: #263c5b;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #91a8ca;
+}
+
+@media(max-width:650px) {
+  .container {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+  }
+
+  .sidebar button {
+    min-width: 125px;
+    margin: 0;
+  }
+
+  .main {
+    padding: 12px;
+  }
+
+  .input-area {
+    flex-wrap: wrap;
+  }
+
+  #messages {
+    height: 300px;
+  }
+}
+  /* Next SI Chat History Design */
+
+.history-item {
+  background: #202123;
+  border: 1px solid #343541;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 12px 0;
+  color: #ffffff;
+  transition: 0.3s;
+}
+
+.history-item:hover {
+  background: #2a2b32;
+  border-color: #10a37f;
+}
+
+.history-item h3 {
+  color: #ffffff;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.history-item p {
+  color: #a0a0a0;
+  font-size: 12px;
+}
+
+.history-item button {
+  background: #343541;
+  color: white;
+  border: 1px solid #565869;
+  padding: 9px 14px;
+  margin: 5px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.history-item button:hover {
+  background: #10a37f;
+  border-color: #10a37f;
+}
+/* Next SI Soft Light Mode */
+
+body.light-mode {
+  background: #e9edf3;
+  color: #263247;
+}
+
+body.light-mode header {
+  background: #dce5f0;
+}
+
+body.light-mode .sidebar {
+  background: #e1e7ef;
+  border-right: 1px solid #cbd5e1;
+}
+
+body.light-mode .sidebar button {
+  background: #d3deeb;
+  color: #263247;
+  border-color: #b5c7dc;
+}
+
+body.light-mode .main {
+  background: #e9edf3;
+}
+
+body.light-mode .welcome {
+  background: linear-gradient(120deg, #d8e6f7, #cbdcf0);
+}
+
+body.light-mode .welcome h2 {
+  color: #1765a5;
+}
+
+body.light-mode .chatbox,
+body.light-mode #messages {
+  background: #f1f4f8;
+  color: #263247;
+}
+
+body.light-mode .message {
+  color: #263247;
+}
+
+body.light-mode .bot {
+  background: #dce6f2;
+}
+
+body.light-mode .user {
+  background: #c5ddf7;
+}
+
+body.light-mode input {
+  background: #f4f6f9;
+  color: #263247;
+  border: 1px solid #c1cedd;
+}
+
+body.light-mode .history-item {
+  background: #e1e7ef;
+  color: #263247;
+  border-color: #cbd5e1;
+}
+
+body.light-mode .history-item h3 {
+  color: #263247;
+}
+
+body.light-mode .history-item p {
+  color: #64748b;
+}
+
+body.light-mode .history-item button {
+  background: #d1dce9;
+  color: #263247;
+}
+
+body.light-mode footer {
+  color: #64748b;
+}
+/* Next SI Mobile Responsive Design */
+
+@media (max-width: 650px) {
+
+  header {
+    padding: 12px;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  header p {
+    font-size: 13px;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .sidebar button {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 120px;
+    padding: 11px;
+    font-size: 13px;
+  }
+
+  .main {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .welcome {
+    padding: 17px;
+  }
+
+  .welcome h2 {
+    font-size: 21px;
+  }
+
+  .chatbox {
+    padding: 10px;
+  }
+
+  #messages {
+    height: 55vh;
+    min-height: 250px;
+    max-height: 450px;
+  }
+
+  .message {
+    max-width: 95%;
+    font-size: 14px;
+  }
+
+  .input-area {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .input-area input {
+    width: 100%;
+    padding: 11px;
+  }
+
+  .action {
+    padding: 11px;
+    white-space: nowrap;
+  }
+
+  .history-item button {
+    padding: 9px;
+    font-size: 12px;
+  }
+
+  #chatSearch {
+    width: 100% !important;
+  }
+}
+
+/* Tablet Design */
+
+@media (min-width: 651px) and (max-width: 900px) {
+  .sidebar {
+    width: 190px;
+  }
+
+  .main {
+    padding: 16px;
+  }
+
+  .sidebar button {
+    padding: 11px;
+  }
+}
+  .welcome-banner {
+  text-align: center;
+  padding: 55px 20px;
+  margin: 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #101a35, #25205a, #101a35);
+  color: white;
+  box-shadow: 0 0 25px rgba(80, 100, 255, 0.25);
+}
+
+.india-badge {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid #ff9933;
+  border-radius: 30px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.welcome-banner h1 {
+  font-size: 38px;
+  margin: 10px 0;
+}
+
+.welcome-banner h1 span {
+  color: #7c9cff;
+}
+
+.welcome-banner p {
+  color: #d0d5e8;
+  font-size: 17px;
+}
+
+.start-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 13px 28px;
+  background: linear-gradient(90deg, #4776ff, #9b59ff);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+.start-btn:hover {
+  transform: scale(1.05);
+}
+/* Modern ChatGPT Style */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  background: #ffffff;
+  color: #202123;
+}
+
+.chatbox {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 15px;
+  background: #ffffff;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: #202123;
+}
+
+.chatbox h2 {
+  text-align: center;
+  color: #202123;
+  font-size: 20px;
+}
+
+#messages {
+  height: calc(100vh - 300px);
+  min-height: 350px;
+  max-height: 650px;
+  overflow-y: auto;
+  padding: 15px;
+  background: #ffffff;
+}
+
+.message {
+  padding: 14px 18px;
+  border-radius: 18px;
+  margin: 16px 0;
+  max-width: 85%;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: #f7f7f8;
+  color: #202123;
+}
+
+.user {
+  background: #e8f0fe;
+  color: #202123;
+  margin-left: auto;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 25px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.input-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #202123;
+  font-size: 15px;
+}
+
+.action {
+  padding: 12px 17px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.action:hover {
+  background: #174fc5;
+  transform: scale(1.04);
+}
+/* Light Mode Text Fix */
+
+body.light-mode .chatbox h2 {
+  color: #202123 !important;
+}
+
+body.light-mode header p {
+  color: #333333 !important;
+}
+
+body.light-mode .welcome h2 {
+  color: #202123 !important;
+}
+
+body.light-mode .welcome p {
+  color: #333333 !important;
+}
+
+body.light-mode .bot {
+  color: #202123 !important;
+}
+
+body.light-mode .user {
+  color: #202123 !important;
+}
+/* Modern ChatGPT Input Bar */
+
+.input-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 750px;
+  margin: 20px auto;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1px solid #dedede;
+  border-radius: 30px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+  box-sizing: border-box;
+}
+
+.input-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #202123;
+  font-size: 15px;
+}
+
+.input-area .action {
+  border-radius: 50%;
+  min-width: 42px;
+  height: 42px;
+  padding: 8px;
+  background: #2563eb;
+}
+
+.input-area .action:hover {
+  background: #174fc5;
+}
+/* AI Message Action Buttons */
+
+.message.bot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.message.bot > span {
+  flex-basis: 100%;
+  line-height: 1.7;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 8px 2px 0;
+  padding: 6px 11px;
+  background: transparent;
+  color: #555;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.copy-btn:hover {
+  background: #e8eef8;
+  color: #2563eb;
+  border-color: #2563eb;
+}
+/* ChatGPT Message Layout */
+
+#messages {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.message {
+  width: fit-content;
+  max-width: 85%;
+  margin: 18px 0;
+  padding: 12px 17px;
+  line-height: 1.7;
+  box-sizing: border-box;
+}
+
+.message.bot {
+  margin-right: auto;
+  background: transparent;
+  color: #202123;
+  border: none;
+}
+
+.message.user {
+  margin-left: auto;
+  background: #f0f0f0;
+  color: #202123;
+  border-radius: 18px;
+}
+
+@media (max-width: 600px) {
+  #messages {
+    padding: 8px;
+  }
+
+  .message {
+    max-width: 92%;
+  }
+}
+
+.message.bot > span {
+  flex: 1 1 0;
+  flex-basis: 0;
+  min-width: 0;
+}
+/* AI Response Formatting */
+
+.message.bot h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 18px 0 10px;
+  color: #202123;
+}
+
+.message.bot p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+
+.message.bot strong {
+  font-weight: 700;
+  color: #111827;
+}
+.sidebar-heading {
+  color: #8dbaff;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 22px 8px 12px;
+  letter-spacing: 1px;
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.15);
+  margin: 20px 5px;
+}
+/* Sidebar Toggle */
+
+.menu-toggle {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 1001;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 1000;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+body.sidebar-open .sidebar {
+  transform: translateX(0);
+}
+
+.close-sidebar {
+  background: #dc2626 !important;
+  color: white !important;
+  margin-bottom: 20px !important;
+}
+/* Desktop Input Bar Improvement */
+
+@media (min-width: 601px) {
+  .input-area {
+    width: 100%;
+    max-width: 850px;
+    min-height: 65px;
+    margin: 20px auto;
+    padding: 10px 15px;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    box-sizing: border-box;
+  }
+
+  .input-area textarea {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    max-height: 150px;
+    padding: 13px 15px;
+    font-size: 16px;
+    line-height: 1.5;
+    resize: none;
+    box-sizing: border-box;
+  }
+}
+/* Mobile Sidebar Fix */
+
+@media (max-width: 600px) {
+
+  .sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+
+    width: 270px !important;
+    min-width: 270px !important;
+    height: 100dvh !important;
+
+    margin: 0 !important;
+    padding: 20px 15px !important;
+
+    box-sizing: border-box !important;
+
+    transform: translateX(-100%) !important;
+    transition: transform 0.3s ease !important;
+
+    overflow-y: auto !important;
+    z-index: 1000 !important;
+  }
+
+  body.sidebar-open .sidebar {
+    transform: translateX(0) !important;
+  }
+
+  .menu-toggle {
+    position: fixed !important;
+    top: 12px !important;
+    left: 12px !important;
+    z-index: 1001 !important;
+  }
+}
+/* Final Mobile Sidebar Fix */
+
+@media (max-width: 600px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    bottom: 0 !important;
+
+    flex-direction: column !important;
+    align-items: stretch !important;
+
+    width: 270px !important;
+    min-width: 270px !important;
+    max-width: 85vw !important;
+    height: 100vh !important;
+
+    margin: 0 !important;
+    padding: 20px 15px !important;
+    box-sizing: border-box !important;
+
+    transform: translateX(-100%) !important;
+    transition: transform 0.3s ease !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    z-index: 1000 !important;
+  }
+
+  body.sidebar-open .sidebar {
+    transform: translateX(0) !important;
+  }
+
+  .sidebar .close-sidebar {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 42px !important;
+    flex: 0 0 auto !important;
+    margin: 0 0 20px !important;
+  }
+
+  .sidebar button {
+    flex: 0 0 auto !important;
+  }
+
+  .menu-toggle {
+    position: fixed !important;
+    top: 12px !important;
+    left: 12px !important;
+    z-index: 1001 !important;
+  }
+}
+.sidebar-brand {
+  text-align: center;
+  padding: 15px 5px 20px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.sidebar-brand h2 {
+  color: white;
+  font-size: 23px;
+  margin: 0;
+}
+
+.sidebar-brand p {
+  color: #8dbaff;
+  font-size: 12px;
+  margin-top: 6px;
+}
+@media (max-width: 600px) {
+
+  .input-area {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    padding: 10px;
+    gap: 8px;
+    border-radius: 22px;
+    box-sizing: border-box;
+  }
+
+  #question {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    max-height: 150px;
+    resize: none;
+    overflow-y: auto;
+
+    padding: 13px 14px;
+    font-size: 16px !important;
+    line-height: 1.5;
+    color: #111827 !important;
+    background: white !important;
+
+    border: none;
+    outline: none;
+    border-radius: 15px;
+    box-sizing: border-box;
+  }
+
+  .input-area button {
+    flex-shrink: 0;
+    min-width: 42px;
+    min-height: 42px;
+  }
+}
+/* ChatGPT Style Mic Button */
+.mic-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ChatGPT Style Send Button */
+.send-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #111;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.send-btn:disabled {
+  opacity: .58;
+  cursor: not-allowed;
+  transform: scale(.96);
+}
+.send-spinner {
+  width: 19px;
+  height: 19px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: nsiSendSpin .75s linear infinite;
+}
+@keyframes nsiSendSpin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .send-spinner { animation: none; border-top-color: rgba(255,255,255,.7); }
+}
+.mic-btn.listening {
+  background: #fee2e2;
+  color: #dc2626;
+}
+/* Mobile ChatGPT Style Input Layout */
+
+@media (max-width: 600px) {
+
+  .input-area {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 10px !important;
+  }
+
+  .input-area textarea {
+    order: 1;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .input-area .mic-btn {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .input-area .send-btn {
+    order: 3;
+  }
+}
+/* Professional SVG Action Buttons */
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 36px;
+  height: 36px;
+  margin: 8px 5px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #777;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.copy-btn:hover {
+  background: rgba(120, 120, 120, 0.12);
+  color: #2563eb;
+}
+
+.copy-btn svg {
+  display: block;
+  flex-shrink: 0;
+}
+/* Next SI Mobile Chat Full Screen */
+
+@media (max-width: 600px) {
+
+#chatDashboard.chat-active {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+body:has(#chatDashboard.chat-active) {
+    height: 100dvh !important;
+    overflow: hidden !important;
+}
+
+#chatDashboard.chat-active,
+#chatDashboard .main,
+#chatDashboard .chatbox {
+    max-height: 100dvh !important;
+}
+
+#chatDashboard .main {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 65px 10px 10px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+#chatDashboard .chatbox {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+#chatDashboard #messages {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow-y: auto !important;
+}
+
+#chatDashboard .input-area {
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    margin-top: auto !important;
+    box-sizing: border-box !important;
+}
+}
+/* Professional Sidebar Chat History */
+
+.sidebar-new-chat {
+  width: 100%;
+  padding: 12px !important;
+  margin-bottom: 15px;
+  border: 1px solid #555 !important;
+  border-radius: 10px !important;
+  text-align: left;
+  font-weight: 600;
+}
+
+.sidebar-search {
+  margin: 10px 0;
+}
+
+.sidebar-search input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+
+.sidebar-history-list {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+.sidebar-chat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 9px;
+  margin: 4px 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sidebar-chat-item:hover {
+  background: rgba(128, 128, 128, 0.18);
+}
+
+.sidebar-chat-item.active {
+  background: rgba(128, 128, 128, 0.28);
+}
+
+.sidebar-chat-open {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none !important;
+  border: none !important;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sidebar-chat-actions {
+  display: flex;
+  gap: 3px;
+}
+
+.sidebar-chat-actions button {
+  padding: 5px !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer;
+}
+/* ChatGPT Style History Button */
+
+.sidebar-history-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  margin: 8px 0;
+  background: transparent;
+  color: inherit;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 15px;
+  text-align: left;
+}
+
+.sidebar-history-toggle:hover {
+  background: rgba(128, 128, 128, 0.18);
+}
+
+#chatHistoryPanel {
+  padding-left: 5px;
+}
+
+#chatHistoryPanel .sidebar-search input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sidebar-history-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+/* Professional SVG Sidebar Icons */
+
+.sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar button svg {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  opacity: 0.85;
+  transition: 0.2s ease;
+}
+
+.sidebar button:hover svg {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.sidebar-brand h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.sidebar-new-chat {
+  justify-content: flex-start;
+}
+
+.sidebar-history-toggle {
+  justify-content: flex-start;
+}
+
+.sidebar-history-toggle span {
+  margin-left: auto;
+}
+
+.sidebar-heading {
+  letter-spacing: 1px;
+  font-size: 11px;
+  opacity: 0.65;
+}
+/* Chat History Three Dot Menu */
+
+.sidebar-chat-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.chat-menu-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.chat-menu-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px;
+  padding: 5px !important;
+  border: none !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  cursor: pointer;
+  opacity: 0;
+  transition: 0.2s;
+}
+
+.sidebar-chat-item:hover .chat-menu-trigger,
+.chat-menu-trigger:focus {
+  opacity: 1;
+}
+
+.chat-menu-trigger:hover {
+  background: rgba(128,128,128,0.2) !important;
+}
+
+.chat-dropdown-menu {
+  position: fixed;
+ left: 0;
+ right: auto;
+ top: 0;
+  width: 165px;
+  padding: 5px;
+  border: 1px solid rgba(128,128,128,0.25);
+  border-radius: 10px;
+  background: var(--sidebar-bg, #202020);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  z-index: 9999;
+}
+.chat-dropdown-menu {
+  position: fixed;
+  left: 0;
+  right: auto;
+  top: 0;
+  width: 165px;
+  padding: 5px;
+  border: 1px solid rgba(128,128,128,0.25);
+  border-radius: 10px;
+  background: var(--sidebar-bg, #202020);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  z-index: 9999;
+}
+
+/* Popup Animation */
+.chat-dropdown-menu {
+  transform-origin: top left;
+  animation: popupAppear 0.18s ease-out;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes popupAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chat-dropdown-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px !important;
+  border: none !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chat-dropdown-menu button:hover {
+  background: rgba(128,128,128,0.2) !important;
+}
+
+.chat-dropdown-menu .chat-delete-option {
+  color: #ef4444;
+}
+
+.chat-dropdown-menu .chat-delete-option:hover {
+  background: rgba(239,68,68,0.12) !important;
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.chatbox {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 0 !important;
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+#chatDashboard.chat-active #messages {
+  flex: 1 1 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+#chatDashboard.chat-active .input-area {
+  flex: 0 0 auto !important;
+  margin-top: 0 !important;
+}
+#chatDashboard .input-area textarea {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  resize: none !important;
+  scrollbar-width: none !important;
+  overflow-y: auto !important;
+}
+
+#chatDashboard .input-area textarea::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+}
+#question {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  resize: none !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+}
+
+#question::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+}
+.sidebar-chat-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 5px;
+  position: relative;
+}
+
+.sidebar-chat-open {
+  flex: 1 !important;
+  min-width: 0 !important;
+  width: auto !important;
+  text-align: left;
+}
+
+.chat-menu-wrapper {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative;
+}
+#sidebarHistoryList .sidebar-chat-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+}
+
+#sidebarHistoryList .sidebar-chat-open {
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: 0 !important;
+}
+
+#sidebarHistoryList .chat-menu-wrapper {
+  display: flex !important;
+  flex: 0 0 32px !important;
+  position: relative !important;
+}
+#sidebarHistoryList .sidebar-chat-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+}
+
+#sidebarHistoryList .sidebar-chat-open {
+  display: block !important;
+  flex: 1 1 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 10px !important;
+}
+
+#sidebarHistoryList .chat-menu-wrapper {
+  display: flex !important;
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  margin: 0 !important;
+}
+
+#sidebarHistoryList .chat-menu-trigger {
+  width: 32px !important;
+  min-width: 32px !important;
+  margin: 0 !important;
+  padding: 5px !important;
+  opacity: 1 !important;
+}
+/* Fix: Chat title and three-dot button in one row */
+#sidebarHistoryList .sidebar-chat-item {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  gap: 5px !important;
+}
+
+#sidebarHistoryList .sidebar-chat-item > .sidebar-chat-open {
+  flex: 1 1 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 8px !important;
+}
+
+#sidebarHistoryList .chat-menu-wrapper {
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  margin: 0 !important;
+}
+
+#sidebarHistoryList .chat-menu-wrapper .chat-menu-trigger {
+  display: flex !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 5px !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+/* Next SI About Us Page */
+
+.about-page {
+  display: none;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: #080f20;
+  color: white;
+}
+
+.about-container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 30px;
+  background: #111d35;
+  border: 1px solid #168bff;
+  border-radius: 18px;
+  line-height: 1.8;
+}
+
+.about-container h1 {
+  color: #28baff;
+  text-align: center;
+}
+
+.about-container h2 {
+  color: #37c5ff;
+  margin-top: 25px;
+}
+
+.about-container p {
+  color: #d0d9e8;
+  font-size: 15px;
+}
+
+.about-back-btn {
+  display: block;
+  margin: 25px auto 0;
+  padding: 12px 25px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+}
+/* Next SI Contact Form Design */
+
+#contactPage .about-container {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 30px;
+  background: #111d35;
+  border: 1px solid #168bff;
+  border-radius: 18px;
+  box-shadow: 0 0 20px rgba(22, 139, 255, 0.12);
+}
+
+#contactPage h1 {
+  color: #28baff;
+  text-align: center;
+  font-size: 30px;
+}
+
+#contactPage p {
+  color: #d0d9e8;
+  text-align: center;
+  line-height: 1.7;
+}
+
+#contactPage input,
+#contactPage textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 16px 0;
+  padding: 14px 16px;
+  background: #0b1529;
+  color: #ffffff;
+  border: 1px solid #294568;
+  border-radius: 10px;
+  outline: none;
+  font-size: 15px;
+  font-family: inherit;
+  transition: 0.3s;
+}
+
+#contactPage input::placeholder,
+#contactPage textarea::placeholder {
+  color: #8fa6c4;
+  opacity: 1;
+}
+
+#contactPage input:focus,
+#contactPage textarea:focus {
+  border-color: #28baff;
+  box-shadow: 0 0 8px rgba(40, 186, 255, 0.25);
+}
+
+#contactPage textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+#contactPage button[type="submit"] {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  background: linear-gradient(135deg, #168bff, #2563eb);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#contactPage button[type="submit"]:hover {
+  box-shadow: 0 0 15px rgba(22, 139, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+#contactPage a {
+  color: #28baff;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+#contactPage a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  #contactPage .about-container {
+    margin: 15px;
+    padding: 20px;
+  }
+
+  #contactPage h1 {
+    font-size: 25px;
+  }
+}
+
+/* ===== Next SI Premium Black / White / Cream Theme ===== */
+:root {
+  --nsi-black: #11100e;
+  --nsi-black-soft: #1b1916;
+  --nsi-black-card: #211f1b;
+  --nsi-cream: #eee5d5;
+  --nsi-cream-soft: #f7f2e9;
+  --nsi-white: #ffffff;
+  --nsi-muted: #c9c0b2;
+  --nsi-border: rgba(238, 229, 213, 0.22);
+  --nsi-accent: #e8d7b8;
+}
+
+/* Main page and header */
+body {
+  background: var(--nsi-black) !important;
+  color: var(--nsi-white) !important;
+}
+header {
+  background: var(--nsi-black-soft) !important;
+  border-bottom: 1px solid var(--nsi-border) !important;
+}
+header h1, .welcome h2, .about-container h1,
+.about-container h2, #contactPage h1 {
+  color: var(--nsi-cream) !important;
+}
+header p, .welcome p, .about-container p, #contactPage p {
+  color: var(--nsi-muted) !important;
+}
+
+/* Sidebar */
+.sidebar {
+  background: linear-gradient(160deg, #11100e, #201d18) !important;
+  border-right: 1px solid var(--nsi-border) !important;
+  box-shadow: 5px 0 25px rgba(0,0,0,.28) !important;
+}
+.sidebar-brand h2 { color: var(--nsi-cream) !important; }
+.sidebar-brand p, .sidebar-heading { color: #d8cbb5 !important; }
+.sidebar button {
+  background: rgba(238,229,213,.07) !important;
+  color: var(--nsi-white) !important;
+  border-color: var(--nsi-border) !important;
+}
+.sidebar button:hover,
+.sidebar button:focus-visible {
+  background: var(--nsi-cream) !important;
+  color: var(--nsi-black) !important;
+  border-color: var(--nsi-cream) !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.2) !important;
+}
+.sidebar-divider { background: var(--nsi-border) !important; }
+.sidebar-chat-item.active,
+.sidebar-chat-item:hover { background: rgba(238,229,213,.13) !important; }
+.sidebar-chat-open { color: inherit !important; }
+.chat-dropdown-menu {
+  background: #211f1b !important;
+  color: var(--nsi-white) !important;
+  border-color: var(--nsi-border) !important;
+}
+.menu-toggle {
+  background: var(--nsi-cream) !important;
+  color: var(--nsi-black) !important;
+}
+
+/* Welcome panels and buttons */
+.welcome, .welcome-banner {
+  background: linear-gradient(135deg, #1c1a16, #302a20, #171613) !important;
+  color: var(--nsi-white) !important;
+  border: 1px solid var(--nsi-border) !important;
+  box-shadow: 0 12px 35px rgba(0,0,0,.25) !important;
+}
+.welcome-banner h1 span { color: var(--nsi-cream) !important; }
+.welcome-banner p { color: #e2d9cb !important; }
+.india-badge {
+  border-color: var(--nsi-cream) !important;
+  color: var(--nsi-cream) !important;
+}
+.start-btn, .about-back-btn, #contactPage button[type="submit"] {
+  background: var(--nsi-cream) !important;
+  color: var(--nsi-black) !important;
+  border: 1px solid var(--nsi-cream) !important;
+  box-shadow: none !important;
+}
+.start-btn:hover, .about-back-btn:hover,
+#contactPage button[type="submit"]:hover {
+  background: var(--nsi-white) !important;
+  color: var(--nsi-black) !important;
+}
+
+/* Chat area */
+.main { background: var(--nsi-black) !important; color: var(--nsi-white) !important; }
+.chatbox {
+  background: var(--nsi-black-soft) !important;
+  color: var(--nsi-white) !important;
+  border: 1px solid var(--nsi-border) !important;
+  border-radius: 18px !important;
+}
+.chatbox h2, .message.bot h3, .message.bot strong {
+  color: var(--nsi-cream) !important;
+}
+#messages { background: transparent !important; color: var(--nsi-white) !important; }
+.message.bot {
+  background: var(--nsi-black-card) !important;
+  color: var(--nsi-white) !important;
+  border: 1px solid var(--nsi-border) !important;
+  border-radius: 14px !important;
+}
+.message.user {
+  background: var(--nsi-cream) !important;
+  color: var(--nsi-black) !important;
+  border-radius: 14px !important;
+}
+.copy-btn { color: var(--nsi-cream) !important; }
+.copy-btn:hover {
+  background: rgba(238,229,213,.13) !important;
+  color: var(--nsi-white) !important;
+}
+
+/* Message composer */
+.input-area {
+  background: #211f1b !important;
+  border: 1px solid var(--nsi-border) !important;
+  box-shadow: 0 3px 15px rgba(0,0,0,.22) !important;
+}
+#chatDashboard .input-area textarea,
+.input-area input, #question {
+  color: var(--nsi-white) !important;
+  background: transparent !important;
+}
+#question::placeholder, .input-area input::placeholder,
+.input-area textarea::placeholder { color: #bdb3a4 !important; opacity: 1; }
+.mic-btn { color: var(--nsi-cream) !important; }
+.send-btn, .input-area .action {
+  background: var(--nsi-cream) !important;
+  color: var(--nsi-black) !important;
+}
+.send-btn:hover, .input-area .action:hover {
+  background: var(--nsi-white) !important;
+}
+.action.clear { background: #39342c !important; color: var(--nsi-white) !important; }
+
+/* Chat history and search */
+.history-item {
+  background: var(--nsi-black-card) !important;
+  color: var(--nsi-white) !important;
+  border-color: var(--nsi-border) !important;
+}
+.history-item h3 { color: var(--nsi-cream) !important; }
+.history-item p { color: var(--nsi-muted) !important; }
+.history-item button, .sidebar-search input {
+  background: #29251f !important;
+  color: var(--nsi-white) !important;
+  border-color: var(--nsi-border) !important;
+}
+.history-item button:hover { background: var(--nsi-cream) !important; color: var(--nsi-black) !important; }
+
+/* About and Contact pages */
+.about-page { background: var(--nsi-black) !important; color: var(--nsi-white) !important; }
+.about-container, #contactPage .about-container {
+  background: var(--nsi-black-soft) !important;
+  border: 1px solid var(--nsi-border) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.22) !important;
+}
+#contactPage input, #contactPage textarea {
+  background: #211f1b !important;
+  color: var(--nsi-white) !important;
+  border-color: var(--nsi-border) !important;
+}
+#contactPage input::placeholder, #contactPage textarea::placeholder {
+  color: #bdb3a4 !important;
+}
+#contactPage input:focus, #contactPage textarea:focus {
+  border-color: var(--nsi-cream) !important;
+  box-shadow: 0 0 0 3px rgba(238,229,213,.12) !important;
+}
+#contactPage a { color: var(--nsi-cream) !important; }
+footer { color: var(--nsi-muted) !important; }
+
+/* Optional Light Mode: warm cream and charcoal */
+body.light-mode {
+  background: var(--nsi-cream-soft) !important;
+  color: var(--nsi-black) !important;
+}
+body.light-mode header,
+body.light-mode .sidebar,
+body.light-mode .chatbox,
+body.light-mode .about-container,
+body.light-mode #contactPage .about-container {
+  background: #e8decd !important;
+  color: var(--nsi-black) !important;
+  border-color: #c9bda9 !important;
+}
+body.light-mode .main,
+body.light-mode .about-page { background: var(--nsi-cream-soft) !important; color: var(--nsi-black) !important; }
+body.light-mode .sidebar-brand h2,
+body.light-mode .sidebar-heading,
+body.light-mode .chatbox h2,
+body.light-mode .about-container h1,
+body.light-mode .about-container h2,
+body.light-mode #contactPage h1,
+body.light-mode .message.bot h3,
+body.light-mode .message.bot strong { color: var(--nsi-black) !important; }
+body.light-mode .sidebar-brand p,
+body.light-mode header p,
+body.light-mode .about-container p,
+body.light-mode #contactPage p,
+body.light-mode .welcome-banner p { color: #514a40 !important; }
+body.light-mode .sidebar button {
+  background: rgba(17,16,14,.06) !important;
+  color: var(--nsi-black) !important;
+  border-color: #c9bda9 !important;
+}
+body.light-mode .sidebar button:hover {
+  background: var(--nsi-black) !important;
+  color: var(--nsi-white) !important;
+}
+body.light-mode .welcome,
+body.light-mode .welcome-banner {
+  background: linear-gradient(135deg, #e8decd, #f7f2e9) !important;
+  color: var(--nsi-black) !important;
+}
+body.light-mode .message.bot {
+  background: #e8decd !important;
+  color: var(--nsi-black) !important;
+  border-color: #d2c6b4 !important;
+}
+body.light-mode .message.user {
+  background: #29251f !important;
+  color: var(--nsi-white) !important;
+}
+body.light-mode .input-area,
+body.light-mode #contactPage input,
+body.light-mode #contactPage textarea {
+  background: #fffdf8 !important;
+  color: var(--nsi-black) !important;
+  border-color: #c9bda9 !important;
+}
+body.light-mode #chatDashboard .input-area textarea,
+body.light-mode .input-area input,
+body.light-mode #question { color: var(--nsi-black) !important; }
+body.light-mode #question::placeholder,
+body.light-mode .input-area textarea::placeholder { color: #71685b !important; }
+body.light-mode .history-item {
+  background: #e8decd !important;
+  color: var(--nsi-black) !important;
+  border-color: #c9bda9 !important;
+}
+body.light-mode .history-item h3,
+body.light-mode .history-item p { color: var(--nsi-black) !important; }
+body.light-mode .copy-btn { color: #514a40 !important; }
+body.light-mode footer { color: #514a40 !important; }
+
+
+
+/* ===== Next SI: Modern Premium Midnight + Teal Edition ===== */
+:root {
+  --nsi-black: #0b1020;
+  --nsi-black-soft: #10182a;
+  --nsi-black-card: #151f34;
+  --nsi-cream: #e8f2f5;
+  --nsi-cream-soft: #f2f7f8;
+  --nsi-white: #ffffff;
+  --nsi-muted: #aab8ca;
+  --nsi-border: rgba(151, 181, 210, .18);
+  --nsi-accent: #65e6d2;
+  --nsi-accent-2: #8b9cff;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% -20%, #1b3150 0%, #0b1020 55%) fixed !important;
+  color: #f4f7fb !important;
+}
+header {
+  background: rgba(12, 19, 34, .94) !important;
+  border-bottom: 1px solid var(--nsi-border) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.22) !important;
+  backdrop-filter: blur(16px);
+}
+header h1, .welcome h2, .about-container h1,
+.about-container h2, #contactPage h1 {
+  color: #f3f7ff !important;
+  letter-spacing: -.4px;
+}
+header p, .welcome p, .about-container p, #contactPage p {
+  color: #b8c6d8 !important;
+}
+
+/* Sidebar */
+.sidebar {
+  background: linear-gradient(180deg, #101a2d 0%, #0b1222 100%) !important;
+  border-right: 1px solid var(--nsi-border) !important;
+  box-shadow: 12px 0 38px rgba(0,0,0,.28) !important;
+}
+.sidebar-brand h2 { color: #f4f8ff !important; }
+.sidebar-brand p, .sidebar-heading { color: #91a6bd !important; }
+.sidebar button {
+  background: rgba(255,255,255,.035) !important;
+  color: #eaf1fa !important;
+  border: 1px solid rgba(151,181,210,.13) !important;
+  border-radius: 12px !important;
+  transition: background .22s ease, border-color .22s ease, transform .22s ease !important;
+}
+.sidebar button:hover, .sidebar button:focus-visible {
+  background: rgba(101,230,210,.12) !important;
+  color: #8ff5e5 !important;
+  border-color: rgba(101,230,210,.45) !important;
+  box-shadow: 0 0 22px rgba(101,230,210,.08) !important;
+  transform: translateX(2px);
+}
+.sidebar-divider { background: var(--nsi-border) !important; }
+.sidebar-chat-item.active, .sidebar-chat-item:hover {
+  background: rgba(101,230,210,.09) !important;
+  border-color: rgba(101,230,210,.25) !important;
+}
+.chat-dropdown-menu {
+  background: #17243a !important;
+  color: #f4f7fb !important;
+  border: 1px solid var(--nsi-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 14px 35px rgba(0,0,0,.35) !important;
+}
+.menu-toggle {
+  background: #65e6d2 !important;
+  color: #07151b !important;
+  border-radius: 11px !important;
+}
+
+/* Welcome / hero */
+.welcome, .welcome-banner {
+  background:
+    radial-gradient(circle at 85% 12%, rgba(101,230,210,.16), transparent 30%),
+    radial-gradient(circle at 10% 100%, rgba(139,156,255,.15), transparent 34%),
+    linear-gradient(135deg, #17243b 0%, #111b30 52%, #0d1628 100%) !important;
+  color: #f7fbff !important;
+  border: 1px solid rgba(145,190,210,.24) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 24px 65px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+.welcome-banner h1 span { color: #75ead8 !important; }
+.welcome-banner p { color: #c2d0df !important; }
+.india-badge {
+  background: rgba(101,230,210,.09) !important;
+  border: 1px solid rgba(101,230,210,.42) !important;
+  color: #8af2e2 !important;
+  border-radius: 999px !important;
+  letter-spacing: .7px;
+}
+.start-btn, .about-back-btn, #contactPage button[type="submit"] {
+  background: linear-gradient(135deg, #79f0dc, #52cdbf) !important;
+  color: #071a20 !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
+  border-radius: 12px !important;
+  font-weight: 750 !important;
+  box-shadow: 0 9px 24px rgba(76,211,193,.2) !important;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
+}
+.start-btn:hover, .about-back-btn:hover, #contactPage button[type="submit"]:hover {
+  background: linear-gradient(135deg, #a0f8e9, #69dfd0) !important;
+  color: #06171c !important;
+  transform: translateY(-2px);
+  box-shadow: 0 13px 30px rgba(76,211,193,.28) !important;
+}
+
+/* Chat workspace and message cards */
+.main { background: transparent !important; color: #f4f7fb !important; }
+.chatbox {
+  background: rgba(16,24,42,.88) !important;
+  color: #f4f7fb !important;
+  border: 1px solid var(--nsi-border) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.2) !important;
+}
+.chatbox h2, .message.bot h3, .message.bot strong { color: #83eadb !important; }
+#messages { background: transparent !important; color: #f4f7fb !important; }
+.message.bot {
+  background: linear-gradient(145deg, #17243a, #131e32) !important;
+  color: #eaf1fa !important;
+  border: 1px solid rgba(151,181,210,.16) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.12) !important;
+}
+.message.user {
+  background: linear-gradient(135deg, #d9fff7, #b9f2e9) !important;
+  color: #10242b !important;
+  border: 1px solid rgba(101,230,210,.4) !important;
+  border-radius: 16px !important;
+}
+.copy-btn { color: #75ead8 !important; }
+.copy-btn:hover { background: rgba(101,230,210,.12) !important; color: #c1fff5 !important; }
+
+/* Message composer */
+.input-area {
+  background: rgba(20,31,52,.96) !important;
+  border: 1px solid rgba(133,173,204,.28) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 35px rgba(0,0,0,.28), 0 0 0 1px rgba(255,255,255,.02) inset !important;
+}
+.input-area:focus-within {
+  border-color: rgba(101,230,210,.7) !important;
+  box-shadow: 0 0 0 3px rgba(101,230,210,.09), 0 14px 38px rgba(0,0,0,.28) !important;
+}
+#chatDashboard .input-area textarea, .input-area input, #question {
+  color: #f4f7fb !important;
+  background: transparent !important;
+}
+#question::placeholder, .input-area input::placeholder,
+.input-area textarea::placeholder { color: #8fa2b8 !important; opacity: 1; }
+.mic-btn { color: #79e9d8 !important; }
+.send-btn, .input-area .action {
+  background: linear-gradient(135deg, #79f0dc, #52cdbf) !important;
+  color: #071a20 !important;
+  border-radius: 11px !important;
+}
+.send-btn:hover, .input-area .action:hover { background: #a0f8e9 !important; }
+.action.clear { background: #263650 !important; color: #d9e5f2 !important; }
+
+/* History, About and Contact */
+.history-item {
+  background: #151f34 !important;
+  color: #eaf1fa !important;
+  border: 1px solid var(--nsi-border) !important;
+  border-radius: 14px !important;
+}
+.history-item h3 { color: #83eadb !important; }
+.history-item p { color: #aab8ca !important; }
+.history-item button, .sidebar-search input {
+  background: #1b2a43 !important;
+  color: #eaf1fa !important;
+  border-color: var(--nsi-border) !important;
+  border-radius: 10px !important;
+}
+.history-item button:hover { background: #65e6d2 !important; color: #071a20 !important; }
+.about-page { background: transparent !important; color: #f4f7fb !important; }
+.about-container, #contactPage .about-container {
+  background: linear-gradient(145deg, #142139, #101a2d) !important;
+  border: 1px solid var(--nsi-border) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 20px 50px rgba(0,0,0,.25) !important;
+}
+#contactPage input, #contactPage textarea {
+  background: #0d1729 !important;
+  color: #f4f7fb !important;
+  border: 1px solid rgba(151,181,210,.22) !important;
+  border-radius: 11px !important;
+}
+#contactPage input::placeholder, #contactPage textarea::placeholder { color: #8fa2b8 !important; }
+#contactPage input:focus, #contactPage textarea:focus {
+  border-color: #65e6d2 !important;
+  box-shadow: 0 0 0 3px rgba(101,230,210,.1) !important;
+  outline: none;
+}
+#contactPage a { color: #78e9d8 !important; }
+footer { color: #91a4ba !important; }
+
+/* Light mode remains warm, clean and premium */
+body.light-mode {
+  background: linear-gradient(135deg, #f4f7f8, #e8f0f2) fixed !important;
+  color: #152338 !important;
+}
+body.light-mode header, body.light-mode .sidebar,
+body.light-mode .chatbox, body.light-mode .about-container,
+body.light-mode #contactPage .about-container {
+  background: #f8fbfc !important;
+  color: #152338 !important;
+  border-color: #d4e0e6 !important;
+}
+body.light-mode .main, body.light-mode .about-page {
+  background: transparent !important;
+  color: #152338 !important;
+}
+body.light-mode header h1, body.light-mode .sidebar-brand h2,
+body.light-mode .sidebar-heading, body.light-mode .chatbox h2,
+body.light-mode .about-container h1, body.light-mode .about-container h2,
+body.light-mode #contactPage h1, body.light-mode .message.bot h3,
+body.light-mode .message.bot strong { color: #17334a !important; }
+body.light-mode .sidebar-brand p, body.light-mode header p,
+body.light-mode .about-container p, body.light-mode #contactPage p,
+body.light-mode .welcome-banner p { color: #536a7c !important; }
+body.light-mode .sidebar button {
+  background: #edf4f6 !important;
+  color: #183047 !important;
+  border-color: #d6e2e8 !important;
+}
+body.light-mode .sidebar button:hover {
+  background: #d8f8f2 !important;
+  color: #116b65 !important;
+  border-color: #8adfd2 !important;
+}
+body.light-mode .welcome, body.light-mode .welcome-banner {
+  background: radial-gradient(circle at 85% 10%, rgba(101,230,210,.2), transparent 30%), linear-gradient(135deg,#ffffff,#eaf4f5) !important;
+  color: #152338 !important;
+  border-color: #d4e5e8 !important;
+}
+body.light-mode .welcome-banner h1 span { color: #168d83 !important; }
+body.light-mode .india-badge { color: #147e76 !important; }
+.india-badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.india-flag {
+  display: inline-block;
+  width: 30px;
+  height: 20px;
+  flex: 0 0 auto;
+  display: block;
+  border-radius: 2px;
+  border: 1px solid rgba(20, 40, 60, .16);
+  box-shadow: 0 1px 4px rgba(0,0,0,.18);
+  vertical-align: middle;
+}
+body.light-mode .message.bot {
+  background: #f1f6f8 !important;
+  color: #20364b !important;
+  border-color: #dbe6eb !important;
+}
+body.light-mode .message.user {
+  background: #d9fff7 !important;
+  color: #102d35 !important;
+}
+body.light-mode .input-area, body.light-mode #contactPage input,
+body.light-mode #contactPage textarea {
+  background: #ffffff !important;
+  color: #152338 !important;
+  border-color: #d4e0e6 !important;
+}
+body.light-mode #chatDashboard .input-area textarea,
+body.light-mode .input-area input, body.light-mode #question { color: #152338 !important; }
+body.light-mode #question::placeholder,
+body.light-mode .input-area textarea::placeholder { color: #718496 !important; }
+body.light-mode .history-item { background: #f4f8fa !important; color: #20364b !important; border-color: #dbe6eb !important; }
+body.light-mode .history-item h3 { color: #168d83 !important; }
+body.light-mode .history-item p { color: #536a7c !important; }
+body.light-mode .copy-btn { color: #168d83 !important; }
+body.light-mode footer { color: #536a7c !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-banner, .about-container, .chatbox { animation: nsiFadeUp .55s ease both; }
+  @keyframes nsiFadeUp { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+}
+
+
+/* ===== Next SI AI response action bar: ChatGPT-style ===== */
+#chatDashboard .message.bot {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  flex-wrap: nowrap !important;
+  width: fit-content;
+  max-width: min(92%, 850px) !important;
+  gap: 0 !important;
+}
+#chatDashboard .message.bot > .bot-content {
+  display: block !important;
+  flex: 0 0 auto !important;
+  flex-basis: auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+#chatDashboard .message.bot > .message-actions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  width: 100% !important;
+  margin-top: 9px !important;
+  padding-top: 5px !important;
+}
+#chatDashboard .message-action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #aab8ca !important;
+  cursor: pointer !important;
+  transition: background .18s ease, color .18s ease, border-color .18s ease !important;
+}
+#chatDashboard .message-action-btn:hover {
+  background: rgba(101,230,210,.11) !important;
+  color: #75ead8 !important;
+  border-color: rgba(101,230,210,.22) !important;
+}
+#chatDashboard .message-action-btn svg {
+  display: block;
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+body.light-mode #chatDashboard .message-action-btn {
+  color: #526477 !important;
+}
+body.light-mode #chatDashboard .message-action-btn:hover {
+  background: rgba(22,141,131,.10) !important;
+  color: #168d83 !important;
+}
+@media (max-width: 600px) {
+  #chatDashboard .message.bot {
+    max-width: 98% !important;
+  }
+  #chatDashboard .message-actions {
+    margin-top: 7px !important;
+  }
+}
+
+
+/* Compact About / Contact links on the home screen */
+.welcome-banner {
+  position: relative !important;
+  padding-top: 78px !important;
+}
+
+.home-links {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 2px 9px;
+  border-bottom: 1px solid rgba(238, 229, 213, 0.55);
+}
+
+.home-links button {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 4px 2px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--nsi-cream, #eee5d5) !important;
+  font: inherit;
+  font-size: 13px !important;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.home-links button:hover {
+  opacity: .75;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .welcome-banner {
+    padding-top: 75px !important;
+    margin: 12px !important;
+  }
+  .home-links {
+    top: 13px;
+    right: 14px;
+    gap: 13px;
+    padding-bottom: 7px;
+  }
+  .home-links button {
+    font-size: 12px !important;
+  }
+}
+
+
+/* ===== Responsive layout polish: phone, tablet and laptop ===== */
+html, body {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.welcome-banner,
+.about-container,
+#chatDashboard,
+#chatDashboard .main,
+#chatDashboard .chatbox {
+  min-width: 0;
+}
+
+.about-container {
+  width: min(900px, calc(100% - 40px));
+  margin: 24px auto;
+  padding: clamp(20px, 4vw, 38px);
+}
+
+#contactPage input,
+#contactPage textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+#contactPage textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+#chatDashboard .main {
+  min-width: 0 !important;
+  width: 100% !important;
+  padding: 66px 24px 18px !important;
+}
+
+#chatDashboard .chatbox {
+  width: 100% !important;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+#chatDashboard .input-area textarea {
+  min-width: 0 !important;
+  width: 100% !important;
+  resize: none;
+  overflow-y: auto;
+}
+
+@media (min-width: 901px) {
+  #chatDashboard .main { padding-left: 32px !important; padding-right: 32px !important; }
+  #chatDashboard .message { max-width: min(85%, 850px); }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  #chatDashboard .main { padding: 66px 16px 14px !important; }
+  #chatDashboard .chatbox { padding: 16px !important; }
+  #chatDashboard .message { max-width: 92%; }
+  .sidebar { width: 245px !important; min-width: 245px !important; max-width: 75vw !important; }
+}
+
+@media (max-width: 600px) {
+  #chatDashboard.chat-active {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #chatDashboard .main {
+    flex: 1 1 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 62px 9px 9px !important;
+    overflow: hidden !important;
+  }
+
+  #chatDashboard .chatbox {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    padding: 10px !important;
+    border-radius: 15px !important;
+  }
+
+  #chatDashboard .chatbox h2 {
+    font-size: 18px !important;
+    margin: 0 0 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  #chatDashboard #messages {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 5px 2px !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  #chatDashboard .message,
+  #chatDashboard .message.bot {
+    max-width: 96% !important;
+    padding: 11px 12px !important;
+    margin: 9px 0 !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+  }
+
+  #chatDashboard .input-area {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    margin: 8px 0 0 !important;
+    padding: 6px !important;
+    gap: 5px !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-end !important;
+  }
+
+  #chatDashboard .input-area textarea {
+    min-height: 42px !important;
+    max-height: 110px !important;
+    padding: 10px 8px !important;
+    font-size: 15px !important;
+  }
+
+  #chatDashboard .input-area button {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    padding: 8px !important;
+  }
+
+  .welcome-banner {
+    width: auto !important;
+    margin: 12px !important;
+    padding: 78px 18px 30px !important;
+    border-radius: 19px !important;
+  }
+
+  .welcome-banner h1 { font-size: clamp(27px, 8vw, 36px) !important; }
+  .welcome-banner p { font-size: 14px !important; }
+  .home-links { right: 13px !important; gap: 12px !important; }
+
+  .about-container {
+    width: calc(100% - 24px) !important;
+    margin: 12px auto !important;
+    padding: 20px 16px !important;
+    border-radius: 17px !important;
+  }
+
+  #contactPage input,
+  #contactPage textarea {
+    font-size: 16px !important;
+    padding: 12px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #chatDashboard .main { padding-left: 6px !important; padding-right: 6px !important; }
+  #chatDashboard .chatbox { padding: 7px !important; }
+  #chatDashboard .input-area button { flex-basis: 36px !important; width: 36px !important; min-width: 36px !important; }
+  .home-links { gap: 9px !important; }
+  .home-links button { font-size: 11px !important; }
+}
+
+
+
+/* Next SI animated AI thinking indicator */
+.typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: #e8f2f5;
+  background: linear-gradient(135deg, #151f34, #1b2942);
+  border: 1px solid rgba(101, 230, 210, 0.28);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+}
+.typing-label {
+  font-size: 13px;
+  letter-spacing: 0.2px;
+  color: #d8e8ec;
+}
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #65e6d2;
+  animation: nsiTypingBounce 1.15s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+@keyframes nsiTypingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-dots span { animation: none; opacity: 1; }
+}
+
+
+
+/* Light mode: make every interactive button clearly visible */
+body.light-mode button,
+body.light-mode .menu-toggle,
+body.light-mode #themeBtn,
+body.light-mode .sidebar button,
+body.light-mode .history-item button {
+  color: #183047 !important;
+  border-color: #cbdde4 !important;
+}
+body.light-mode .start-btn,
+body.light-mode .about-back-btn,
+body.light-mode #contactPage button[type="submit"],
+body.light-mode .send-btn {
+  background: #168d83 !important;
+  color: #ffffff !important;
+  border: 1px solid #168d83 !important;
+}
+body.light-mode .start-btn:hover,
+body.light-mode .about-back-btn:hover,
+body.light-mode #contactPage button[type="submit"]:hover,
+body.light-mode .send-btn:hover:not(:disabled) {
+  background: #116f68 !important;
+  color: #ffffff !important;
+  border-color: #116f68 !important;
+}
+body.light-mode .mic-btn,
+body.light-mode .menu-toggle,
+body.light-mode #themeBtn,
+body.light-mode .copy-btn,
+body.light-mode .input-area .action {
+  background: #e5f2f3 !important;
+  color: #176e70 !important;
+  border: 1px solid #cbdde4 !important;
+}
+body.light-mode button svg,
+body.light-mode button i { color: inherit !important; fill: currentColor; }
+body.light-mode button:disabled { opacity: .55; }
+
+
+
+/* ===== Professional homepage hero refinement ===== */
+.welcome-banner {
+  isolation: isolate !important;
+  position: relative !important;
+  overflow: hidden !important;
+  width: min(1120px, calc(100% - 48px)) !important;
+  min-height: 470px !important;
+  margin: clamp(24px, 6vh, 64px) auto !important;
+  padding: 105px 28px 58px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 28px !important;
+  background: radial-gradient(ellipse at 50% 0%, rgba(101,230,210,.18), transparent 48%),
+              linear-gradient(135deg, #101b2e 0%, #172b40 52%, #132c35 100%) !important;
+  border: 1px solid rgba(101,230,210,.25) !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+.welcome-banner::before,
+.welcome-banner::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.welcome-banner::before {
+  width: 330px; height: 330px;
+  top: -205px; right: -95px;
+  border: 1px solid rgba(101,230,210,.18);
+  box-shadow: 0 0 0 28px rgba(101,230,210,.025), 0 0 0 58px rgba(101,230,210,.02);
+}
+.welcome-banner::after {
+  width: 230px; height: 230px;
+  bottom: -175px; left: -95px;
+  background: rgba(139,156,255,.09);
+  filter: blur(8px);
+}
+.welcome-banner h1 {
+  max-width: 850px;
+  margin: 14px 0 10px !important;
+  font-size: clamp(38px, 5.2vw,  sixtypx) !important;
+  font-size: clamp(38px, 5.2vw, 60px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -1.8px !important;
+  font-weight: 800 !important;
+}
+.welcome-banner h1 span {
+  background: linear-gradient(90deg, #8af0df, #a9c4ff) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+.welcome-banner .hero-kicker {
+  margin: 0 !important;
+  color: #9cebdd !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 2.5px !important;
+  text-transform: uppercase;
+}
+.welcome-banner .hero-description {
+  max-width: 650px;
+  margin: 12px auto 0 !important;
+  color: #c6d4df !important;
+  font-size: clamp(15px, 1.7vw, 18px) !important;
+  line-height: 1.8 !important;
+}
+.hero-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 25px 0 2px;
+}
+.hero-features span {
+  padding: 8px 13px;
+  border: 1px solid rgba(190,220,225,.19);
+  border-radius: 30px;
+  background: rgba(255,255,255,.055);
+  color: #dce9ed;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .15px;
+}
+.welcome-banner .start-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 190px;
+  margin-top: 30px !important;
+  padding: 14px 24px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(100deg, #65e6d2, #a8c5ff) !important;
+  color: #10212b !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 9px 28px rgba(101,230,210,.2) !important;
+  transition: transform .2s ease, box-shadow .2s ease !important;
+}
+.welcome-banner .start-btn span { font-size: 20px; line-height: 1; }
+.welcome-banner .start-btn:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 13px 32px rgba(101,230,210,.3) !important;
+}
+body.light-mode .welcome-banner {
+  background: radial-gradient(ellipse at 50% 0%, rgba(22,141,131,.12), transparent 48%),
+              linear-gradient(135deg, #ffffff 0%, #eef7f7 55%, #e6f3f1 100%) !important;
+  border-color: #d0e5e2 !important;
+  box-shadow: 0 20px 55px rgba(35,75,85,.10), inset 0 1px 0 #fff !important;
+}
+body.light-mode .welcome-banner .hero-kicker { color: #147e76 !important; }
+body.light-mode .welcome-banner .hero-description { color: #536a7c !important; }
+body.light-mode .hero-features span {
+  background: rgba(255,255,255,.78);
+  border-color: #d4e4e5;
+  color: #31515c;
+}
+@media (max-width: 600px) {
+  .welcome-banner {
+    width: calc(100% - 24px) !important;
+    min-height: 420px !important;
+    margin: 12px auto !important;
+    padding: 90px 17px 34px !important;
+    border-radius: 21px !important;
+  }
+  .welcome-banner h1 { letter-spacing: -1px !important; }
+  .welcome-banner .hero-kicker { font-size: 11px !important; letter-spacing: 1.8px !important; }
+  .welcome-banner .hero-description { max-width: 440px; }
+  .hero-features { gap: 7px; margin-top: 20px; }
+  .hero-features span { font-size: 11px; padding: 7px 10px; }
+  .welcome-banner .start-btn { margin-top: 24px !important; }
+}
+
+
+/* Light theme visibility fixes: chat history menu and loading indicators */
+body.light-mode #sidebarHistoryList .chat-menu-trigger {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  background: #e8f2f5 !important;
+  color: #17334a !important;
+  border: 1px solid #c8dce2 !important;
+  border-radius: 8px !important;
+}
+body.light-mode #sidebarHistoryList .chat-menu-trigger svg {
+  color: #17334a !important;
+  fill: currentColor !important;
+}
+body.light-mode #sidebarHistoryList .chat-menu-trigger:hover,
+body.light-mode #sidebarHistoryList .chat-menu-trigger:focus-visible {
+  background: #d5f3ed !important;
+  color: #087f75 !important;
+  border-color: #83cfc3 !important;
+}
+body.light-mode .chat-dropdown-menu {
+  background: #ffffff !important;
+  color: #17334a !important;
+  border: 1px solid #cbdde4 !important;
+  box-shadow: 0 12px 30px rgba(25, 55, 70, .18) !important;
+}
+body.light-mode .chat-dropdown-menu button {
+  background: transparent !important;
+  color: #17334a !important;
+  border: 0 !important;
+}
+body.light-mode .chat-dropdown-menu button svg {
+  color: inherit !important;
+  stroke: currentColor !important;
+}
+body.light-mode .chat-dropdown-menu button:hover {
+  background: #e8f5f3 !important;
+  color: #087f75 !important;
+}
+body.light-mode .chat-dropdown-menu .chat-delete-option,
+body.light-mode .chat-dropdown-menu .chat-delete-option:hover {
+  color: #dc2626 !important;
+}
+body.light-mode .typing-indicator {
+  background: linear-gradient(135deg, #ffffff, #eaf5f4) !important;
+  color: #17334a !important;
+  border: 1px solid #cbdde4 !important;
+  box-shadow: 0 6px 22px rgba(25, 55, 70, .09) !important;
+}
+body.light-mode .typing-indicator .typing-label {
+  color: #31515c !important;
+}
+body.light-mode .typing-indicator .typing-dots span {
+  background: #168d83 !important;
+}
+body.light-mode .send-spinner {
+  border-color: rgba(255,255,255,.38) !important;
+  border-top-color: #ffffff !important;
+}
+
+
+/* Final light-mode visibility fixes: chat-history menu and loading states */
+body.light-mode #sidebarHistoryList .sidebar-chat-item .chat-menu-trigger,
+body.light-mode #sidebarHistoryList .chat-menu-wrapper .chat-menu-trigger {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  flex: 0 0 34px !important;
+  background: #e4f1f2 !important;
+  color: #164b55 !important;
+  border: 1px solid #a9cbd0 !important;
+  border-radius: 8px !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+body.light-mode #sidebarHistoryList .chat-menu-trigger svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  fill: #164b55 !important;
+  color: #164b55 !important;
+  opacity: 1 !important;
+}
+body.light-mode #sidebarHistoryList .chat-menu-trigger:hover,
+body.light-mode #sidebarHistoryList .chat-menu-trigger:focus-visible {
+  background: #ccebe5 !important;
+  color: #075e56 !important;
+  border-color: #65b9aa !important;
+}
+body.light-mode #chatDashboard .input-area #sendBtn,
+body.light-mode #chatDashboard .input-area .send-btn {
+  background: #087f75 !important;
+  color: #ffffff !important;
+  border: 1px solid #087f75 !important;
+}
+body.light-mode #chatDashboard .input-area #sendBtn .send-spinner,
+body.light-mode #chatDashboard .input-area .send-btn .send-spinner {
+  width: 20px !important;
+  height: 20px !important;
+  border: 3px solid rgba(255,255,255,.45) !important;
+  border-top-color: #ffffff !important;
+  border-right-color: #ffffff !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+  box-sizing: border-box !important;
+}
+body.light-mode #chatDashboard #messages .typing-indicator {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: #eef8f7 !important;
+  color: #17334a !important;
+  border: 1px solid #a9d5ce !important;
+  opacity: 1 !important;
+}
+body.light-mode #chatDashboard #messages .typing-indicator .typing-label {
+  color: #244d58 !important;
+  opacity: 1 !important;
+}
+body.light-mode #chatDashboard #messages .typing-indicator .typing-dots span {
+  background: #087f75 !important;
+  opacity: 1 !important;
+}
+
+
+/* Ensure the "Next SI soch raha hai" label stays visible in Light Mode */
+body.light-mode #chatDashboard #messages .typing-indicator,
+body.light-mode #chatDashboard #messages .typing-indicator .typing-label {
+  color: #17334a !important;
+  -webkit-text-fill-color: #17334a !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+body.light-mode #chatDashboard #messages .typing-indicator .typing-label {
+  display: inline-block !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+}
+
+</style>
+</head>
+
+<body>
+<section class="welcome-banner">
+  <nav class="home-links" aria-label="Main information links">
+    <button type="button" onclick="showAbout()">About Us</button>
+    <button type="button" onclick="showContact()">Contact Us</button>
+    <button type="button" onclick="showPrivacy()">Privacy Policy</button>
+  </nav>
+
+  <div class="india-badge">
+  <svg class="india-flag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24" role="img" aria-label="Indian national flag">
+    <rect width="36" height="24" fill="#fff"/>
+    <rect x="0" y="0" width="36" height="8" fill="#FF9933"/>
+    <rect x="0" y="8" width="36" height="8" fill="#FFFFFF"/>
+    <rect x="0" y="16" width="36" height="8" fill="#138808"/>
+    <circle cx="18" cy="12" r="3.35" fill="none" stroke="#000080" stroke-width=".55"/>
+    <g stroke="#000080" stroke-width=".34" stroke-linecap="round">
+      <path d="M18 8.65V15.35" transform="rotate(0 18 12)"/>
+      <path d="M18 8.65V15.35" transform="rotate(15 18 12)"/>
+      <path d="M18 8.65V15.35" transform="rotate(30 18 12)"/>
+      <path d="M18 8.65V15.35" transform="rotate(45 18 12)"/>
+      <path d="M18 8.65V15.35" transform="rotate(60 18 12)"/>
+      <path d="M18 8.65V15.35" transform="rotate(75 18 12)"/>
+      <path d="M18 8.65V15.35" transform="rotate(90 18 12)"/>
+      <path d="M18 8.65V15.35" transform="rotate(105 18 12)"/>
+      <path d="M18 8.65V15.35" transform="rotate(120 18 12)"/>
+      <path d="M18 8.65V15.35" transform="rotate(135 18 12)"/>
+      <path d="M18 8.65V15.35" transform="rotate(150 18 12)"/>
+      <path d="M18 8.65V15.35" transform="rotate(165 18 12)"/>
+    </g>
+    <circle cx="18" cy="12" r=".42" fill="#000080"/>
+  </svg>
+  <span>INDIAN AI PLATFORM</span>
+</div>
+
+  <h1>Welcome to <span>Next SI</span></h1>
+
+  <p class="hero-kicker">Your AI-Powered Workspace</p>
+
+  <p class="hero-description">Explore the future of artificial intelligence. Get clear answers, learn new skills and bring your ideas to life.</p>
+
+  <div class="hero-features" aria-label="Platform features">
+    <span>Smart AI Assistant</span>
+    <span>Learning & Research</span>
+    <span>Ideas & Creativity</span>
+  </div>
+
+  <button class="start-btn" onclick="showDashboard()">
+    Start Chatting <span aria-hidden="true">→</span>
+  </button>
+</section>
+<!-- Next SI About Us Page -->
+
+<section class="about-page" id="aboutPage" style="display:none !important;">
+
+  <div class="about-container">
+
+    <h1>About Next SI</h1>
+
+    <p>
+      Welcome to Next SI, an AI-powered digital platform
+      designed to make artificial intelligence easier
+      and more accessible.
+    </p>
+
+    <h2>Our Mission</h2>
+
+    <p>
+      Our mission is to provide a simple and useful
+      workspace where users can explore AI technology,
+      learn new things, improve their skills and get
+      help with everyday tasks.
+    </p>
+
+    <h2>What We Offer</h2>
+
+    <p>
+      Next SI provides AI-powered assistance for
+      conversations, coding, mathematics, science,
+      education and technology-related questions.
+    </p>
+
+    <h2>Our Vision</h2>
+
+    <p>
+      We aim to make modern AI technology easier to
+      understand and use through a simple and
+      user-friendly platform.
+    </p>
+
+   <h2>Contact</h2>
+
+<p>
+  Have questions, feedback or suggestions?
+  We'd love to hear from you.
+</p>
+
+<button class="about-back-btn" onclick="showContact()">
+  Contact Us
+</button>
+
+    <button class="about-back-btn" onclick="showHome()">
+      Back to Home
+    </button>
+
+  </div>
+</section>
+
+<!-- Next SI Contact Us Page -->
+<section class="about-page" id="contactPage" style="display:none !important;">
+
+  <div class="about-container">
+
+    <h1>Contact Us</h1>
+
+    <p>Have a question, suggestion, or problem? Contact us.</p>
+
+    <form onsubmit="sendContactMessage(event)">
+
+      <input type="text" id="contactName"
+        placeholder="Your Name" required>
+
+      <input type="email" id="contactEmail"
+        placeholder="Your Email" required>
+
+      <textarea id="contactMessage"
+        placeholder="Your Message" required></textarea>
+
+      <button type="submit">Send Message</button>
+
+    </form>
+
+    <p>
+      Email:
+      <a href="mailto:kamleshsaini941320@gmail.com">
+        kamleshsaini941320@gmail.com
+      </a>
+    </p>
+
+    <button class="about-back-btn" onclick="showHome()">
+      Back to Home
+    </button>
+
+  </div>
+
+</section>
+
+<!-- Next SI Privacy Policy Page -->
+<section class="about-page" id="privacyPage" style="display:none !important;">
+  <div class="about-container">
+    <h1>Privacy Policy</h1>
+    <p><strong>Last updated:</strong> 29 November 2026</p>
+    <p>Next SI respects your privacy. This policy explains what information may be processed when you use this website, why it is used, and the choices available to you.</p>
+
+    <h2>1. Information You Provide</h2>
+    <p><strong>AI chats:</strong> The messages you send to Next SI and the saved memories you choose to include may be sent to the AI service provider to generate a response. Avoid entering passwords, payment details, or other sensitive personal information.</p>
+    <p><strong>Contact form:</strong> If you contact us, we receive the name, email address and message that you submit. This information is used to respond to your request and may be handled by the email and service providers needed to deliver the message.</p>
+
+    <h2>2. Information Stored on Your Device</h2>
+    <p>Next SI uses your browser's local storage to keep chat history, saved memories and your theme preference on your device. These items are stored in your browser and may remain there until you delete them or clear the browser's site data. Anyone with access to your unlocked device or browser profile may be able to see locally stored information. Local storage is different from browser cookies.</p>
+
+    <h2>3. How Information Is Used</h2>
+    <p>Information is used to provide AI replies, maintain your local chat experience, respond to contact requests, prevent spam and protect the service from misuse.</p>
+
+    <h2>4. Third-Party Services</h2>
+    <p>Some features rely on third-party service providers, such as AI, hosting, speech-recognition or email providers. When a feature is used, relevant information may be processed by the provider to deliver that feature. Each provider handles information under its own privacy terms and policies.</p>
+
+    <h2>5. Voice Input</h2>
+    <p>If you use voice typing, your browser or device's speech-recognition service may process your speech to convert it into text. Availability and handling depend on your browser and its provider. Next SI does not provide a separate audio-recording storage feature.</p>
+
+    <h2>6. Cookies, Advertising and Google AdSense</h2>
+    <p>At present, this policy does not mean that Google AdSense advertising is active on Next SI. If Google AdSense or another advertising service is added and ads are displayed, Google and its advertising partners may use cookies, web beacons, pixels, IP addresses and other identifiers to deliver, measure and improve ads, limit repeated ads, detect invalid activity and, where permitted by the user's settings and applicable requirements, show ads based on visits to this or other websites.</p>
+    <p>When advertising is served, third-party vendors, including Google, may place and read cookies in a visitor's browser, or use web beacons, IP addresses and similar identifiers as a result of ad serving on this website. These third parties may process information about the browser, device, page visited and ad interactions. Their practices are governed by their own privacy policies.</p>
+    <p>Users can manage Google's personalized advertising choices through <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. Information about opting out of some third-party vendors' personalized advertising is available at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">YourAdChoices</a>.</p>
+    <p>For details about Google's handling of information on partner websites and apps, read <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a>. We will update this policy if the advertising services used on Next SI change. Where required by applicable law or Google policy, appropriate consent and privacy choices will be provided before relevant advertising technologies are used.</p>
+
+    <h2>7. Sharing and Selling</h2>
+    <p>We do not sell personal information. Information may be shared with the service providers described in this policy only as needed to operate the website, provide AI responses, handle contact messages, deliver advertising if enabled, and protect the service. Information may also be disclosed when required by applicable law.</p>
+
+    <h2>8. Retention and Deletion</h2>
+    <p>Chat history and saved memories stored in your browser can be removed using the website's available delete controls or by clearing this site's browser storage. Contact messages may be retained in our email systems for as long as reasonably needed to handle and follow up on the request. A fixed automatic deletion schedule for contact emails is not currently promised.</p>
+
+    <h2>9. Security</h2>
+    <p>We take reasonable steps to protect information and maintain the safety of the website. However, no website or internet transmission can be guaranteed completely secure.</p>
+
+    <h2>10. Your Choices and Privacy Requests</h2>
+    <p>You can choose what you type into the AI chat or contact form, delete locally saved chats and memories using available controls, clear Next SI site data in your browser, and use the advertising preference controls linked above if Google advertising is shown. You may contact us with privacy questions or requests.</p>
+
+    <h2>11. Contact</h2>
+    <p>For privacy-related questions, email <a href="mailto:kamleshsaini941320@gmail.com">kamleshsaini941320@gmail.com</a> or use the Contact Us page.</p>
+
+    <button class="about-back-btn" onclick="showContact()">Contact Us</button>
+    <button class="about-back-btn" onclick="showHome()">Back to Home</button>
+  </div>
+</section>
+
+<div class="container" id="chatDashboard" style="display: none;" onclick="closeSidebar()">
+<button class="menu-toggle" onclick="event.stopPropagation(); toggleSidebar()">
+  ☰
+</button>
+<aside class="sidebar" onclick="event.stopPropagation()">
+
+  <!-- Brand -->
+  <div class="sidebar-brand">
+    <h2>
+      <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 2L14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z"/>
+      </svg>
+      Next SI
+    </h2>
+    <p>Your AI Workspace</p>
+  </div>
+
+  <!-- New Chat -->
+  <button class="sidebar-new-chat" onclick="newChat()">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12h14"/>
+    </svg>
+    New Chat
+  </button>
+
+  <!-- Chat History -->
+  <button class="sidebar-history-toggle" onclick="toggleChatHistory()">
+
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+      <path d="M3 3v5h5"/>
+      <path d="M12 7v5l3 2"/>
+    </svg>
+
+    Chat History
+    <span id="historyArrow">⌄</span>
+  </button>
+
+  <!-- History Panel -->
+  <div id="chatHistoryPanel" style="display:none;">
+
+    <div class="sidebar-search">
+      <input
+        type="text"
+        id="sidebarChatSearch"
+        placeholder="Search chats..."
+        oninput="filterSidebarChats()"
+      >
+    </div>
+
+    <div id="sidebarHistoryList" class="sidebar-history-list"></div>
+
+  </div>
+
+  <div class="sidebar-divider"></div>
+
+  <!-- System Controls -->
+  <h3 class="sidebar-heading">SYSTEM CONTROLS</h3>
+
+  <button onclick="showHome()">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>
+    </svg>
+    Back to Home
+  </button>
+
+  <button onclick="toggleTheme()" id="themeBtn">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
+    </svg>
+    <span id="themeBtnText">Light Mode</span>
+  </button>
+
+  <button onclick="saveMemoryPrompt()">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3Z"/>
+      <path d="M9 22h6M9 19h6"/>
+    </svg>
+    Save Memory
+  </button>
+
+  <button onclick="showMemories()">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M4 5h16M4 10h16M4 15h10M4 20h10"/>
+      <circle cx="19" cy="18" r="3"/>
+    </svg>
+    View Memories
+  </button>
+
+  <div class="sidebar-divider"></div>
+
+  <!-- Quick AI Tools -->
+  <h3 class="sidebar-heading">QUICK AI TOOLS</h3>
+
+  <button onclick="quickAsk('Help me with coding')">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/>
+    </svg>
+    Coding Help
+  </button>
+
+  <button onclick="quickAsk('Help me with Maths and Science')">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="4" y="3" width="16" height="18" rx="2"/>
+      <path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>
+    </svg>
+    Maths & Science
+  </button>
+
+  <button onclick="quickAsk('Give me a business idea')">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+      <path d="M9 9h.01M15 9h.01"/>
+    </svg>
+    Business Ideas
+  </button>
+
+  <button onclick="quickAsk('Tell me about AI technology')">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="4" y="4" width="16" height="16" rx="4"/>
+      <path d="M9 9h.01M15 9h.01M9 15c1.5 1.5 4.5 1.5 6 0M12 1v3M12 20v3M1 12h3M20 12h3"/>
+    </svg>
+    AI Technology
+  </button>
+
+</aside>
+
+<main class="main">
+
+
+<div class="chatbox">
+
+<div id="messages">
+  <div class="message bot">
+    Hello! 👋 Welcome to Next SI Intelligence.<br>
+    Ask me anything in Hindi or English!
+  </div>
+</div>
+<div class="input-area">
+
+  <textarea
+    style="border: none !important; outline: none !important; box-shadow: none !important; background: transparent !important;"
+    id="question"
+    placeholder="Message Next SI..."
+    rows="1"
+    oninput="this.style.height='auto'; this.style.height=Math.min(this.scrollHeight,150)+'px'"
+    onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendMessage()}"
+  ></textarea>
+
+  <!-- Microphone Button -->
+  <button class="mic-btn" type="button"
+    onclick="startVoiceInput()" id="voiceBtn" title="Voice Input">
+
+    <svg viewBox="0 0 24 24" width="22" height="22"
+      fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="2" width="6" height="12" rx="3"/>
+      <path d="M5 10a7 7 0 0 0 14 0"/>
+      <path d="M12 17v5M9 22h6"/>
+    </svg>
+
+  </button>
+
+  <!-- Send Button -->
+  <button class="send-btn" id="sendBtn" type="button"
+    onclick="sendMessage()" title="Send Message" aria-label="Send Message">
+
+    <svg viewBox="0 0 24 24" width="21" height="21"
+      fill="none" stroke="currentColor" stroke-width="2.3"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5"/>
+      <path d="m6 11 6-6 6 6"/>
+    </svg>
+
+  </button>
+
+</div>
+
+</div>
+</main>
+</div>
+
+<script>
+const STORAGE_KEY = "nextSIAllChats";
+
+let chats = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let activeChatId = null;
+ // Home पर वापस जाना
+function showHome() {
+  const dashboard = document.getElementById("chatDashboard");
+
+  dashboard.classList.remove("chat-active");
+  dashboard.style.display = "none";
+
+  document.querySelector(".welcome-banner").style.setProperty("display", "block", "important");
+  document.getElementById("aboutPage").style.display = "none";
+  document.getElementById("contactPage").style.display = "none";
+  document.getElementById("privacyPage").style.display = "none";
+
+  document.body.classList.remove("sidebar-open");
+
+  document.querySelectorAll(".chat-dropdown-menu").forEach(menu => {
+    menu.style.display = "none";
+  });
+}
+
+// About Us Page खोलना
+function showAbout() {
+  const dashboard = document.getElementById("chatDashboard");
+
+  dashboard.classList.remove("chat-active");
+  dashboard.style.display = "none";
+
+  document.querySelector(".welcome-banner").style.setProperty("display", "none", "important");
+  document.getElementById("aboutPage").style.setProperty("display", "block", "important");
+  document.getElementById("contactPage").style.setProperty("display", "none", "important");
+  document.getElementById("privacyPage").style.setProperty("display", "none", "important");
+
+  document.body.classList.remove("sidebar-open");
+
+  document.querySelectorAll(".chat-dropdown-menu").forEach(menu => {
+    menu.style.display = "none";
+  });
+}
+
+// Contact Us Page खोलना
+function showContact() {
+  const dashboard = document.getElementById("chatDashboard");
+
+  dashboard.classList.remove("chat-active");
+  dashboard.style.display = "none";
+
+  document.querySelector(".welcome-banner").style.setProperty("display", "none", "important");
+  document.getElementById("aboutPage").style.setProperty("display", "none", "important");
+  document.getElementById("contactPage").style.setProperty("display", "block", "important");
+  document.getElementById("privacyPage").style.setProperty("display", "none", "important");
+
+  document.body.classList.remove("sidebar-open");
+
+  document.querySelectorAll(".chat-dropdown-menu").forEach(menu => {
+    menu.style.display = "none";
+  });
+}
+
+// Privacy Policy Page खोलना
+function showPrivacy() {
+  const dashboard = document.getElementById("chatDashboard");
+  dashboard.classList.remove("chat-active");
+  dashboard.style.display = "none";
+  document.querySelector(".welcome-banner").style.setProperty("display", "none", "important");
+  document.getElementById("aboutPage").style.setProperty("display", "none", "important");
+  document.getElementById("contactPage").style.setProperty("display", "none", "important");
+  document.getElementById("privacyPage").style.setProperty("display", "block", "important");
+  document.body.classList.remove("sidebar-open");
+}
+
+// Dashboard खोलना — Home screen को पूरी तरह छिपाकर Chat को full screen दिखाना
+function showDashboard() {
+  const home = document.querySelector(".welcome-banner");
+  const about = document.getElementById("aboutPage");
+  const contact = document.getElementById("contactPage");
+  const privacy = document.getElementById("privacyPage");
+  const dashboard = document.getElementById("chatDashboard");
+
+  // बाकी सभी pages छिपाएँ ताकि Dashboard उनके नीचे न खुले
+  [home, about, contact, privacy].forEach(page => {
+    if (page) page.style.setProperty("display", "none", "important");
+  });
+
+  dashboard.classList.add("chat-active");
+  dashboard.style.setProperty("display", "flex", "important");
+  dashboard.scrollTop = 0;
+  document.body.classList.remove("sidebar-open");
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+// पुराने Chat History को सुरक्षित रखना
+const oldHistory = localStorage.getItem("nextSIChatHistory");
+
+if (chats.length === 0 && oldHistory) {
+  try {
+    chats.push({
+      id: Date.now(),
+      title: "Old Chat",
+      date: new Date().toISOString(),
+      messages: JSON.parse(oldHistory)
+    });
+  } catch (e) {
+    console.log("Old history could not be loaded");
+  }
+}
+
+function saveAllChats() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+}
+
+function createChat() {
+  const chat = {
+    id: Date.now(),
+    title: "New Chat",
+    date: new Date().toISOString(),
+    messages: []
+  };
+
+  chats.unshift(chat);
+  activeChatId = chat.id;
+
+  saveAllChats();
+  return chat;
+}
+
+function getActiveChat() {
+  return chats.find(chat => chat.id === activeChatId);
+}
+
+function saveChatHistory() {
+  const chat = getActiveChat();
+  if (!chat) return;
+
+  const box = document.getElementById("messages");
+
+  chat.messages = Array.from(box.children).map(msg => ({
+    // Save the original AI text (including line breaks and bullet markers),
+    // not textContent from the formatted HTML which flattens paragraphs.
+    text: msg.dataset.rawText ?? msg.textContent,
+    type: msg.className.replace("message ", "")
+  }));
+  
+  const firstUser = chat.messages.find(m => m.type === "user");
+
+  if (firstUser && chat.title === "New Chat") {
+    chat.title = firstUser.text.replace("You: ", "").slice(0, 30);
+  }
+
+  chat.date = new Date().toISOString();
+
+  saveAllChats();
+}
+function renderFormattedText(container, text) {
+
+  // Markdown cleanup
+  text = text.replace(/\\\*/g, "*");
+
+  // Headings को अलग करना
+  text = text.replace(/\s*(#{1,3})\s*/g, "\n$1 ");
+
+  // Bullet Points को अलग करना
+  text = text.replace(/(^|[\s।.!?])\*(?!\*)\s+/g, "$1\n• ");
+
+  // Bold heading के बाद नई लाइन
+  text = text.replace(/(\*\*[^*]+\*\*:)\s*/g, "$1\n");
+
+  const lines = text.split("\n");
+
+  lines.forEach(line => {
+
+    const trimmed = line.trim();
+
+    if (!trimmed) return;
+
+    let element;
+    let content = trimmed;
+
+    // Heading
+    const heading = trimmed.match(/^#{1,3}\s*(.*)/);
+
+    // Numbering
+    const number = trimmed.match(/^(\d+)\.\s+(.*)/);
+
+    // Bullet
+    if (heading) {
+      element = document.createElement("h3");
+      content = heading[1];
+    }
+    else if (number) {
+      element = document.createElement("p");
+      content = number[1] + ". " + number[2];
+    }
+    else {
+      element = document.createElement("p");
+    }
+
+    // Bold formatting
+    const parts = content.split(/(\*\*.*?\*\*)/g);
+
+    parts.forEach(part => {
+
+      if (part.startsWith("**") && part.endsWith("**")) {
+
+        const bold = document.createElement("strong");
+        bold.textContent = part.slice(2, -2);
+        element.appendChild(bold);
+
+      } else {
+
+        element.appendChild(document.createTextNode(part));
+
+      }
+
+    });
+
+    container.appendChild(element);
+
+  });
+}
+function createBotMessageActions(messageElement, text) {
+  const actions = document.createElement("div");
+  actions.className = "message-actions";
+
+  // Copy
+  const copyBtn = document.createElement("button");
+  copyBtn.className = "message-action-btn";
+  copyBtn.type = "button";
+  copyBtn.title = "Copy";
+  copyBtn.setAttribute("aria-label", "Copy response");
+  const copyIcon = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>`;
+  copyBtn.innerHTML = copyIcon;
+  copyBtn.onclick = async function () {
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.title = "Copied!";
+      copyBtn.innerHTML = "✓";
+      setTimeout(() => {
+        copyBtn.innerHTML = copyIcon;
+        copyBtn.title = "Copy";
+      }, 1600);
+    } catch (error) {
+      copyBtn.title = "Copy failed";
+    }
+  };
+  actions.appendChild(copyBtn);
+
+  // Speak
+  const speakBtn = document.createElement("button");
+  speakBtn.className = "message-action-btn";
+  speakBtn.type = "button";
+  speakBtn.title = "Speak";
+  speakBtn.setAttribute("aria-label", "Read response aloud");
+  speakBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>`;
+  speakBtn.onclick = function () {
+    if (!("speechSynthesis" in window)) {
+      alert("Voice output is not supported.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = /[\u0900-\u097F]/.test(text) ? "hi-IN" : "en-US";
+    speech.rate = 1;
+    speech.pitch = 1;
+    window.speechSynthesis.speak(speech);
+  };
+  actions.appendChild(speakBtn);
+
+  // Stop voice
+  const stopBtn = document.createElement("button");
+  stopBtn.className = "message-action-btn";
+  stopBtn.type = "button";
+  stopBtn.title = "Stop Voice";
+  stopBtn.setAttribute("aria-label", "Stop voice playback");
+  stopBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>`;
+  stopBtn.onclick = function () {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  };
+  actions.appendChild(stopBtn);
+
+  messageElement.appendChild(actions);
+}
+
+function addMessage(text, type) {
+  const box = document.getElementById("messages");
+  const msg = document.createElement("div");
+  msg.className = "message " + type;
+  msg.dataset.rawText = text;
+
+  const content = document.createElement("div");
+  content.className = type === "bot" ? "bot-content" : "user-content";
+
+  if (type === "bot") {
+    renderFormattedText(content, text);
+    createBotMessageActions(msg, text);
+  } else {
+    content.textContent = text;
+  }
+
+  // Keep action bar after the complete AI response.
+  msg.insertBefore(content, msg.firstChild);
+  box.appendChild(msg);
+  box.scrollTop = box.scrollHeight;
+  saveChatHistory();
+}
+
+function displayChat(chat) {
+  const box = document.getElementById("messages");
+  box.innerHTML = "";
+
+  chat.messages.forEach(msg => {
+    const element = document.createElement("div");
+    element.className = "message " + msg.type;
+    element.dataset.rawText = msg.text;
+
+    const content = document.createElement("div");
+    content.className = msg.type === "bot" ? "bot-content" : "user-content";
+
+    if (msg.type === "bot") {
+      renderFormattedText(content, msg.text);
+      createBotMessageActions(element, msg.text);
+    } else {
+      content.textContent = msg.text;
+    }
+
+    element.insertBefore(content, element.firstChild);
+    box.appendChild(element);
+  });
+
+  box.scrollTop = box.scrollHeight;
+}
+
+function loadChatHistory() {
+  if (chats.length === 0) {
+    createChat();
+
+    addMessage(
+      "Hello! 👋 Welcome to Next SI AI. Ask me anything!",
+      "bot"
+    );
+
+    return;
+  }
+
+  activeChatId = chats[0].id;
+  displayChat(chats[0]);
+}
+  // Next SI AI Memory System
+
+const MEMORY_KEY = "nextSIMemories";
+
+function getMemories() {
+  return JSON.parse(localStorage.getItem(MEMORY_KEY) || "[]");
+}
+
+function saveMemory(memory) {
+  const memories = getMemories();
+
+  if (!memory.trim()) return;
+
+  memories.push({
+    id: Date.now(),
+    text: memory.trim()
+  });
+
+  localStorage.setItem(MEMORY_KEY, JSON.stringify(memories));
+}
+
+function deleteMemory(id) {
+  const memories = getMemories().filter(
+    memory => memory.id !== id
+  );
+
+  localStorage.setItem(MEMORY_KEY, JSON.stringify(memories));
+}
+
+// Delete All Memories
+function clearMemories() {
+  if (confirm("क्या आप सभी Memories हटाना चाहते हैं?")) {
+    localStorage.removeItem(MEMORY_KEY);
+    alert("All memories deleted!");
+    showMemories();
+  }
+}
+
+// Save Memory manually
+function saveMemoryPrompt() {
+  const memory = prompt("क्या याद रखना है?");
+
+  if (memory && memory.trim()) {
+    saveMemory(memory);
+    alert("🧠 Memory saved successfully!");
+  }
+}
+
+// View Saved Memories
+function showMemories() {
+  const box = document.getElementById("messages");
+  box.innerHTML = "";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "🧠 My Memories";
+  box.appendChild(heading);
+
+  const memories = getMemories();
+
+  if (memories.length === 0) {
+    box.append("No memories saved yet.");
+    return;
+  }
+
+  memories.forEach(memory => {
+    const item = document.createElement("div");
+    item.className = "history-item";
+
+    const text = document.createElement("p");
+    text.textContent = memory.text;
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "🗑️ Delete";
+
+    deleteBtn.onclick = () => {
+      deleteMemory(memory.id);
+      showMemories();
+    };
+
+    item.appendChild(text);
+    item.appendChild(deleteBtn);
+    box.appendChild(item);
+  });
+
+  const clearBtn = document.createElement("button");
+  clearBtn.textContent = "Delete All Memories 🗑️";
+  clearBtn.onclick = clearMemories;
+
+  box.appendChild(clearBtn);
+}
+let isSendingMessage = false;
+let sendButtonOriginalHTML = null;
+
+async function sendMessage() {
+  const input = document.getElementById("question");
+  const text = input.value.trim();
+
+  // खाली संदेश या पहले से चल रहे अनुरोध को दोबारा न भेजें।
+  if (!text || isSendingMessage) return;
+
+  const sendButton = document.getElementById("sendBtn");
+  if (sendButton) {
+    if (sendButtonOriginalHTML === null) {
+      sendButtonOriginalHTML = sendButton.innerHTML;
+    }
+    sendButton.disabled = true;
+    sendButton.setAttribute("aria-label", "Sending message");
+    sendButton.title = "Sending...";
+    sendButton.innerHTML = '<span class="send-spinner" aria-hidden="true"></span>';
+  }
+  isSendingMessage = true;
+
+  // Mobile par Send button na ho to Enter se bheje gaye message ke dauran
+  // input ko temporarily lock karke loading state dikhayein.
+  const originalPlaceholder = input.placeholder;
+  input.disabled = true;
+  input.placeholder = "Next SI जवाब तैयार कर रहा है...";
+  input.setAttribute("aria-busy", "true");
+
+  const voiceButton = document.getElementById("voiceBtn");
+  if (voiceButton) voiceButton.disabled = true;
+
+  let thinking = null;
+
+  try {
+    if (!getActiveChat()) createChat();
+
+    addMessage("You: " + text, "user");
+    input.value = "";
+    input.style.height = "auto";
+
+    thinking = document.createElement("div");
+    thinking.className = "message bot typing-indicator";
+    thinking.setAttribute("role", "status");
+    thinking.setAttribute("aria-label", "Next SI is thinking");
+    thinking.innerHTML = `
+      <span class="typing-label">Next SI सोच रहा है</span>
+      <span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+    `;
+
+    const messagesBox = document.getElementById("messages");
+    messagesBox.appendChild(thinking);
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+
+    const response = await fetch(
+      "https://next-si-ai.kamleshsaini941320.workers.dev/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: text,
+          memories: getMemories().map(memory => memory.text)
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(JSON.stringify(data.details || data));
+    }
+
+    const rawAnswer = data.answer || "";
+    const suggestionMatch = rawAnswer.match(/MEMORY_SUGGESTION:\s*(.+)/i);
+    const cleanAnswer = rawAnswer.replace(/^\s*MEMORY_SUGGESTION:.*$/im, "").trim();
+
+    thinking.remove();
+    thinking = null;
+    addMessage(cleanAnswer, "bot");
+
+    // Ask permission to save memory
+    if (suggestionMatch) {
+      const suggestedMemory = suggestionMatch[1].trim();
+      if (
+        suggestedMemory &&
+        confirm("🧠 क्या इस बात को Memory में सेव करना चाहते हैं?\n\n" + suggestedMemory)
+      ) {
+        saveMemory(suggestedMemory);
+        alert("✅ Memory Saved Successfully!");
+      }
+    }
+
+  } catch (error) {
+    if (thinking) thinking.remove();
+    addMessage(
+      "Connection Error: " + error.message,
+      "bot"
+    );
+    console.error("Next SI Error:", error);
+  } finally {
+    isSendingMessage = false;
+    input.disabled = false;
+    input.placeholder = originalPlaceholder;
+    input.removeAttribute("aria-busy");
+    if (voiceButton) voiceButton.disabled = false;
+    if (sendButton) {
+      sendButton.disabled = false;
+      sendButton.innerHTML = sendButtonOriginalHTML || sendButton.innerHTML;
+      sendButton.setAttribute("aria-label", "Send Message");
+      sendButton.title = "Send Message";
+    }
+  }
+}
+
+function quickAsk(text) {
+  document.getElementById("question").value = text;
+  document.getElementById("question").focus();
+}
+
+function newChat() {
+  const chat = createChat();
+
+  displayChat(chat);
+
+  addMessage(
+    "Hello! 👋 Welcome to Next SI AI. Ask me anything!",
+    "bot"
+  );
+
+  document.getElementById("chatHistoryPanel").style.display = "block";
+  document.getElementById("historyArrow").textContent = "⌃";
+
+  renderSidebarHistory();
+}
+
+function openChat(id) {
+  const chat = chats.find(c => c.id === id);
+
+  if (!chat) return;
+
+  activeChatId = id;
+  displayChat(chat);
+
+  renderSidebarHistory();
+}
+
+function deleteChat(id) {
+  if (!confirm("क्या आप यह Chat Delete करना चाहते हैं?")) return;
+
+  chats = chats.filter(chat => chat.id !== id);
+
+  if (activeChatId === id) {
+    if (chats.length > 0) {
+      activeChatId = chats[0].id;
+      displayChat(chats[0]);
+    } else {
+      const chat = createChat();
+      displayChat(chat);
+    }
+  }
+
+  saveAllChats();
+  renderSidebarHistory();
+}
+
+function showHistory() {
+  renderSidebarHistory();
+}
+function toggleChatHistory() {
+  const panel = document.getElementById("chatHistoryPanel");
+  const arrow = document.getElementById("historyArrow");
+
+  if (panel.style.display === "none") {
+    panel.style.display = "block";
+    arrow.textContent = "⌃";
+    renderSidebarHistory();
+  } else {
+    panel.style.display = "none";
+    arrow.textContent = "⌄";
+  }
+}
+
+function renderSidebarHistory() {
+  const list = document.getElementById("sidebarHistoryList");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  if (!chats || chats.length === 0) {
+    list.textContent = "No chats yet";
+    return;
+  }
+
+  chats.slice().reverse().forEach(chat => {
+
+    const item = document.createElement("div");
+    item.className = "sidebar-chat-item";
+
+    if (chat.id === activeChatId) {
+      item.classList.add("active");
+    }
+
+    // Chat Title
+    const openBtn = document.createElement("button");
+    openBtn.className = "sidebar-chat-open";
+    openBtn.textContent = chat.title || "New Chat";
+
+    openBtn.onclick = () => openChat(chat.id);
+
+    // Three Dot Button
+    const menuWrapper = document.createElement("div");
+    menuWrapper.className = "chat-menu-wrapper";
+
+    const menuBtn = document.createElement("button");
+    menuBtn.className = "chat-menu-trigger";
+    menuBtn.title = "More options";
+
+    menuBtn.innerHTML = `
+      <svg viewBox="0 0 24 24" width="20" height="20"
+        fill="currentColor">
+        <circle cx="5" cy="12" r="1.8"/>
+        <circle cx="12" cy="12" r="1.8"/>
+        <circle cx="19" cy="12" r="1.8"/>
+      </svg>
+    `;
+
+    // Dropdown Menu
+    const menu = document.createElement("div");
+    menu.className = "chat-dropdown-menu";
+    menu.style.display = "none";
+
+    // Rename
+    const renameBtn = document.createElement("button");
+
+    renameBtn.innerHTML = `
+      <svg viewBox="0 0 24 24" width="17" height="17"
+        fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+      </svg>
+      <span>Rename</span>
+    `;
+
+    renameBtn.onclick = () => {
+      const newName = prompt("Enter new chat name:", chat.title);
+
+      if (newName && newName.trim()) {
+        chat.title = newName.trim().slice(0, 50);
+        saveAllChats();
+        renderSidebarHistory();
+      }
+    };
+
+    // Export
+    const exportBtn = document.createElement("button");
+
+    exportBtn.innerHTML = `
+      <svg viewBox="0 0 24 24" width="17" height="17"
+        fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 3v12"/>
+        <path d="m7 10 5 5 5-5"/>
+        <path d="M5 19h14"/>
+      </svg>
+      <span>Export Chat</span>
+    `;
+
+    exportBtn.onclick = () => {
+      const content = (chat.messages || [])
+        .map(msg => msg.text || "")
+        .join("\n\n");
+
+      const blob = new Blob([content], {
+        type: "text/plain;charset=utf-8"
+      });
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+
+      a.href = url;
+      a.download = (chat.title || "Next-SI-Chat") + ".txt";
+
+      a.click();
+
+      URL.revokeObjectURL(url);
+      menu.style.display = "none";
+    };
+
+    // Delete
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "chat-delete-option";
+
+    deleteBtn.innerHTML = `
+      <svg viewBox="0 0 24 24" width="17" height="17"
+        fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 6h18"/>
+        <path d="M8 6V4h8v2"/>
+        <path d="m19 6-1 14H6L5 6"/>
+        <path d="M10 11v5M14 11v5"/>
+      </svg>
+      <span>Delete</span>
+    `;
+
+    deleteBtn.onclick = () => deleteChat(chat.id);
+
+    // Add Menu Options
+    menu.append(renameBtn, exportBtn, deleteBtn);
+
+   // Toggle Dropdown
+menuBtn.onclick = (event) => {
+  event.stopPropagation();
+
+  const isOpen = menu.style.display === "block";
+
+  document.querySelectorAll(".chat-dropdown-menu").forEach(m => {
+    m.style.display = "none";
+  });
+
+  if (isOpen) return;
+
+  // Move popup outside sidebar
+  document.body.appendChild(menu);
+
+  menu.style.position = "fixed";
+  menu.style.display = "block";
+  menu.style.zIndex = "999999";
+
+  const rect = menuBtn.getBoundingClientRect();
+  const sidebar = document.querySelector(".sidebar");
+  const sidebarRect = sidebar.getBoundingClientRect();
+
+  const left = Math.min(
+    sidebarRect.right + 12,
+    window.innerWidth - menu.offsetWidth - 10
+  );
+
+  const top = Math.max(
+    10,
+    Math.min(rect.top, window.innerHeight - menu.offsetHeight - 10)
+  );
+
+  menu.style.left = left + "px";
+  menu.style.top = top + "px";
+};
+
+menu.onclick = event => event.stopPropagation();
+
+    menuWrapper.append(menuBtn, menu);
+
+    item.append(openBtn, menuWrapper);
+
+    list.appendChild(item);
+  });
+
+  // Close menu when clicking outside
+  if (!window.nextSIDropdownListener) {
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".chat-dropdown-menu").forEach(menu => {
+        menu.style.display = "none";
+      });
+    });
+
+    window.nextSIDropdownListener = true;
+  }
+}
+function filterSidebarChats() {
+  const input = document.getElementById("sidebarChatSearch");
+  const query = input.value.toLowerCase();
+
+  document.querySelectorAll(".sidebar-chat-item").forEach(item => {
+    const title = item.querySelector(".sidebar-chat-open").textContent;
+    item.style.display = title.toLowerCase().includes(query) ? "flex" : "none";
+  });
+}
+
+window.addEventListener("DOMContentLoaded", loadChatHistory);
+function toggleTheme() {
+  document.body.classList.toggle("light-mode");
+
+  const isLight = document.body.classList.contains("light-mode");
+
+  const themeBtn = document.getElementById("themeBtn");
+
+  themeBtn.innerHTML = isLight
+    ? `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+         <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/>
+       </svg>
+       <span id="themeBtnText">Dark Mode</span>`
+    : `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
+         <circle cx="12" cy="12" r="4"/>
+         <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
+       </svg>
+       <span id="themeBtnText">Light Mode</span>`;
+
+  localStorage.setItem("nextSITheme", isLight ? "light" : "dark");
+}
+// Load saved theme
+const savedTheme = localStorage.getItem("nextSITheme");
+
+if (savedTheme === "light") {
+  document.body.classList.add("light-mode");
+
+  document.getElementById("themeBtn").innerHTML = `
+    <svg viewBox="0 0 24 24" width="19" height="19"
+      fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/>
+    </svg>
+    <span id="themeBtnText">Dark Mode</span>
+  `;
+}
+function startVoiceInput() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice Input is not supported. Please use Chrome.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "hi-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  const voiceBtn = document.getElementById("voiceBtn");
+  const input = document.getElementById("question");
+
+  const micIcon = `
+    <svg viewBox="0 0 24 24" width="22" height="22"
+      fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="2" width="6" height="12" rx="3"/>
+      <path d="M5 10a7 7 0 0 0 14 0"/>
+      <path d="M12 17v5M9 22h6"/>
+    </svg>
+  `;
+
+  recognition.onstart = function () {
+    voiceBtn.innerHTML = micIcon;
+    voiceBtn.classList.add("listening");
+    voiceBtn.title = "Listening...";
+  };
+
+  recognition.onresult = function (event) {
+    input.value = event.results[0][0].transcript;
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 150) + "px";
+  };
+
+  recognition.onerror = function () {
+    alert("Microphone error. Please check microphone permission.");
+  };
+
+  recognition.onend = function () {
+    voiceBtn.innerHTML = micIcon;
+    voiceBtn.classList.remove("listening");
+    voiceBtn.title = "Voice Input";
+  };
+
+  recognition.start();
+}
+function toggleSidebar() {
+  document.body.classList.toggle("sidebar-open");
+}
+function closeSidebar() {
+  document.body.classList.remove("sidebar-open");
+}
+// तुम्हारे बाकी JavaScript functions
+// यहाँ नया sendContactMessage function जोड़ो
+
+async function sendContactMessage(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("contactName").value.trim();
+  const email = document.getElementById("contactEmail").value.trim();
+  const message = document.getElementById("contactMessage").value.trim();
+
+  if (!name || !email || !message) {
+    alert("Please fill in all fields.");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "https://next-si-ai.kamleshsaini941320.workers.dev/contact",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      alert(result.error || "Unable to send message. Please try again.");
+      return;
+    }
+
+    alert("Your message has been sent successfully!");
+    event.target.reset();
+
+  } catch (error) {
+    alert("Something went wrong. Please try again later.");
+  }
+}
+</script>
+</body>
+</html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
