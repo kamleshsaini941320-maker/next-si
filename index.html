@@ -3018,6 +3018,30 @@ body.light-mode #chatDashboard #messages .typing-indicator .typing-label {
   font-size: 14px !important;
 }
 
+
+/* Next SI AI Tools Hub */
+#toolsDashboard, #toolWorkspace { display:none; min-height:100vh; padding:34px 22px; background:var(--nsi-black); color:var(--nsi-white); }
+.tools-wrap { max-width:1120px; margin:0 auto; }
+.tools-top { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:28px; }
+.tools-top h1 { color:var(--nsi-cream); margin:0; font-size:clamp(26px,4vw,36px); }
+.tools-top p { color:var(--nsi-muted); margin:8px 0 0; }
+.tools-back, .tool-back { border:1px solid var(--nsi-border); background:var(--nsi-black-card); color:var(--nsi-cream); padding:11px 16px; border-radius:11px; cursor:pointer; }
+.tools-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:17px; }
+.tool-card { text-align:left; min-height:145px; padding:20px; border:1px solid var(--nsi-border); border-radius:16px; background:linear-gradient(145deg,#211f1b,#171613); color:var(--nsi-white); cursor:pointer; transition:.2s ease; }
+.tool-card:hover { transform:translateY(-4px); border-color:var(--nsi-cream); box-shadow:0 12px 25px rgba(0,0,0,.25); }
+.tool-card .tool-icon { font-size:27px; display:block; margin-bottom:14px; }
+.tool-card strong { display:block; color:var(--nsi-cream); font-size:17px; margin-bottom:7px; }
+.tool-card small { color:var(--nsi-muted); line-height:1.5; font-size:13px; }
+#toolWorkspace .tool-panel { max-width:850px; margin:30px auto; padding:28px; border:1px solid var(--nsi-border); border-radius:18px; background:var(--nsi-black-soft); }
+#toolWorkspace h1 { color:var(--nsi-cream); }
+#toolWorkspace p { color:var(--nsi-muted); line-height:1.7; }
+.tool-status { margin-top:22px; padding:16px; border:1px solid var(--nsi-border); border-radius:12px; background:rgba(238,229,213,.06); color:var(--nsi-muted); }
+body.light-mode #toolsDashboard, body.light-mode #toolWorkspace { background:#f3f0e9; color:#24211c; }
+body.light-mode .tools-top h1, body.light-mode .tool-card strong, body.light-mode #toolWorkspace h1 { color:#28231b; }
+body.light-mode .tools-top p, body.light-mode .tool-card small, body.light-mode #toolWorkspace p { color:#625b50; }
+body.light-mode .tool-card, body.light-mode #toolWorkspace .tool-panel { background:#fffdf8; color:#24211c; border-color:#d7cbb8; }
+body.light-mode .tool-status { color:#625b50; background:#f5f0e7; border-color:#d7cbb8; }
+@media(max-width:600px) { #toolsDashboard,#toolWorkspace { padding:22px 14px; } .tools-top { align-items:flex-start; flex-direction:column; } #toolWorkspace .tool-panel { padding:20px; } }
 </style>
 </head>
 
@@ -3071,6 +3095,45 @@ body.light-mode #chatDashboard #messages .typing-indicator .typing-label {
     Start Chatting <span aria-hidden="true">→</span>
   </button>
 </section>
+
+<!-- Next SI AI Tools Dashboard -->
+<section id="toolsDashboard" aria-label="AI Tools Dashboard">
+  <div class="tools-wrap">
+    <div class="tools-top">
+      <div>
+        <h1>Next SI AI Tools</h1>
+        <p>Choose one tool to open its separate workspace.</p>
+      </div>
+      <button class="tools-back" onclick="showHome()">← Back to Home</button>
+    </div>
+    <div class="tools-grid">
+      <button class="tool-card" onclick="openTool('chatbot')"><span class="tool-icon">💬</span><strong>AI Chatbot</strong><small>Chat, learn and get help with everyday questions.</small></button>
+      <button class="tool-card" onclick="openTool('image-generator')"><span class="tool-icon">🖼️</span><strong>AI Image Generator</strong><small>Create images from text prompts.</small></button>
+      <button class="tool-card" onclick="openTool('image-editor')"><span class="tool-icon">🎨</span><strong>AI Image Editor</strong><small>Edit and transform images.</small></button>
+      <button class="tool-card" onclick="openTool('background-remover')"><span class="tool-icon">✂️</span><strong>Background Remover</strong><small>Remove an image background.</small></button>
+      <button class="tool-card" onclick="openTool('text-video')"><span class="tool-icon">🎬</span><strong>Text to Video</strong><small>Turn a text idea into a video.</small></button>
+      <button class="tool-card" onclick="openTool('image-video')"><span class="tool-icon">🎞️</span><strong>Image to Video</strong><small>Animate a still image.</small></button>
+      <button class="tool-card" onclick="openTool('video-script')"><span class="tool-icon">📝</span><strong>Video Script Generator</strong><small>Draft scripts for your videos.</small></button>
+      <button class="tool-card" onclick="openTool('website-generator')"><span class="tool-icon">🌐</span><strong>Website Generator</strong><small>Plan and generate website layouts.</small></button>
+      <button class="tool-card" onclick="openTool('html-generator')"><span class="tool-icon">⌨️</span><strong>HTML Generator</strong><small>Create HTML code from instructions.</small></button>
+      <button class="tool-card" onclick="openTool('css-generator')"><span class="tool-icon">🎨</span><strong>CSS Generator</strong><small>Create styles and layouts.</small></button>
+      <button class="tool-card" onclick="openTool('javascript-generator')"><span class="tool-icon">⚙️</span><strong>JavaScript Generator</strong><small>Generate JavaScript code and logic.</small></button>
+    </div>
+  </div>
+</section>
+
+<!-- One isolated workspace is shown at a time -->
+<section id="toolWorkspace" aria-live="polite">
+  <div class="tools-wrap">
+    <button class="tool-back" onclick="backToTools()">← All AI Tools</button>
+    <div class="tool-panel">
+      <h1 id="toolWorkspaceTitle">AI Tool</h1>
+      <p id="toolWorkspaceDescription"></p>
+      <div class="tool-status" id="toolWorkspaceStatus">This tool's interface is being prepared. Its AI service will be connected separately.</div>
+    </div>
+  </div>
+</section>
+
 <!-- Next SI About Us Page -->
 
 <section class="about-page" id="aboutPage" style="display:none !important;">
@@ -3272,6 +3335,11 @@ body.light-mode #chatDashboard #messages .typing-indicator .typing-label {
 
   <div class="sidebar-divider"></div>
 
+  <button onclick="backToTools()">
+    <span aria-hidden="true">▦</span>
+    AI Tools Dashboard
+  </button>
+
   <!-- System Controls -->
   <h3 class="sidebar-heading">SYSTEM CONTROLS</h3>
 
@@ -3407,24 +3475,21 @@ let activeChatId = null;
  // Home पर वापस जाना
 function showHome() {
   const dashboard = document.getElementById("chatDashboard");
-
   dashboard.classList.remove("chat-active");
   dashboard.style.display = "none";
-
   document.querySelector(".welcome-banner").style.setProperty("display", "block", "important");
-  document.getElementById("aboutPage").style.display = "none";
-  document.getElementById("contactPage").style.display = "none";
-  document.getElementById("privacyPage").style.display = "none";
-
-  document.body.classList.remove("sidebar-open");
-
-  document.querySelectorAll(".chat-dropdown-menu").forEach(menu => {
-    menu.style.display = "none";
+  ["toolsDashboard","toolWorkspace","aboutPage","contactPage","privacyPage"].forEach(id => {
+    const page = document.getElementById(id);
+    if (page) page.style.setProperty("display", "none", "important");
   });
+  document.body.classList.remove("sidebar-open");
+  document.querySelectorAll(".chat-dropdown-menu").forEach(menu => menu.style.display = "none");
 }
 
 // About Us Page खोलना
 function showAbout() {
+  ["toolsDashboard","toolWorkspace"].forEach(id => { const page = document.getElementById(id); if (page) page.style.setProperty("display", "none", "important"); });
+
   const dashboard = document.getElementById("chatDashboard");
 
   dashboard.classList.remove("chat-active");
@@ -3444,6 +3509,8 @@ function showAbout() {
 
 // Contact Us Page खोलना
 function showContact() {
+  ["toolsDashboard","toolWorkspace"].forEach(id => { const page = document.getElementById(id); if (page) page.style.setProperty("display", "none", "important"); });
+
   const dashboard = document.getElementById("chatDashboard");
 
   dashboard.classList.remove("chat-active");
@@ -3463,6 +3530,8 @@ function showContact() {
 
 // Privacy Policy Page खोलना
 function showPrivacy() {
+  ["toolsDashboard","toolWorkspace"].forEach(id => { const page = document.getElementById(id); if (page) page.style.setProperty("display", "none", "important"); });
+
   const dashboard = document.getElementById("chatDashboard");
   dashboard.classList.remove("chat-active");
   dashboard.style.display = "none";
@@ -3475,21 +3544,57 @@ function showPrivacy() {
 
 // Dashboard खोलना — Home screen को पूरी तरह छिपाकर Chat को full screen दिखाना
 function showDashboard() {
-  const home = document.querySelector(".welcome-banner");
-  const about = document.getElementById("aboutPage");
-  const contact = document.getElementById("contactPage");
-  const privacy = document.getElementById("privacyPage");
-  const dashboard = document.getElementById("chatDashboard");
-
-  // बाकी सभी pages छिपाएँ ताकि Dashboard उनके नीचे न खुले
-  [home, about, contact, privacy].forEach(page => {
+  // Start button opens the AI Tools dashboard, not the chatbot directly.
+  const ids = ["welcomeBanner","chatDashboard","toolWorkspace","aboutPage","contactPage","privacyPage"];
+  ids.forEach(id => {
+    const page = document.getElementById(id);
     if (page) page.style.setProperty("display", "none", "important");
   });
-
-  dashboard.classList.add("chat-active");
-  dashboard.style.setProperty("display", "flex", "important");
-  dashboard.scrollTop = 0;
+  document.querySelector(".welcome-banner").style.setProperty("display", "none", "important");
+  document.getElementById("toolsDashboard").style.setProperty("display", "block", "important");
   document.body.classList.remove("sidebar-open");
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+const nextSIToolDetails = {
+  "image-generator": ["AI Image Generator","Create an image from a written description. The image-generation service has not been connected yet."],
+  "image-editor": ["AI Image Editor","Choose this workspace for image editing. The image-editing service has not been connected yet."],
+  "background-remover": ["Background Remover","This workspace will remove backgrounds after a suitable image service is connected."],
+  "text-video": ["Text to Video","This workspace will create videos from text after a video service is connected."],
+  "image-video": ["Image to Video","This workspace will animate images after a video service is connected."],
+  "video-script": ["Video Script Generator","This tool will help draft video scripts. Its AI connection will be added separately."],
+  "website-generator": ["Website Generator","This workspace will help create website projects. Its tool-specific interface and connection will be added separately."],
+  "html-generator": ["HTML Generator","This workspace will generate HTML after its tool interface is connected."],
+  "css-generator": ["CSS Generator","This workspace will generate CSS after its tool interface is connected."],
+  "javascript-generator": ["JavaScript Generator","This workspace will generate JavaScript after its tool interface is connected."]
+};
+
+function openTool(toolId) {
+  if (toolId === "chatbot") {
+    document.getElementById("toolsDashboard").style.display = "none";
+    document.getElementById("toolWorkspace").style.display = "none";
+    document.getElementById("chatDashboard").classList.add("chat-active");
+    document.getElementById("chatDashboard").style.setProperty("display", "flex", "important");
+    document.body.classList.remove("sidebar-open");
+    window.scrollTo({ top: 0, behavior: "instant" });
+    return;
+  }
+  const details = nextSIToolDetails[toolId];
+  if (!details) return;
+  document.getElementById("toolsDashboard").style.display = "none";
+  document.getElementById("chatDashboard").classList.remove("chat-active");
+  document.getElementById("chatDashboard").style.display = "none";
+  document.getElementById("toolWorkspaceTitle").textContent = details[0];
+  document.getElementById("toolWorkspaceDescription").textContent = details[1];
+  document.getElementById("toolWorkspace").style.setProperty("display", "block", "important");
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function backToTools() {
+  document.getElementById("toolWorkspace").style.display = "none";
+  document.getElementById("chatDashboard").classList.remove("chat-active");
+  document.getElementById("chatDashboard").style.display = "none";
+  document.getElementById("toolsDashboard").style.setProperty("display", "block", "important");
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
