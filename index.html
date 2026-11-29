@@ -2807,7 +2807,9 @@ function saveChatHistory() {
   const box = document.getElementById("messages");
 
   chat.messages = Array.from(box.children).map(msg => ({
-    text: msg.textContent,
+    // Save the original AI text (including line breaks and bullet markers),
+    // not textContent from the formatted HTML which flattens paragraphs.
+    text: msg.dataset.rawText ?? msg.textContent,
     type: msg.className.replace("message ", "")
   }));
   
@@ -2955,6 +2957,7 @@ function addMessage(text, type) {
   const box = document.getElementById("messages");
   const msg = document.createElement("div");
   msg.className = "message " + type;
+  msg.dataset.rawText = text;
 
   const content = document.createElement("div");
   content.className = type === "bot" ? "bot-content" : "user-content";
@@ -2980,6 +2983,7 @@ function displayChat(chat) {
   chat.messages.forEach(msg => {
     const element = document.createElement("div");
     element.className = "message " + msg.type;
+    element.dataset.rawText = msg.text;
 
     const content = document.createElement("div");
     content.className = msg.type === "bot" ? "bot-content" : "user-content";
