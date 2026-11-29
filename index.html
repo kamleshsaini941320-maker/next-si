@@ -2678,6 +2678,46 @@ html, body {
   .typing-dots span { animation: none; opacity: 1; }
 }
 
+
+
+/* Light mode: make every interactive button clearly visible */
+body.light-mode button,
+body.light-mode .menu-toggle,
+body.light-mode #themeBtn,
+body.light-mode .sidebar button,
+body.light-mode .history-item button {
+  color: #183047 !important;
+  border-color: #cbdde4 !important;
+}
+body.light-mode .start-btn,
+body.light-mode .about-back-btn,
+body.light-mode #contactPage button[type="submit"],
+body.light-mode .send-btn {
+  background: #168d83 !important;
+  color: #ffffff !important;
+  border: 1px solid #168d83 !important;
+}
+body.light-mode .start-btn:hover,
+body.light-mode .about-back-btn:hover,
+body.light-mode #contactPage button[type="submit"]:hover,
+body.light-mode .send-btn:hover:not(:disabled) {
+  background: #116f68 !important;
+  color: #ffffff !important;
+  border-color: #116f68 !important;
+}
+body.light-mode .mic-btn,
+body.light-mode .menu-toggle,
+body.light-mode #themeBtn,
+body.light-mode .copy-btn,
+body.light-mode .input-area .action {
+  background: #e5f2f3 !important;
+  color: #176e70 !important;
+  border: 1px solid #cbdde4 !important;
+}
+body.light-mode button svg,
+body.light-mode button i { color: inherit !important; fill: currentColor; }
+body.light-mode button:disabled { opacity: .55; }
+
 </style>
 </head>
 
