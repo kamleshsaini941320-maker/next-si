@@ -3029,7 +3029,8 @@ body.light-mode #chatDashboard #messages .typing-indicator .typing-label {
 .tools-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:17px; }
 .tool-card { text-align:left; min-height:145px; padding:20px; border:1px solid var(--nsi-border); border-radius:16px; background:linear-gradient(145deg,#211f1b,#171613); color:var(--nsi-white); cursor:pointer; transition:.2s ease; }
 .tool-card:hover { transform:translateY(-4px); border-color:var(--nsi-cream); box-shadow:0 12px 25px rgba(0,0,0,.25); }
-.tool-card .tool-icon { font-size:27px; display:block; margin-bottom:14px; }
+.tool-card .tool-icon { width:42px; height:42px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; color:#37c5ff; background:rgba(55,197,255,.10); border:1px solid rgba(55,197,255,.22); border-radius:12px; }
+.tool-card .tool-icon svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
 .tool-card strong { display:block; color:var(--nsi-cream); font-size:17px; margin-bottom:7px; }
 .tool-card small { color:var(--nsi-muted); line-height:1.5; font-size:13px; }
 #toolWorkspace .tool-panel { max-width:850px; margin:30px auto; padding:28px; border:1px solid var(--nsi-border); border-radius:18px; background:var(--nsi-black-soft); }
@@ -3109,6 +3110,30 @@ body.light-mode .chat-dropdown-menu button:hover { background:#e8f5f3 !important
 body.light-mode .chat-dropdown-menu .chat-delete-option { color:#c62828 !important; }
 body.light-mode .input-area button:disabled, body.light-mode button:disabled { opacity:.55 !important; cursor:not-allowed !important; }
 
+
+/* Next SI API status badges - theme safe */
+.tool-card { position:relative; padding-bottom:54px !important; }
+.tool-status-badge {
+  display:inline-flex; align-items:center; gap:7px;
+  margin-top:13px; padding:6px 10px; border-radius:999px;
+  border:1px solid currentColor; font-size:11px; font-weight:700;
+  line-height:1.2; letter-spacing:.2px;
+}
+.tool-card .tool-status-badge { position:absolute; left:18px; bottom:15px; }
+.tool-status-badge::before {
+  content:""; width:7px; height:7px; border-radius:50%;
+  background:currentColor; flex:0 0 7px;
+}
+.tool-status-badge.status-ready { color:#16a34a; background:rgba(22,163,74,.10); }
+.tool-status-badge.status-limited { color:#d97706; background:rgba(217,119,6,.12); }
+.tool-status-badge.status-error { color:#dc2626; background:rgba(220,38,38,.10); }
+.tool-status-badge.status-pending { color:#8b8b8b; background:rgba(128,128,128,.10); }
+body.light-mode .tool-status-badge.status-ready { color:#15803d; }
+body.light-mode .tool-status-badge.status-limited { color:#b45309; }
+body.light-mode .tool-status-badge.status-error { color:#b91c1c; }
+.tool-workspace-status { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.tool-workspace-status .tool-status-badge { margin:0; }
+
 </style>
 </head>
 
@@ -3174,17 +3199,17 @@ body.light-mode .input-area button:disabled, body.light-mode button:disabled { o
       <button class="tools-back" onclick="showHome()">← Back to Home</button>
     </div>
     <div class="tools-grid">
-      <button class="tool-card" onclick="openTool('chatbot')"><span class="tool-icon">💬</span><strong>AI Chatbot</strong><small>Chat, learn and get help with everyday questions.</small></button>
-      <button class="tool-card" onclick="openTool('image-generator')"><span class="tool-icon">🖼️</span><strong>AI Image Generator</strong><small>Create images from text prompts.</small></button>
-      <button class="tool-card" onclick="openTool('image-editor')"><span class="tool-icon">🎨</span><strong>AI Image Editor</strong><small>Edit and transform images.</small></button>
-      <button class="tool-card" onclick="openTool('background-remover')"><span class="tool-icon">✂️</span><strong>Background Remover</strong><small>Remove an image background.</small></button>
-      <button class="tool-card" onclick="openTool('text-video')"><span class="tool-icon">🎬</span><strong>Text to Video</strong><small>Turn a text idea into a video.</small></button>
-      <button class="tool-card" onclick="openTool('image-video')"><span class="tool-icon">🎞️</span><strong>Image to Video</strong><small>Animate a still image.</small></button>
-      <button class="tool-card" onclick="openTool('video-script')"><span class="tool-icon">📝</span><strong>Video Script Generator</strong><small>Draft scripts for your videos.</small></button>
-      <button class="tool-card" onclick="openTool('website-generator')"><span class="tool-icon">🌐</span><strong>Website Generator</strong><small>Plan and generate website layouts.</small></button>
-      <button class="tool-card" onclick="openTool('html-generator')"><span class="tool-icon">⌨️</span><strong>HTML Generator</strong><small>Create HTML code from instructions.</small></button>
-      <button class="tool-card" onclick="openTool('css-generator')"><span class="tool-icon">🎨</span><strong>CSS Generator</strong><small>Create styles and layouts.</small></button>
-      <button class="tool-card" onclick="openTool('javascript-generator')"><span class="tool-icon">⚙️</span><strong>JavaScript Generator</strong><small>Generate JavaScript code and logic.</small></button>
+      <button class="tool-card" onclick="openTool('chatbot')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-3.5 2v-5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></span><strong>AI Chatbot</strong><small>Chat, learn and get help with everyday questions.</small><span class="tool-status-badge status-ready" data-tool-status="chatbot">Available</span></button>
+      <button class="tool-card" onclick="openTool('image-generator')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><strong>AI Image Generator</strong><small>Create images from text prompts.</small><span class="tool-status-badge status-pending" data-tool-status="image-generator">Setup pending</span></button>
+      <button class="tool-card" onclick="openTool('image-editor')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 9.5-9.5 4 4L8 20H4zM13 7l2-2a2.1 2.1 0 0 1 3 3l-2 2"/><path d="M4 20h16"/></svg></span><strong>AI Image Editor</strong><small>Edit and transform images.</small><span class="tool-status-badge status-pending" data-tool-status="image-editor">Setup pending</span></button>
+      <button class="tool-card" onclick="openTool('background-remover')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 5-5m-2-2 8-8 5 5-8 8zM3 4l17 17"/></svg></span><strong>Background Remover</strong><small>Remove an image background.</small><span class="tool-status-badge status-pending" data-tool-status="background-remover">Setup pending</span></button>
+      <button class="tool-card" onclick="openTool('text-video')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><strong>Text to Video</strong><small>Turn a text idea into a video.</small><span class="tool-status-badge status-pending" data-tool-status="text-video">Setup pending</span></button>
+      <button class="tool-card" onclick="openTool('image-video')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5-4 4m-9 3 5-5"/></svg></span><strong>Image to Video</strong><small>Animate a still image.</small><span class="tool-status-badge status-pending" data-tool-status="image-video">Setup pending</span></button>
+      <button class="tool-card" onclick="openTool('video-script')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg></span><strong>Video Script Generator</strong><small>Draft scripts for your videos.</small><span class="tool-status-badge status-pending" data-tool-status="video-script">Setup pending</span></button>
+      <button class="tool-card" onclick="openTool('website-generator')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span><strong>Website Generator</strong><small>Plan and generate website layouts.</small><span class="tool-status-badge status-pending" data-tool-status="website-generator">Setup pending</span></button>
+      <button class="tool-card" onclick="openTool('html-generator')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg></span><strong>HTML Generator</strong><small>Create HTML code from instructions.</small><span class="tool-status-badge status-pending" data-tool-status="html-generator">Setup pending</span></button>
+      <button class="tool-card" onclick="openTool('css-generator')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-1.5 16L12 22l-5.5-2zM8 8h8l-.4 4H9l.3 3 2.7.8 2.7-.8"/></svg></span><strong>CSS Generator</strong><small>Create styles and layouts.</small><span class="tool-status-badge status-pending" data-tool-status="css-generator">Setup pending</span></button>
+      <button class="tool-card" onclick="openTool('javascript-generator')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M13 8v8a2 2 0 0 1-4 0m8-1c0 2 4 2 4 0s-4-2-4-4 4-2 4 0"/></svg></span><strong>JavaScript Generator</strong><small>Generate JavaScript code and logic.</small><span class="tool-status-badge status-pending" data-tool-status="javascript-generator">Setup pending</span></button>
     </div>
   </div>
 </section>
@@ -3196,7 +3221,10 @@ body.light-mode .input-area button:disabled, body.light-mode button:disabled { o
     <div class="tool-panel">
       <h1 id="toolWorkspaceTitle">AI Tool</h1>
       <p id="toolWorkspaceDescription"></p>
-      <div class="tool-status" id="toolWorkspaceStatus">This tool's interface is being prepared. Its AI service will be connected separately.</div>
+      <div class="tool-status tool-workspace-status" id="toolWorkspaceStatus">
+        <span class="tool-status-badge status-pending" id="toolWorkspaceBadge">Setup pending</span>
+        <span id="toolWorkspaceStatusText">This tool's AI service has not been connected yet.</span>
+      </div>
     </div>
   </div>
 </section>
@@ -3348,7 +3376,7 @@ body.light-mode .input-area button:disabled, body.light-mode button:disabled { o
 
 <div class="container" id="chatDashboard" style="display: none;" onclick="closeSidebar()">
 <button class="menu-toggle" onclick="event.stopPropagation(); toggleSidebar()">
-  ☰
+  <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
 </button>
 <aside class="sidebar" onclick="event.stopPropagation()">
 
@@ -3486,7 +3514,7 @@ body.light-mode .input-area button:disabled, body.light-mode button:disabled { o
 
 <div id="messages">
   <div class="message bot">
-    Hello! 👋 Welcome to Next SI Intelligence.<br>
+    Hello! Welcome to Next SI Intelligence.<br>
     Ask me anything in Hindi or English!
   </div>
 </div>
@@ -3636,6 +3664,51 @@ const nextSIToolDetails = {
   "javascript-generator": ["JavaScript Generator","This workspace will generate JavaScript after its tool interface is connected."]
 };
 
+// Frontend status display. Actual provider limits and automatic reset require
+// a Worker status endpoint; until then, connected state is not guessed.
+const nextSIToolStatuses = {
+  "chatbot": "ready",
+  "image-generator": "pending",
+  "image-editor": "pending",
+  "background-remover": "pending",
+  "text-video": "pending",
+  "image-video": "pending",
+  "video-script": "pending",
+  "website-generator": "pending",
+  "html-generator": "pending",
+  "css-generator": "pending",
+  "javascript-generator": "pending"
+};
+
+const nextSIStatusLabels = {
+  ready: { label: "Available", message: "This tool is available.", className: "status-ready" },
+  limited: { label: "Working on...", message: "The provider's usage limit has been reached. This tool will be checked again when its limit resets.", className: "status-limited" },
+  error: { label: "Temporarily unavailable", message: "The service is temporarily unavailable. Please try again later.", className: "status-error" },
+  pending: { label: "Setup pending", message: "This tool's AI service has not been connected yet.", className: "status-pending" }
+};
+
+function setNextSIToolStatus(toolId, status) {
+  if (!Object.prototype.hasOwnProperty.call(nextSIToolStatuses, toolId) ||
+      !Object.prototype.hasOwnProperty.call(nextSIStatusLabels, status)) return;
+
+  nextSIToolStatuses[toolId] = status;
+  const config = nextSIStatusLabels[status];
+  document.querySelectorAll('[data-tool-status="' + toolId + '"]').forEach(badge => {
+    badge.textContent = config.label;
+    badge.className = "tool-status-badge " + config.className;
+  });
+
+  if (window.nextSICurrentToolId === toolId) {
+    const badge = document.getElementById("toolWorkspaceBadge");
+    const message = document.getElementById("toolWorkspaceStatusText");
+    if (badge) {
+      badge.textContent = config.label;
+      badge.className = "tool-status-badge " + config.className;
+    }
+    if (message) message.textContent = config.message;
+  }
+}
+
 function openTool(toolId) {
   if (toolId === "chatbot") {
     document.getElementById("toolsDashboard").style.display = "none";
@@ -3648,6 +3721,8 @@ function openTool(toolId) {
   }
   const details = nextSIToolDetails[toolId];
   if (!details) return;
+  window.nextSICurrentToolId = toolId;
+  setNextSIToolStatus(toolId, nextSIToolStatuses[toolId] || "pending");
   document.getElementById("toolsDashboard").style.display = "none";
   document.getElementById("chatDashboard").classList.remove("chat-active");
   document.getElementById("chatDashboard").style.display = "none";
@@ -3810,7 +3885,7 @@ function createBotMessageActions(messageElement, text) {
     try {
       await navigator.clipboard.writeText(text);
       copyBtn.title = "Copied!";
-      copyBtn.innerHTML = "✓";
+      copyBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>';
       setTimeout(() => {
         copyBtn.innerHTML = copyIcon;
         copyBtn.title = "Copy";
@@ -3911,7 +3986,7 @@ function loadChatHistory() {
     createChat();
 
     addMessage(
-      "Hello! 👋 Welcome to Next SI AI. Ask me anything!",
+      "Hello! Welcome to Next SI AI. Ask me anything!",
       "bot"
     );
 
@@ -3965,7 +4040,7 @@ function saveMemoryPrompt() {
 
   if (memory && memory.trim()) {
     saveMemory(memory);
-    alert("🧠 Memory saved successfully!");
+    alert("Memory saved successfully!");
   }
 }
 
@@ -3975,7 +4050,7 @@ function showMemories() {
   box.innerHTML = "";
 
   const heading = document.createElement("h2");
-  heading.textContent = "🧠 My Memories";
+  heading.innerHTML = '<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" style="vertical-align:-5px;margin-right:8px" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18h6M10 22h4M8 14c-1.3-1-2-2.5-2-4a6 6 0 1 1 12 0c0 1.5-.7 3-2 4-.7.6-1 1.2-1 2h-6c0-.8-.3-1.4-1-2Z"/></svg>My Memories';
   box.appendChild(heading);
 
   const memories = getMemories();
@@ -3993,7 +4068,7 @@ function showMemories() {
     text.textContent = memory.text;
 
     const deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "🗑️ Delete";
+    deleteBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-3px;margin-right:6px" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>Delete';
 
     deleteBtn.onclick = () => {
       deleteMemory(memory.id);
@@ -4006,7 +4081,7 @@ function showMemories() {
   });
 
   const clearBtn = document.createElement("button");
-  clearBtn.textContent = "Delete All Memories 🗑️";
+  clearBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-3px;margin-right:6px" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>Delete All Memories';
   clearBtn.onclick = clearMemories;
 
   box.appendChild(clearBtn);
@@ -4098,10 +4173,10 @@ async function sendMessage() {
       const suggestedMemory = suggestionMatch[1].trim();
       if (
         suggestedMemory &&
-        confirm("🧠 क्या इस बात को Memory में सेव करना चाहते हैं?\n\n" + suggestedMemory)
+        confirm("क्या इस बात को Memory में सेव करना चाहते हैं?\n\n" + suggestedMemory)
       ) {
         saveMemory(suggestedMemory);
-        alert("✅ Memory Saved Successfully!");
+        alert("Memory Saved Successfully!");
       }
     }
 
@@ -4138,7 +4213,7 @@ function newChat() {
   displayChat(chat);
 
   addMessage(
-    "Hello! 👋 Welcome to Next SI AI. Ask me anything!",
+    "Hello! Welcome to Next SI AI. Ask me anything!",
     "bot"
   );
 
