@@ -2310,6 +2310,21 @@ body.light-mode .welcome, body.light-mode .welcome-banner {
 }
 body.light-mode .welcome-banner h1 span { color: #168d83 !important; }
 body.light-mode .india-badge { color: #147e76 !important; }
+.india-badge {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.india-flag {
+  display: inline-block;
+  width: 27px;
+  height: 18px;
+  flex: 0 0 auto;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.22);
+  vertical-align: middle;
+}
 body.light-mode .message.bot {
   background: #f1f6f8 !important;
   color: #20364b !important;
@@ -2718,6 +2733,144 @@ body.light-mode button svg,
 body.light-mode button i { color: inherit !important; fill: currentColor; }
 body.light-mode button:disabled { opacity: .55; }
 
+
+
+/* ===== Professional homepage hero refinement ===== */
+.welcome-banner {
+  isolation: isolate !important;
+  position: relative !important;
+  overflow: hidden !important;
+  width: min(1120px, calc(100% - 48px)) !important;
+  min-height: 470px !important;
+  margin: clamp(24px, 6vh, 64px) auto !important;
+  padding: 105px 28px 58px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 28px !important;
+  background: radial-gradient(ellipse at 50% 0%, rgba(101,230,210,.18), transparent 48%),
+              linear-gradient(135deg, #101b2e 0%, #172b40 52%, #132c35 100%) !important;
+  border: 1px solid rgba(101,230,210,.25) !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+.welcome-banner::before,
+.welcome-banner::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 50%;
+}
+.welcome-banner::before {
+  width: 330px; height: 330px;
+  top: -205px; right: -95px;
+  border: 1px solid rgba(101,230,210,.18);
+  box-shadow: 0 0 0 28px rgba(101,230,210,.025), 0 0 0 58px rgba(101,230,210,.02);
+}
+.welcome-banner::after {
+  width: 230px; height: 230px;
+  bottom: -175px; left: -95px;
+  background: rgba(139,156,255,.09);
+  filter: blur(8px);
+}
+.welcome-banner h1 {
+  max-width: 850px;
+  margin: 14px 0 10px !important;
+  font-size: clamp(38px, 5.2vw,  sixtypx) !important;
+  font-size: clamp(38px, 5.2vw, 60px) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -1.8px !important;
+  font-weight: 800 !important;
+}
+.welcome-banner h1 span {
+  background: linear-gradient(90deg, #8af0df, #a9c4ff) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
+.welcome-banner .hero-kicker {
+  margin: 0 !important;
+  color: #9cebdd !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 2.5px !important;
+  text-transform: uppercase;
+}
+.welcome-banner .hero-description {
+  max-width: 650px;
+  margin: 12px auto 0 !important;
+  color: #c6d4df !important;
+  font-size: clamp(15px, 1.7vw, 18px) !important;
+  line-height: 1.8 !important;
+}
+.hero-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 25px 0 2px;
+}
+.hero-features span {
+  padding: 8px 13px;
+  border: 1px solid rgba(190,220,225,.19);
+  border-radius: 30px;
+  background: rgba(255,255,255,.055);
+  color: #dce9ed;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .15px;
+}
+.welcome-banner .start-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 190px;
+  margin-top: 30px !important;
+  padding: 14px 24px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(100deg, #65e6d2, #a8c5ff) !important;
+  color: #10212b !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 9px 28px rgba(101,230,210,.2) !important;
+  transition: transform .2s ease, box-shadow .2s ease !important;
+}
+.welcome-banner .start-btn span { font-size: 20px; line-height: 1; }
+.welcome-banner .start-btn:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 13px 32px rgba(101,230,210,.3) !important;
+}
+body.light-mode .welcome-banner {
+  background: radial-gradient(ellipse at 50% 0%, rgba(22,141,131,.12), transparent 48%),
+              linear-gradient(135deg, #ffffff 0%, #eef7f7 55%, #e6f3f1 100%) !important;
+  border-color: #d0e5e2 !important;
+  box-shadow: 0 20px 55px rgba(35,75,85,.10), inset 0 1px 0 #fff !important;
+}
+body.light-mode .welcome-banner .hero-kicker { color: #147e76 !important; }
+body.light-mode .welcome-banner .hero-description { color: #536a7c !important; }
+body.light-mode .hero-features span {
+  background: rgba(255,255,255,.78);
+  border-color: #d4e4e5;
+  color: #31515c;
+}
+@media (max-width: 600px) {
+  .welcome-banner {
+    width: calc(100% - 24px) !important;
+    min-height: 420px !important;
+    margin: 12px auto !important;
+    padding: 90px 17px 34px !important;
+    border-radius: 21px !important;
+  }
+  .welcome-banner h1 { letter-spacing: -1px !important; }
+  .welcome-banner .hero-kicker { font-size: 11px !important; letter-spacing: 1.8px !important; }
+  .welcome-banner .hero-description { max-width: 440px; }
+  .hero-features { gap: 7px; margin-top: 20px; }
+  .hero-features span { font-size: 11px; padding: 7px 10px; }
+  .welcome-banner .start-btn { margin-top: 24px !important; }
+}
+
 </style>
 </head>
 
@@ -2729,17 +2882,33 @@ body.light-mode button:disabled { opacity: .55; }
     <button type="button" onclick="showPrivacy()">Privacy Policy</button>
   </nav>
 
-  <div class="india-badge">🇮🇳 INDIAN AI PLATFORM</div>
+  <div class="india-badge">
+  <svg class="india-flag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24" role="img" aria-label="Indian flag">
+    <rect width="36" height="8" fill="#FF9933"/>
+    <rect y="8" width="36" height="8" fill="#FFFFFF"/>
+    <rect y="16" width="36" height="8" fill="#138808"/>
+    <circle cx="18" cy="12" r="3.25" fill="none" stroke="#000080" stroke-width=".65"/>
+    <g stroke="#000080" stroke-width=".42"><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(0 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(15 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(30 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(45 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(60 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(75 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(90 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(105 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(120 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(135 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(150 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(165 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(180 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(195 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(210 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(225 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(240 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(255 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(270 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(285 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(300 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(315 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(330 12 8.5)" /><line x1="12" y1="4.2" x2="12" y2="8.5" transform="rotate(345 12 8.5)" /></g>
+    <circle cx="18" cy="12" r=".55" fill="#000080"/>
+  </svg>
+  <span>INDIAN AI PLATFORM</span>
+</div>
 
   <h1>Welcome to <span>Next SI</span></h1>
 
-  <p>Your AI-Powered Workspace</p>
+  <p class="hero-kicker">Your AI-Powered Workspace</p>
 
-  <p>Explore the Future of Artificial Intelligence.</p>
+  <p class="hero-description">Explore the future of artificial intelligence. Get clear answers, learn new skills and bring your ideas to life.</p>
 
-<button class="start-btn" onclick="showDashboard()">
-  Start Chatting 🚀
-</button>
+  <div class="hero-features" aria-label="Platform features">
+    <span>Smart AI Assistant</span>
+    <span>Learning & Research</span>
+    <span>Ideas & Creativity</span>
+  </div>
+
+  <button class="start-btn" onclick="showDashboard()">
+    Start Chatting <span aria-hidden="true">→</span>
+  </button>
 </section>
 <!-- Next SI About Us Page -->
 
