@@ -3260,7 +3260,7 @@ function showHome() {
   dashboard.classList.remove("chat-active");
   dashboard.style.display = "none";
 
-  document.querySelector(".welcome-banner").style.display = "block";
+  document.querySelector(".welcome-banner").style.setProperty("display", "block", "important");
   document.getElementById("aboutPage").style.display = "none";
   document.getElementById("contactPage").style.display = "none";
   document.getElementById("privacyPage").style.display = "none";
@@ -3322,17 +3322,24 @@ function showPrivacy() {
   document.body.classList.remove("sidebar-open");
 }
 
-// Dashboard खोलना
+// Dashboard खोलना — Home screen को पूरी तरह छिपाकर Chat को full screen दिखाना
 function showDashboard() {
-  document.getElementById("aboutPage").style.display = "none";
-  document.getElementById("contactPage").style.display = "none";
-  document.getElementById("privacyPage").style.display = "none";
-  document.querySelector(".welcome-banner").style.display = "none";
-
+  const home = document.querySelector(".welcome-banner");
+  const about = document.getElementById("aboutPage");
+  const contact = document.getElementById("contactPage");
+  const privacy = document.getElementById("privacyPage");
   const dashboard = document.getElementById("chatDashboard");
 
+  // बाकी सभी pages छिपाएँ ताकि Dashboard उनके नीचे न खुले
+  [home, about, contact, privacy].forEach(page => {
+    if (page) page.style.setProperty("display", "none", "important");
+  });
+
   dashboard.classList.add("chat-active");
-  dashboard.style.display = "flex";
+  dashboard.style.setProperty("display", "flex", "important");
+  dashboard.scrollTop = 0;
+  document.body.classList.remove("sidebar-open");
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 // पुराने Chat History को सुरक्षित रखना
