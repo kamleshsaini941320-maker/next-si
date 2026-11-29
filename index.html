@@ -3418,6 +3418,16 @@ async function sendMessage() {
   }
   isSendingMessage = true;
 
+  // Mobile par Send button na ho to Enter se bheje gaye message ke dauran
+  // input ko temporarily lock karke loading state dikhayein.
+  const originalPlaceholder = input.placeholder;
+  input.disabled = true;
+  input.placeholder = "Next SI जवाब तैयार कर रहा है...";
+  input.setAttribute("aria-busy", "true");
+
+  const voiceButton = document.getElementById("voiceBtn");
+  if (voiceButton) voiceButton.disabled = true;
+
   let thinking = null;
 
   try {
@@ -3489,6 +3499,10 @@ async function sendMessage() {
     console.error("Next SI Error:", error);
   } finally {
     isSendingMessage = false;
+    input.disabled = false;
+    input.placeholder = originalPlaceholder;
+    input.removeAttribute("aria-busy");
+    if (voiceButton) voiceButton.disabled = false;
     if (sendButton) {
       sendButton.disabled = false;
       sendButton.innerHTML = sendButtonOriginalHTML || sendButton.innerHTML;
