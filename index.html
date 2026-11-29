@@ -2873,16 +2873,6 @@ body.light-mode .hero-features span {
   .welcome-banner .start-btn { margin-top: 24px !important; }
 }
 
-
-
-/* Center the main Welcome to Next SI heading */
-.welcome-banner > h1 {
-  width: 100% !important;
-  text-align: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
-
 </style>
 </head>
 
@@ -2938,7 +2928,7 @@ body.light-mode .hero-features span {
 </section>
 <!-- Next SI About Us Page -->
 
-<section class="about-page" id="aboutPage">
+<section class="about-page" id="aboutPage" style="display:none !important;">
 
   <div class="about-container">
 
@@ -2994,7 +2984,7 @@ body.light-mode .hero-features span {
 </section>
 
 <!-- Next SI Contact Us Page -->
-<section class="about-page" id="contactPage" style="display:none;">
+<section class="about-page" id="contactPage" style="display:none !important;">
 
   <div class="about-container">
 
@@ -3033,7 +3023,7 @@ body.light-mode .hero-features span {
 </section>
 
 <!-- Next SI Privacy Policy Page -->
-<section class="about-page" id="privacyPage" style="display:none;">
+<section class="about-page" id="privacyPage" style="display:none !important;">
   <div class="about-container">
     <h1>Privacy Policy</h1>
     <p><strong>Last updated:</strong> 29 November 2026</p>
@@ -3289,10 +3279,10 @@ function showAbout() {
   dashboard.classList.remove("chat-active");
   dashboard.style.display = "none";
 
-  document.querySelector(".welcome-banner").style.display = "none";
-  document.getElementById("aboutPage").style.display = "block";
-  document.getElementById("contactPage").style.display = "none";
-  document.getElementById("privacyPage").style.display = "none";
+  document.querySelector(".welcome-banner").style.setProperty("display", "none", "important");
+  document.getElementById("aboutPage").style.setProperty("display", "block", "important");
+  document.getElementById("contactPage").style.setProperty("display", "none", "important");
+  document.getElementById("privacyPage").style.setProperty("display", "none", "important");
 
   document.body.classList.remove("sidebar-open");
 
@@ -3308,10 +3298,10 @@ function showContact() {
   dashboard.classList.remove("chat-active");
   dashboard.style.display = "none";
 
-  document.querySelector(".welcome-banner").style.display = "none";
-  document.getElementById("aboutPage").style.display = "none";
-  document.getElementById("contactPage").style.display = "block";
-  document.getElementById("privacyPage").style.display = "none";
+  document.querySelector(".welcome-banner").style.setProperty("display", "none", "important");
+  document.getElementById("aboutPage").style.setProperty("display", "none", "important");
+  document.getElementById("contactPage").style.setProperty("display", "block", "important");
+  document.getElementById("privacyPage").style.setProperty("display", "none", "important");
 
   document.body.classList.remove("sidebar-open");
 
@@ -3325,10 +3315,10 @@ function showPrivacy() {
   const dashboard = document.getElementById("chatDashboard");
   dashboard.classList.remove("chat-active");
   dashboard.style.display = "none";
-  document.querySelector(".welcome-banner").style.display = "none";
-  document.getElementById("aboutPage").style.display = "none";
-  document.getElementById("contactPage").style.display = "none";
-  document.getElementById("privacyPage").style.display = "block";
+  document.querySelector(".welcome-banner").style.setProperty("display", "none", "important");
+  document.getElementById("aboutPage").style.setProperty("display", "none", "important");
+  document.getElementById("contactPage").style.setProperty("display", "none", "important");
+  document.getElementById("privacyPage").style.setProperty("display", "block", "important");
   document.body.classList.remove("sidebar-open");
 }
 
