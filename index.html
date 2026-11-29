@@ -1092,6 +1092,27 @@ body.sidebar-open .sidebar {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.send-btn:disabled {
+  opacity: .58;
+  cursor: not-allowed;
+  transform: scale(.96);
+}
+.send-spinner {
+  width: 19px;
+  height: 19px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: nsiSendSpin .75s linear infinite;
+}
+@keyframes nsiSendSpin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .send-spinner { animation: none; border-top-color: rgba(255,255,255,.7); }
 }
 .mic-btn.listening {
   background: #fee2e2;
@@ -2940,8 +2961,8 @@ html, body {
   </button>
 
   <!-- Send Button -->
-  <button class="send-btn" type="button"
-    onclick="sendMessage()" title="Send Message">
+  <button class="send-btn" id="sendBtn" type="button"
+    onclick="sendMessage()" title="Send Message" aria-label="Send Message">
 
     <svg viewBox="0 0 24 24" width="21" height="21"
       fill="none" stroke="currentColor" stroke-width="2.3"
@@ -3375,31 +3396,50 @@ function showMemories() {
 
   box.appendChild(clearBtn);
 }
+let isSendingMessage = false;
+let sendButtonOriginalHTML = null;
+
 async function sendMessage() {
   const input = document.getElementById("question");
   const text = input.value.trim();
 
-  if (!text) return;
+  // खाली संदेश या पहले से चल रहे अनुरोध को दोबारा न भेजें।
+  if (!text || isSendingMessage) return;
 
-  if (!getActiveChat()) createChat();
+  const sendButton = document.getElementById("sendBtn");
+  if (sendButton) {
+    if (sendButtonOriginalHTML === null) {
+      sendButtonOriginalHTML = sendButton.innerHTML;
+    }
+    sendButton.disabled = true;
+    sendButton.setAttribute("aria-label", "Sending message");
+    sendButton.title = "Sending...";
+    sendButton.innerHTML = '<span class="send-spinner" aria-hidden="true"></span>';
+  }
+  isSendingMessage = true;
 
-  addMessage("You: " + text, "user");
-  input.value = "";
-
-  const thinking = document.createElement("div");
-  thinking.className = "message bot typing-indicator";
-  thinking.setAttribute("role", "status");
-  thinking.setAttribute("aria-label", "Next SI is thinking");
-  thinking.innerHTML = `
-    <span class="typing-label">Next SI सोच रहा है</span>
-    <span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-  `;
-
-  const messagesBox = document.getElementById("messages");
-  messagesBox.appendChild(thinking);
-  messagesBox.scrollTop = messagesBox.scrollHeight;
+  let thinking = null;
 
   try {
+    if (!getActiveChat()) createChat();
+
+    addMessage("You: " + text, "user");
+    input.value = "";
+    input.style.height = "auto";
+
+    thinking = document.createElement("div");
+    thinking.className = "message bot typing-indicator";
+    thinking.setAttribute("role", "status");
+    thinking.setAttribute("aria-label", "Next SI is thinking");
+    thinking.innerHTML = `
+      <span class="typing-label">Next SI सोच रहा है</span>
+      <span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+    `;
+
+    const messagesBox = document.getElementById("messages");
+    messagesBox.appendChild(thinking);
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+
     const response = await fetch(
       "https://next-si-ai.kamleshsaini941320.workers.dev/",
       {
@@ -3407,10 +3447,10 @@ async function sendMessage() {
         headers: {
           "Content-Type": "application/json"
         },
-       body: JSON.stringify({
-  message: text,
-  memories: getMemories().map(memory => memory.text)
-})
+        body: JSON.stringify({
+          message: text,
+          memories: getMemories().map(memory => memory.text)
+        })
       }
     );
 
@@ -3421,42 +3461,40 @@ async function sendMessage() {
     }
 
     const rawAnswer = data.answer || "";
+    const suggestionMatch = rawAnswer.match(/MEMORY_SUGGESTION:\s*(.+)/i);
+    const cleanAnswer = rawAnswer.replace(/^\s*MEMORY_SUGGESTION:.*$/im, "").trim();
 
-const suggestionMatch = rawAnswer.match(
-  /MEMORY_SUGGESTION:\s*(.+)/i
-);
+    thinking.remove();
+    thinking = null;
+    addMessage(cleanAnswer, "bot");
 
-const cleanAnswer = rawAnswer.replace(
-  /^\s*MEMORY_SUGGESTION:.*$/im,
-  ""
-).trim();
-
-thinking.remove();
-
-addMessage(cleanAnswer, "bot");
-
-// Ask permission to save memory
-if (suggestionMatch) {
-  const suggestedMemory = suggestionMatch[1].trim();
-
-  if (
-    suggestedMemory &&
-    confirm("🧠 क्या इस बात को Memory में सेव करना चाहते हैं?\n\n" + suggestedMemory)
-  ) {
-    saveMemory(suggestedMemory);
-    alert("✅ Memory Saved Successfully!");
-  }
-}
+    // Ask permission to save memory
+    if (suggestionMatch) {
+      const suggestedMemory = suggestionMatch[1].trim();
+      if (
+        suggestedMemory &&
+        confirm("🧠 क्या इस बात को Memory में सेव करना चाहते हैं?\n\n" + suggestedMemory)
+      ) {
+        saveMemory(suggestedMemory);
+        alert("✅ Memory Saved Successfully!");
+      }
+    }
 
   } catch (error) {
-    thinking.remove();
-
+    if (thinking) thinking.remove();
     addMessage(
       "Connection Error: " + error.message,
       "bot"
     );
-
     console.error("Next SI Error:", error);
+  } finally {
+    isSendingMessage = false;
+    if (sendButton) {
+      sendButton.disabled = false;
+      sendButton.innerHTML = sendButtonOriginalHTML || sendButton.innerHTML;
+      sendButton.setAttribute("aria-label", "Send Message");
+      sendButton.title = "Send Message";
+    }
   }
 }
 
