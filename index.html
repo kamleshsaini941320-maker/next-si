@@ -2686,6 +2686,7 @@ html, body {
   <nav class="home-links" aria-label="Main information links">
     <button type="button" onclick="showAbout()">About Us</button>
     <button type="button" onclick="showContact()">Contact Us</button>
+    <button type="button" onclick="showPrivacy()">Privacy Policy</button>
   </nav>
 
   <div class="india-badge">🇮🇳 INDIAN AI PLATFORM</div>
@@ -2794,6 +2795,49 @@ html, body {
 
   </div>
 
+</section>
+
+<!-- Next SI Privacy Policy Page -->
+<section class="about-page" id="privacyPage" style="display:none;">
+  <div class="about-container">
+    <h1>Privacy Policy</h1>
+    <p><strong>Last updated:</strong> 29 November 2026</p>
+    <p>Next SI respects your privacy. This policy explains what information may be processed when you use this website and how it is used.</p>
+
+    <h2>1. Information You Provide</h2>
+    <p><strong>AI chats:</strong> The messages you send to Next SI and the saved memories you choose to use may be sent to our AI service to generate a response.</p>
+    <p><strong>Contact form:</strong> If you contact us, we receive the name, email address and message that you submit. Please do not include passwords, financial details, or other highly sensitive information.</p>
+
+    <h2>2. Information Stored on Your Device</h2>
+    <p>Next SI uses your browser's local storage to keep chat history, saved memories and your theme preference on your device. This information may remain in that browser until you delete it or clear the browser's site data. Anyone with access to your unlocked device or browser profile may be able to see locally stored information.</p>
+
+    <h2>3. How Information Is Used</h2>
+    <p>We use submitted information to provide AI replies, maintain your local chat experience, respond to contact requests, prevent spam and protect the service from misuse.</p>
+
+    <h2>4. External Services</h2>
+    <p>Some features of Next SI may involve trusted service providers. Information may be processed by them only as needed to provide the feature you choose to use. Their handling of information is also subject to their own applicable privacy policies.</p>
+
+    <h2>5. Voice Input</h2>
+    <p>If you use voice typing, your browser or device's speech-recognition service may process your speech to convert it into text. Availability and handling may depend on your browser and its provider. Next SI does not offer a separate audio recording storage feature.</p>
+
+    <h2>6. Sharing and Selling</h2>
+    <p>We do not sell your personal information. Information is shared with the service providers described above only as needed to operate the website, provide AI responses, handle contact messages and protect the service. We may also disclose information if required by applicable law.</p>
+
+    <h2>7. Retention and Deletion</h2>
+    <p>Chat history and saved memories stored in your browser can be removed using the website's available delete controls or by clearing this site's browser storage. Contact messages may be retained in our email systems for as long as reasonably needed to handle and follow up on the request. A fixed automatic deletion schedule for contact emails is not currently promised.</p>
+
+    <h2>8. Security</h2>
+    <p>We take reasonable steps to protect information and maintain the safety of the website. However, no website or internet transmission can be guaranteed completely secure.</p>
+
+    <h2>9. Your Choices</h2>
+    <p>You can choose what you type into the AI chat or contact form, delete locally saved chats and memories using available controls, and clear Next SI site data in your browser. If you have a privacy question or request, contact us using the details below.</p>
+
+    <h2>10. Contact</h2>
+    <p>For privacy-related questions, email <a href="mailto:kamleshsaini941320@gmail.com">kamleshsaini941320@gmail.com</a> or use the Contact Us page.</p>
+
+    <button class="about-back-btn" onclick="showContact()">Contact Us</button>
+    <button class="about-back-btn" onclick="showHome()">Back to Home</button>
+  </div>
 </section>
 
 <div class="container" id="chatDashboard" style="display: none;" onclick="closeSidebar()">
@@ -2994,6 +3038,7 @@ function showHome() {
   document.querySelector(".welcome-banner").style.display = "block";
   document.getElementById("aboutPage").style.display = "none";
   document.getElementById("contactPage").style.display = "none";
+  document.getElementById("privacyPage").style.display = "none";
 
   document.body.classList.remove("sidebar-open");
 
@@ -3012,6 +3057,7 @@ function showAbout() {
   document.querySelector(".welcome-banner").style.display = "none";
   document.getElementById("aboutPage").style.display = "block";
   document.getElementById("contactPage").style.display = "none";
+  document.getElementById("privacyPage").style.display = "none";
 
   document.body.classList.remove("sidebar-open");
 
@@ -3030,6 +3076,7 @@ function showContact() {
   document.querySelector(".welcome-banner").style.display = "none";
   document.getElementById("aboutPage").style.display = "none";
   document.getElementById("contactPage").style.display = "block";
+  document.getElementById("privacyPage").style.display = "none";
 
   document.body.classList.remove("sidebar-open");
 
@@ -3038,10 +3085,23 @@ function showContact() {
   });
 }
 
+// Privacy Policy Page खोलना
+function showPrivacy() {
+  const dashboard = document.getElementById("chatDashboard");
+  dashboard.classList.remove("chat-active");
+  dashboard.style.display = "none";
+  document.querySelector(".welcome-banner").style.display = "none";
+  document.getElementById("aboutPage").style.display = "none";
+  document.getElementById("contactPage").style.display = "none";
+  document.getElementById("privacyPage").style.display = "block";
+  document.body.classList.remove("sidebar-open");
+}
+
 // Dashboard खोलना
 function showDashboard() {
   document.getElementById("aboutPage").style.display = "none";
   document.getElementById("contactPage").style.display = "none";
+  document.getElementById("privacyPage").style.display = "none";
   document.querySelector(".welcome-banner").style.display = "none";
 
   const dashboard = document.getElementById("chatDashboard");
