@@ -1793,6 +1793,532 @@ body:has(#chatDashboard.chat-active) {
     font-size: 25px;
   }
 }
+
+/* ===== Next SI Premium Black / White / Cream Theme ===== */
+:root {
+  --nsi-black: #11100e;
+  --nsi-black-soft: #1b1916;
+  --nsi-black-card: #211f1b;
+  --nsi-cream: #eee5d5;
+  --nsi-cream-soft: #f7f2e9;
+  --nsi-white: #ffffff;
+  --nsi-muted: #c9c0b2;
+  --nsi-border: rgba(238, 229, 213, 0.22);
+  --nsi-accent: #e8d7b8;
+}
+
+/* Main page and header */
+body {
+  background: var(--nsi-black) !important;
+  color: var(--nsi-white) !important;
+}
+header {
+  background: var(--nsi-black-soft) !important;
+  border-bottom: 1px solid var(--nsi-border) !important;
+}
+header h1, .welcome h2, .about-container h1,
+.about-container h2, #contactPage h1 {
+  color: var(--nsi-cream) !important;
+}
+header p, .welcome p, .about-container p, #contactPage p {
+  color: var(--nsi-muted) !important;
+}
+
+/* Sidebar */
+.sidebar {
+  background: linear-gradient(160deg, #11100e, #201d18) !important;
+  border-right: 1px solid var(--nsi-border) !important;
+  box-shadow: 5px 0 25px rgba(0,0,0,.28) !important;
+}
+.sidebar-brand h2 { color: var(--nsi-cream) !important; }
+.sidebar-brand p, .sidebar-heading { color: #d8cbb5 !important; }
+.sidebar button {
+  background: rgba(238,229,213,.07) !important;
+  color: var(--nsi-white) !important;
+  border-color: var(--nsi-border) !important;
+}
+.sidebar button:hover,
+.sidebar button:focus-visible {
+  background: var(--nsi-cream) !important;
+  color: var(--nsi-black) !important;
+  border-color: var(--nsi-cream) !important;
+  box-shadow: 0 5px 18px rgba(0,0,0,.2) !important;
+}
+.sidebar-divider { background: var(--nsi-border) !important; }
+.sidebar-chat-item.active,
+.sidebar-chat-item:hover { background: rgba(238,229,213,.13) !important; }
+.sidebar-chat-open { color: inherit !important; }
+.chat-dropdown-menu {
+  background: #211f1b !important;
+  color: var(--nsi-white) !important;
+  border-color: var(--nsi-border) !important;
+}
+.menu-toggle {
+  background: var(--nsi-cream) !important;
+  color: var(--nsi-black) !important;
+}
+
+/* Welcome panels and buttons */
+.welcome, .welcome-banner {
+  background: linear-gradient(135deg, #1c1a16, #302a20, #171613) !important;
+  color: var(--nsi-white) !important;
+  border: 1px solid var(--nsi-border) !important;
+  box-shadow: 0 12px 35px rgba(0,0,0,.25) !important;
+}
+.welcome-banner h1 span { color: var(--nsi-cream) !important; }
+.welcome-banner p { color: #e2d9cb !important; }
+.india-badge {
+  border-color: var(--nsi-cream) !important;
+  color: var(--nsi-cream) !important;
+}
+.start-btn, .about-back-btn, #contactPage button[type="submit"] {
+  background: var(--nsi-cream) !important;
+  color: var(--nsi-black) !important;
+  border: 1px solid var(--nsi-cream) !important;
+  box-shadow: none !important;
+}
+.start-btn:hover, .about-back-btn:hover,
+#contactPage button[type="submit"]:hover {
+  background: var(--nsi-white) !important;
+  color: var(--nsi-black) !important;
+}
+
+/* Chat area */
+.main { background: var(--nsi-black) !important; color: var(--nsi-white) !important; }
+.chatbox {
+  background: var(--nsi-black-soft) !important;
+  color: var(--nsi-white) !important;
+  border: 1px solid var(--nsi-border) !important;
+  border-radius: 18px !important;
+}
+.chatbox h2, .message.bot h3, .message.bot strong {
+  color: var(--nsi-cream) !important;
+}
+#messages { background: transparent !important; color: var(--nsi-white) !important; }
+.message.bot {
+  background: var(--nsi-black-card) !important;
+  color: var(--nsi-white) !important;
+  border: 1px solid var(--nsi-border) !important;
+  border-radius: 14px !important;
+}
+.message.user {
+  background: var(--nsi-cream) !important;
+  color: var(--nsi-black) !important;
+  border-radius: 14px !important;
+}
+.copy-btn { color: var(--nsi-cream) !important; }
+.copy-btn:hover {
+  background: rgba(238,229,213,.13) !important;
+  color: var(--nsi-white) !important;
+}
+
+/* Message composer */
+.input-area {
+  background: #211f1b !important;
+  border: 1px solid var(--nsi-border) !important;
+  box-shadow: 0 3px 15px rgba(0,0,0,.22) !important;
+}
+#chatDashboard .input-area textarea,
+.input-area input, #question {
+  color: var(--nsi-white) !important;
+  background: transparent !important;
+}
+#question::placeholder, .input-area input::placeholder,
+.input-area textarea::placeholder { color: #bdb3a4 !important; opacity: 1; }
+.mic-btn { color: var(--nsi-cream) !important; }
+.send-btn, .input-area .action {
+  background: var(--nsi-cream) !important;
+  color: var(--nsi-black) !important;
+}
+.send-btn:hover, .input-area .action:hover {
+  background: var(--nsi-white) !important;
+}
+.action.clear { background: #39342c !important; color: var(--nsi-white) !important; }
+
+/* Chat history and search */
+.history-item {
+  background: var(--nsi-black-card) !important;
+  color: var(--nsi-white) !important;
+  border-color: var(--nsi-border) !important;
+}
+.history-item h3 { color: var(--nsi-cream) !important; }
+.history-item p { color: var(--nsi-muted) !important; }
+.history-item button, .sidebar-search input {
+  background: #29251f !important;
+  color: var(--nsi-white) !important;
+  border-color: var(--nsi-border) !important;
+}
+.history-item button:hover { background: var(--nsi-cream) !important; color: var(--nsi-black) !important; }
+
+/* About and Contact pages */
+.about-page { background: var(--nsi-black) !important; color: var(--nsi-white) !important; }
+.about-container, #contactPage .about-container {
+  background: var(--nsi-black-soft) !important;
+  border: 1px solid var(--nsi-border) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.22) !important;
+}
+#contactPage input, #contactPage textarea {
+  background: #211f1b !important;
+  color: var(--nsi-white) !important;
+  border-color: var(--nsi-border) !important;
+}
+#contactPage input::placeholder, #contactPage textarea::placeholder {
+  color: #bdb3a4 !important;
+}
+#contactPage input:focus, #contactPage textarea:focus {
+  border-color: var(--nsi-cream) !important;
+  box-shadow: 0 0 0 3px rgba(238,229,213,.12) !important;
+}
+#contactPage a { color: var(--nsi-cream) !important; }
+footer { color: var(--nsi-muted) !important; }
+
+/* Optional Light Mode: warm cream and charcoal */
+body.light-mode {
+  background: var(--nsi-cream-soft) !important;
+  color: var(--nsi-black) !important;
+}
+body.light-mode header,
+body.light-mode .sidebar,
+body.light-mode .chatbox,
+body.light-mode .about-container,
+body.light-mode #contactPage .about-container {
+  background: #e8decd !important;
+  color: var(--nsi-black) !important;
+  border-color: #c9bda9 !important;
+}
+body.light-mode .main,
+body.light-mode .about-page { background: var(--nsi-cream-soft) !important; color: var(--nsi-black) !important; }
+body.light-mode .sidebar-brand h2,
+body.light-mode .sidebar-heading,
+body.light-mode .chatbox h2,
+body.light-mode .about-container h1,
+body.light-mode .about-container h2,
+body.light-mode #contactPage h1,
+body.light-mode .message.bot h3,
+body.light-mode .message.bot strong { color: var(--nsi-black) !important; }
+body.light-mode .sidebar-brand p,
+body.light-mode header p,
+body.light-mode .about-container p,
+body.light-mode #contactPage p,
+body.light-mode .welcome-banner p { color: #514a40 !important; }
+body.light-mode .sidebar button {
+  background: rgba(17,16,14,.06) !important;
+  color: var(--nsi-black) !important;
+  border-color: #c9bda9 !important;
+}
+body.light-mode .sidebar button:hover {
+  background: var(--nsi-black) !important;
+  color: var(--nsi-white) !important;
+}
+body.light-mode .welcome,
+body.light-mode .welcome-banner {
+  background: linear-gradient(135deg, #e8decd, #f7f2e9) !important;
+  color: var(--nsi-black) !important;
+}
+body.light-mode .message.bot {
+  background: #e8decd !important;
+  color: var(--nsi-black) !important;
+  border-color: #d2c6b4 !important;
+}
+body.light-mode .message.user {
+  background: #29251f !important;
+  color: var(--nsi-white) !important;
+}
+body.light-mode .input-area,
+body.light-mode #contactPage input,
+body.light-mode #contactPage textarea {
+  background: #fffdf8 !important;
+  color: var(--nsi-black) !important;
+  border-color: #c9bda9 !important;
+}
+body.light-mode #chatDashboard .input-area textarea,
+body.light-mode .input-area input,
+body.light-mode #question { color: var(--nsi-black) !important; }
+body.light-mode #question::placeholder,
+body.light-mode .input-area textarea::placeholder { color: #71685b !important; }
+body.light-mode .history-item {
+  background: #e8decd !important;
+  color: var(--nsi-black) !important;
+  border-color: #c9bda9 !important;
+}
+body.light-mode .history-item h3,
+body.light-mode .history-item p { color: var(--nsi-black) !important; }
+body.light-mode .copy-btn { color: #514a40 !important; }
+body.light-mode footer { color: #514a40 !important; }
+
+
+
+/* ===== Next SI: Modern Premium Midnight + Teal Edition ===== */
+:root {
+  --nsi-black: #0b1020;
+  --nsi-black-soft: #10182a;
+  --nsi-black-card: #151f34;
+  --nsi-cream: #e8f2f5;
+  --nsi-cream-soft: #f2f7f8;
+  --nsi-white: #ffffff;
+  --nsi-muted: #aab8ca;
+  --nsi-border: rgba(151, 181, 210, .18);
+  --nsi-accent: #65e6d2;
+  --nsi-accent-2: #8b9cff;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% -20%, #1b3150 0%, #0b1020 55%) fixed !important;
+  color: #f4f7fb !important;
+}
+header {
+  background: rgba(12, 19, 34, .94) !important;
+  border-bottom: 1px solid var(--nsi-border) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.22) !important;
+  backdrop-filter: blur(16px);
+}
+header h1, .welcome h2, .about-container h1,
+.about-container h2, #contactPage h1 {
+  color: #f3f7ff !important;
+  letter-spacing: -.4px;
+}
+header p, .welcome p, .about-container p, #contactPage p {
+  color: #b8c6d8 !important;
+}
+
+/* Sidebar */
+.sidebar {
+  background: linear-gradient(180deg, #101a2d 0%, #0b1222 100%) !important;
+  border-right: 1px solid var(--nsi-border) !important;
+  box-shadow: 12px 0 38px rgba(0,0,0,.28) !important;
+}
+.sidebar-brand h2 { color: #f4f8ff !important; }
+.sidebar-brand p, .sidebar-heading { color: #91a6bd !important; }
+.sidebar button {
+  background: rgba(255,255,255,.035) !important;
+  color: #eaf1fa !important;
+  border: 1px solid rgba(151,181,210,.13) !important;
+  border-radius: 12px !important;
+  transition: background .22s ease, border-color .22s ease, transform .22s ease !important;
+}
+.sidebar button:hover, .sidebar button:focus-visible {
+  background: rgba(101,230,210,.12) !important;
+  color: #8ff5e5 !important;
+  border-color: rgba(101,230,210,.45) !important;
+  box-shadow: 0 0 22px rgba(101,230,210,.08) !important;
+  transform: translateX(2px);
+}
+.sidebar-divider { background: var(--nsi-border) !important; }
+.sidebar-chat-item.active, .sidebar-chat-item:hover {
+  background: rgba(101,230,210,.09) !important;
+  border-color: rgba(101,230,210,.25) !important;
+}
+.chat-dropdown-menu {
+  background: #17243a !important;
+  color: #f4f7fb !important;
+  border: 1px solid var(--nsi-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 14px 35px rgba(0,0,0,.35) !important;
+}
+.menu-toggle {
+  background: #65e6d2 !important;
+  color: #07151b !important;
+  border-radius: 11px !important;
+}
+
+/* Welcome / hero */
+.welcome, .welcome-banner {
+  background:
+    radial-gradient(circle at 85% 12%, rgba(101,230,210,.16), transparent 30%),
+    radial-gradient(circle at 10% 100%, rgba(139,156,255,.15), transparent 34%),
+    linear-gradient(135deg, #17243b 0%, #111b30 52%, #0d1628 100%) !important;
+  color: #f7fbff !important;
+  border: 1px solid rgba(145,190,210,.24) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 24px 65px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+.welcome-banner h1 span { color: #75ead8 !important; }
+.welcome-banner p { color: #c2d0df !important; }
+.india-badge {
+  background: rgba(101,230,210,.09) !important;
+  border: 1px solid rgba(101,230,210,.42) !important;
+  color: #8af2e2 !important;
+  border-radius: 999px !important;
+  letter-spacing: .7px;
+}
+.start-btn, .about-back-btn, #contactPage button[type="submit"] {
+  background: linear-gradient(135deg, #79f0dc, #52cdbf) !important;
+  color: #071a20 !important;
+  border: 1px solid rgba(255,255,255,.25) !important;
+  border-radius: 12px !important;
+  font-weight: 750 !important;
+  box-shadow: 0 9px 24px rgba(76,211,193,.2) !important;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease !important;
+}
+.start-btn:hover, .about-back-btn:hover, #contactPage button[type="submit"]:hover {
+  background: linear-gradient(135deg, #a0f8e9, #69dfd0) !important;
+  color: #06171c !important;
+  transform: translateY(-2px);
+  box-shadow: 0 13px 30px rgba(76,211,193,.28) !important;
+}
+
+/* Chat workspace and message cards */
+.main { background: transparent !important; color: #f4f7fb !important; }
+.chatbox {
+  background: rgba(16,24,42,.88) !important;
+  color: #f4f7fb !important;
+  border: 1px solid var(--nsi-border) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.2) !important;
+}
+.chatbox h2, .message.bot h3, .message.bot strong { color: #83eadb !important; }
+#messages { background: transparent !important; color: #f4f7fb !important; }
+.message.bot {
+  background: linear-gradient(145deg, #17243a, #131e32) !important;
+  color: #eaf1fa !important;
+  border: 1px solid rgba(151,181,210,.16) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.12) !important;
+}
+.message.user {
+  background: linear-gradient(135deg, #d9fff7, #b9f2e9) !important;
+  color: #10242b !important;
+  border: 1px solid rgba(101,230,210,.4) !important;
+  border-radius: 16px !important;
+}
+.copy-btn { color: #75ead8 !important; }
+.copy-btn:hover { background: rgba(101,230,210,.12) !important; color: #c1fff5 !important; }
+
+/* Message composer */
+.input-area {
+  background: rgba(20,31,52,.96) !important;
+  border: 1px solid rgba(133,173,204,.28) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 35px rgba(0,0,0,.28), 0 0 0 1px rgba(255,255,255,.02) inset !important;
+}
+.input-area:focus-within {
+  border-color: rgba(101,230,210,.7) !important;
+  box-shadow: 0 0 0 3px rgba(101,230,210,.09), 0 14px 38px rgba(0,0,0,.28) !important;
+}
+#chatDashboard .input-area textarea, .input-area input, #question {
+  color: #f4f7fb !important;
+  background: transparent !important;
+}
+#question::placeholder, .input-area input::placeholder,
+.input-area textarea::placeholder { color: #8fa2b8 !important; opacity: 1; }
+.mic-btn { color: #79e9d8 !important; }
+.send-btn, .input-area .action {
+  background: linear-gradient(135deg, #79f0dc, #52cdbf) !important;
+  color: #071a20 !important;
+  border-radius: 11px !important;
+}
+.send-btn:hover, .input-area .action:hover { background: #a0f8e9 !important; }
+.action.clear { background: #263650 !important; color: #d9e5f2 !important; }
+
+/* History, About and Contact */
+.history-item {
+  background: #151f34 !important;
+  color: #eaf1fa !important;
+  border: 1px solid var(--nsi-border) !important;
+  border-radius: 14px !important;
+}
+.history-item h3 { color: #83eadb !important; }
+.history-item p { color: #aab8ca !important; }
+.history-item button, .sidebar-search input {
+  background: #1b2a43 !important;
+  color: #eaf1fa !important;
+  border-color: var(--nsi-border) !important;
+  border-radius: 10px !important;
+}
+.history-item button:hover { background: #65e6d2 !important; color: #071a20 !important; }
+.about-page { background: transparent !important; color: #f4f7fb !important; }
+.about-container, #contactPage .about-container {
+  background: linear-gradient(145deg, #142139, #101a2d) !important;
+  border: 1px solid var(--nsi-border) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 20px 50px rgba(0,0,0,.25) !important;
+}
+#contactPage input, #contactPage textarea {
+  background: #0d1729 !important;
+  color: #f4f7fb !important;
+  border: 1px solid rgba(151,181,210,.22) !important;
+  border-radius: 11px !important;
+}
+#contactPage input::placeholder, #contactPage textarea::placeholder { color: #8fa2b8 !important; }
+#contactPage input:focus, #contactPage textarea:focus {
+  border-color: #65e6d2 !important;
+  box-shadow: 0 0 0 3px rgba(101,230,210,.1) !important;
+  outline: none;
+}
+#contactPage a { color: #78e9d8 !important; }
+footer { color: #91a4ba !important; }
+
+/* Light mode remains warm, clean and premium */
+body.light-mode {
+  background: linear-gradient(135deg, #f4f7f8, #e8f0f2) fixed !important;
+  color: #152338 !important;
+}
+body.light-mode header, body.light-mode .sidebar,
+body.light-mode .chatbox, body.light-mode .about-container,
+body.light-mode #contactPage .about-container {
+  background: #f8fbfc !important;
+  color: #152338 !important;
+  border-color: #d4e0e6 !important;
+}
+body.light-mode .main, body.light-mode .about-page {
+  background: transparent !important;
+  color: #152338 !important;
+}
+body.light-mode header h1, body.light-mode .sidebar-brand h2,
+body.light-mode .sidebar-heading, body.light-mode .chatbox h2,
+body.light-mode .about-container h1, body.light-mode .about-container h2,
+body.light-mode #contactPage h1, body.light-mode .message.bot h3,
+body.light-mode .message.bot strong { color: #17334a !important; }
+body.light-mode .sidebar-brand p, body.light-mode header p,
+body.light-mode .about-container p, body.light-mode #contactPage p,
+body.light-mode .welcome-banner p { color: #536a7c !important; }
+body.light-mode .sidebar button {
+  background: #edf4f6 !important;
+  color: #183047 !important;
+  border-color: #d6e2e8 !important;
+}
+body.light-mode .sidebar button:hover {
+  background: #d8f8f2 !important;
+  color: #116b65 !important;
+  border-color: #8adfd2 !important;
+}
+body.light-mode .welcome, body.light-mode .welcome-banner {
+  background: radial-gradient(circle at 85% 10%, rgba(101,230,210,.2), transparent 30%), linear-gradient(135deg,#ffffff,#eaf4f5) !important;
+  color: #152338 !important;
+  border-color: #d4e5e8 !important;
+}
+body.light-mode .welcome-banner h1 span { color: #168d83 !important; }
+body.light-mode .india-badge { color: #147e76 !important; }
+body.light-mode .message.bot {
+  background: #f1f6f8 !important;
+  color: #20364b !important;
+  border-color: #dbe6eb !important;
+}
+body.light-mode .message.user {
+  background: #d9fff7 !important;
+  color: #102d35 !important;
+}
+body.light-mode .input-area, body.light-mode #contactPage input,
+body.light-mode #contactPage textarea {
+  background: #ffffff !important;
+  color: #152338 !important;
+  border-color: #d4e0e6 !important;
+}
+body.light-mode #chatDashboard .input-area textarea,
+body.light-mode .input-area input, body.light-mode #question { color: #152338 !important; }
+body.light-mode #question::placeholder,
+body.light-mode .input-area textarea::placeholder { color: #718496 !important; }
+body.light-mode .history-item { background: #f4f8fa !important; color: #20364b !important; border-color: #dbe6eb !important; }
+body.light-mode .history-item h3 { color: #168d83 !important; }
+body.light-mode .history-item p { color: #536a7c !important; }
+body.light-mode .copy-btn { color: #168d83 !important; }
+body.light-mode footer { color: #536a7c !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-banner, .about-container, .chatbox { animation: nsiFadeUp .55s ease both; }
+  @keyframes nsiFadeUp { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+}
+
 </style>
 </head>
 
