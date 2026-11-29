@@ -2873,6 +2873,151 @@ body.light-mode .hero-features span {
   .welcome-banner .start-btn { margin-top: 24px !important; }
 }
 
+
+/* Light theme visibility fixes: chat history menu and loading indicators */
+body.light-mode #sidebarHistoryList .chat-menu-trigger {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  background: #e8f2f5 !important;
+  color: #17334a !important;
+  border: 1px solid #c8dce2 !important;
+  border-radius: 8px !important;
+}
+body.light-mode #sidebarHistoryList .chat-menu-trigger svg {
+  color: #17334a !important;
+  fill: currentColor !important;
+}
+body.light-mode #sidebarHistoryList .chat-menu-trigger:hover,
+body.light-mode #sidebarHistoryList .chat-menu-trigger:focus-visible {
+  background: #d5f3ed !important;
+  color: #087f75 !important;
+  border-color: #83cfc3 !important;
+}
+body.light-mode .chat-dropdown-menu {
+  background: #ffffff !important;
+  color: #17334a !important;
+  border: 1px solid #cbdde4 !important;
+  box-shadow: 0 12px 30px rgba(25, 55, 70, .18) !important;
+}
+body.light-mode .chat-dropdown-menu button {
+  background: transparent !important;
+  color: #17334a !important;
+  border: 0 !important;
+}
+body.light-mode .chat-dropdown-menu button svg {
+  color: inherit !important;
+  stroke: currentColor !important;
+}
+body.light-mode .chat-dropdown-menu button:hover {
+  background: #e8f5f3 !important;
+  color: #087f75 !important;
+}
+body.light-mode .chat-dropdown-menu .chat-delete-option,
+body.light-mode .chat-dropdown-menu .chat-delete-option:hover {
+  color: #dc2626 !important;
+}
+body.light-mode .typing-indicator {
+  background: linear-gradient(135deg, #ffffff, #eaf5f4) !important;
+  color: #17334a !important;
+  border: 1px solid #cbdde4 !important;
+  box-shadow: 0 6px 22px rgba(25, 55, 70, .09) !important;
+}
+body.light-mode .typing-indicator .typing-label {
+  color: #31515c !important;
+}
+body.light-mode .typing-indicator .typing-dots span {
+  background: #168d83 !important;
+}
+body.light-mode .send-spinner {
+  border-color: rgba(255,255,255,.38) !important;
+  border-top-color: #ffffff !important;
+}
+
+
+/* Final light-mode visibility fixes: chat-history menu and loading states */
+body.light-mode #sidebarHistoryList .sidebar-chat-item .chat-menu-trigger,
+body.light-mode #sidebarHistoryList .chat-menu-wrapper .chat-menu-trigger {
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  flex: 0 0 34px !important;
+  background: #e4f1f2 !important;
+  color: #164b55 !important;
+  border: 1px solid #a9cbd0 !important;
+  border-radius: 8px !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+body.light-mode #sidebarHistoryList .chat-menu-trigger svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  fill: #164b55 !important;
+  color: #164b55 !important;
+  opacity: 1 !important;
+}
+body.light-mode #sidebarHistoryList .chat-menu-trigger:hover,
+body.light-mode #sidebarHistoryList .chat-menu-trigger:focus-visible {
+  background: #ccebe5 !important;
+  color: #075e56 !important;
+  border-color: #65b9aa !important;
+}
+body.light-mode #chatDashboard .input-area #sendBtn,
+body.light-mode #chatDashboard .input-area .send-btn {
+  background: #087f75 !important;
+  color: #ffffff !important;
+  border: 1px solid #087f75 !important;
+}
+body.light-mode #chatDashboard .input-area #sendBtn .send-spinner,
+body.light-mode #chatDashboard .input-area .send-btn .send-spinner {
+  width: 20px !important;
+  height: 20px !important;
+  border: 3px solid rgba(255,255,255,.45) !important;
+  border-top-color: #ffffff !important;
+  border-right-color: #ffffff !important;
+  border-radius: 50% !important;
+  display: inline-block !important;
+  box-sizing: border-box !important;
+}
+body.light-mode #chatDashboard #messages .typing-indicator {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: #eef8f7 !important;
+  color: #17334a !important;
+  border: 1px solid #a9d5ce !important;
+  opacity: 1 !important;
+}
+body.light-mode #chatDashboard #messages .typing-indicator .typing-label {
+  color: #244d58 !important;
+  opacity: 1 !important;
+}
+body.light-mode #chatDashboard #messages .typing-indicator .typing-dots span {
+  background: #087f75 !important;
+  opacity: 1 !important;
+}
+
+
+/* Ensure the "Next SI soch raha hai" label stays visible in Light Mode */
+body.light-mode #chatDashboard #messages .typing-indicator,
+body.light-mode #chatDashboard #messages .typing-indicator .typing-label {
+  color: #17334a !important;
+  -webkit-text-fill-color: #17334a !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+body.light-mode #chatDashboard #messages .typing-indicator .typing-label {
+  display: inline-block !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+}
+
 </style>
 </head>
 
