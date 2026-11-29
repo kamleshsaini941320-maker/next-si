@@ -3042,6 +3042,73 @@ body.light-mode .tools-top p, body.light-mode .tool-card small, body.light-mode 
 body.light-mode .tool-card, body.light-mode #toolWorkspace .tool-panel { background:#fffdf8; color:#24211c; border-color:#d7cbb8; }
 body.light-mode .tool-status { color:#625b50; background:#f5f0e7; border-color:#d7cbb8; }
 @media(max-width:600px) { #toolsDashboard,#toolWorkspace { padding:22px 14px; } .tools-top { align-items:flex-start; flex-direction:column; } #toolWorkspace .tool-panel { padding:20px; } }
+
+
+/* Unified theme-safe controls: keep every button, icon and menu visible */
+button, [role="button"] { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid #28baff !important; outline-offset: 2px !important;
+}
+body:not(.light-mode) button { color: inherit; }
+body:not(.light-mode) .tools-back, body:not(.light-mode) .tool-back {
+  background:#202b3c !important; color:#f4ead8 !important; border-color:#53647b !important;
+}
+body:not(.light-mode) .tool-card { background:linear-gradient(145deg,#202b3c,#151e2c) !important; color:#f4ead8 !important; border-color:#40516a !important; }
+body:not(.light-mode) .tool-card strong { color:#8edcff !important; }
+body:not(.light-mode) .tool-card small { color:#c1ccda !important; }
+body:not(.light-mode) .tool-status { color:#d4deea !important; }
+body.light-mode button { color:#17334a; }
+body.light-mode .tools-back, body.light-mode .tool-back {
+  background:#e6f1f4 !important; color:#17334a !important; border:1px solid #b9d1d9 !important;
+}
+body.light-mode .tools-back:hover, body.light-mode .tool-back:hover {
+  background:#d5ece8 !important; color:#075e56 !important; border-color:#79bdb1 !important;
+}
+body.light-mode .tool-card {
+  background:#ffffff !important; color:#17334a !important; border:1px solid #cbdde4 !important;
+  box-shadow:0 5px 18px rgba(27,61,77,.08) !important;
+}
+body.light-mode .tool-card:hover { background:#f0faf8 !important; border-color:#168d83 !important; }
+body.light-mode .tool-card strong { color:#087f75 !important; }
+body.light-mode .tool-card small { color:#526879 !important; }
+body.light-mode .tool-icon { color:#087f75 !important; }
+body.light-mode #toolWorkspace .tool-panel { background:#ffffff !important; color:#17334a !important; border-color:#cbdde4 !important; }
+body.light-mode #toolWorkspace .tool-status { background:#eff8f6 !important; color:#31515c !important; border-color:#b9d9d2 !important; }
+/* Theme-independent icon visibility for sidebar, history and message controls */
+#themeBtn, .sidebar button, .history-item button, .sidebar-chat-item button,
+.chat-menu-trigger, .chat-dropdown-menu button, .message-action-btn,
+.copy-btn, .mic-btn, .send-btn, .tools-back, .tool-back {
+  opacity:1 !important; visibility:visible !important;
+}
+button svg { flex-shrink:0; }
+body.light-mode .sidebar button svg, body.light-mode .history-item button svg,
+body.light-mode .chat-menu-trigger svg, body.light-mode .message-action-btn svg,
+body.light-mode .copy-btn svg, body.light-mode .mic-btn svg {
+  opacity:1 !important; visibility:visible !important; stroke:currentColor !important;
+}
+body.light-mode #themeBtn { background:#e6f1f4 !important; color:#17334a !important; border:1px solid #b9d1d9 !important; }
+body.light-mode #themeBtn:hover { background:#d5ece8 !important; color:#075e56 !important; }
+body.light-mode .history-item button, body.light-mode .sidebar-chat-item button:not(.sidebar-chat-open) {
+  background:#e6f1f4 !important; color:#17334a !important; border-color:#c5d9df !important;
+}
+body.light-mode .history-item button:hover, body.light-mode .sidebar-chat-item button:not(.sidebar-chat-open):hover {
+  background:#d5ece8 !important; color:#075e56 !important;
+}
+body.light-mode .message-action-btn, body.light-mode .copy-btn, body.light-mode .mic-btn {
+  background:transparent !important; color:#087f75 !important;
+}
+body.light-mode .send-btn, body.light-mode #sendBtn {
+  background:#087f75 !important; color:#ffffff !important; border-color:#087f75 !important;
+}
+body.light-mode .send-btn svg, body.light-mode #sendBtn svg { color:#ffffff !important; stroke:#ffffff !important; }
+body.light-mode #contactPage button[type="submit"] { background:#087f75 !important; color:#ffffff !important; border-color:#087f75 !important; }
+body.light-mode .start-btn, body.light-mode .about-back-btn { color:#ffffff !important; }
+body.light-mode .chat-dropdown-menu { background:#ffffff !important; color:#17334a !important; border-color:#cbdde4 !important; }
+body.light-mode .chat-dropdown-menu button { color:#17334a !important; background:transparent !important; }
+body.light-mode .chat-dropdown-menu button:hover { background:#e8f5f3 !important; color:#087f75 !important; }
+body.light-mode .chat-dropdown-menu .chat-delete-option { color:#c62828 !important; }
+body.light-mode .input-area button:disabled, body.light-mode button:disabled { opacity:.55 !important; cursor:not-allowed !important; }
+
 </style>
 </head>
 
