@@ -3025,7 +3025,10 @@ body.light-mode #chatDashboard #messages .typing-indicator .typing-label {
 .tools-top { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:28px; }
 .tools-top h1 { color:var(--nsi-cream); margin:0; font-size:clamp(26px,4vw,36px); }
 .tools-top p { color:var(--nsi-muted); margin:8px 0 0; }
-.tools-back, .tool-back { border:1px solid var(--nsi-border); background:var(--nsi-black-card); color:var(--nsi-cream); padding:11px 16px; border-radius:11px; cursor:pointer; }
+.tools-back, .tool-back, .tools-theme-btn { border:1px solid var(--nsi-border); background:var(--nsi-black-card); color:var(--nsi-cream); padding:11px 16px; border-radius:11px; cursor:pointer; }
+.tools-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.tools-theme-btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; font-weight:650; white-space:nowrap; }
+.tools-theme-btn svg { flex:0 0 auto; }
 .tools-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:17px; }
 .tool-card { text-align:left; min-height:145px; padding:20px; border:1px solid var(--nsi-border); border-radius:16px; background:linear-gradient(145deg,#211f1b,#171613); color:var(--nsi-white); cursor:pointer; transition:.2s ease; }
 .tool-card:hover { transform:translateY(-4px); border-color:var(--nsi-cream); box-shadow:0 12px 25px rgba(0,0,0,.25); }
@@ -3042,7 +3045,7 @@ body.light-mode .tools-top h1, body.light-mode .tool-card strong, body.light-mod
 body.light-mode .tools-top p, body.light-mode .tool-card small, body.light-mode #toolWorkspace p { color:#625b50; }
 body.light-mode .tool-card, body.light-mode #toolWorkspace .tool-panel { background:#fffdf8; color:#24211c; border-color:#d7cbb8; }
 body.light-mode .tool-status { color:#625b50; background:#f5f0e7; border-color:#d7cbb8; }
-@media(max-width:600px) { #toolsDashboard,#toolWorkspace { padding:22px 14px; } .tools-top { align-items:flex-start; flex-direction:column; } #toolWorkspace .tool-panel { padding:20px; } }
+@media(max-width:600px) { #toolsDashboard,#toolWorkspace { padding:22px 14px; } .tools-top { align-items:flex-start; flex-direction:column; } .tools-actions { width:100%; } .tools-actions button { flex:1 1 auto; } #toolWorkspace .tool-panel { padding:20px; } }
 
 
 /* Unified theme-safe controls: keep every button, icon and menu visible */
@@ -3051,7 +3054,7 @@ button:focus-visible, [role="button"]:focus-visible {
   outline: 3px solid #28baff !important; outline-offset: 2px !important;
 }
 body:not(.light-mode) button { color: inherit; }
-body:not(.light-mode) .tools-back, body:not(.light-mode) .tool-back {
+body:not(.light-mode) .tools-back, body:not(.light-mode) .tool-back, body:not(.light-mode) .tools-theme-btn {
   background:#202b3c !important; color:#f4ead8 !important; border-color:#53647b !important;
 }
 body:not(.light-mode) .tool-card { background:linear-gradient(145deg,#202b3c,#151e2c) !important; color:#f4ead8 !important; border-color:#40516a !important; }
@@ -3059,10 +3062,10 @@ body:not(.light-mode) .tool-card strong { color:#8edcff !important; }
 body:not(.light-mode) .tool-card small { color:#c1ccda !important; }
 body:not(.light-mode) .tool-status { color:#d4deea !important; }
 body.light-mode button { color:#17334a; }
-body.light-mode .tools-back, body.light-mode .tool-back {
+body.light-mode .tools-back, body.light-mode .tool-back, body.light-mode .tools-theme-btn {
   background:#e6f1f4 !important; color:#17334a !important; border:1px solid #b9d1d9 !important;
 }
-body.light-mode .tools-back:hover, body.light-mode .tool-back:hover {
+body.light-mode .tools-back:hover, body.light-mode .tool-back:hover, body.light-mode .tools-theme-btn:hover {
   background:#d5ece8 !important; color:#075e56 !important; border-color:#79bdb1 !important;
 }
 body.light-mode .tool-card {
@@ -3076,7 +3079,7 @@ body.light-mode .tool-icon { color:#087f75 !important; }
 body.light-mode #toolWorkspace .tool-panel { background:#ffffff !important; color:#17334a !important; border-color:#cbdde4 !important; }
 body.light-mode #toolWorkspace .tool-status { background:#eff8f6 !important; color:#31515c !important; border-color:#b9d9d2 !important; }
 /* Theme-independent icon visibility for sidebar, history and message controls */
-#themeBtn, .sidebar button, .history-item button, .sidebar-chat-item button,
+#themeBtn, #toolsThemeBtn, .sidebar button, .history-item button, .sidebar-chat-item button,
 .chat-menu-trigger, .chat-dropdown-menu button, .message-action-btn,
 .copy-btn, .mic-btn, .send-btn, .tools-back, .tool-back {
   opacity:1 !important; visibility:visible !important;
@@ -3133,6 +3136,88 @@ body.light-mode .tool-status-badge.status-limited { color:#b45309; }
 body.light-mode .tool-status-badge.status-error { color:#b91c1c; }
 .tool-workspace-status { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
 .tool-workspace-status .tool-status-badge { margin:0; }
+
+
+
+/* Mobile chatbot input: always show SVG voice and send controls */
+@media (max-width: 600px) {
+  #chatDashboard.chat-active .input-area {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 7px !important;
+    width: 100% !important;
+    padding: 7px !important;
+    box-sizing: border-box !important;
+  }
+  #chatDashboard.chat-active .input-area #question {
+    display: block !important;
+    flex: 1 1 auto !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    max-height: 110px !important;
+    padding: 11px 9px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #chatDashboard.chat-active .input-area #voiceBtn,
+  #chatDashboard.chat-active .input-area #sendBtn {
+    display: inline-flex !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-width: 40px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    padding: 8px !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    touch-action: manipulation;
+  }
+  #chatDashboard.chat-active .input-area #voiceBtn svg,
+  #chatDashboard.chat-active .input-area #sendBtn svg {
+    display: block !important;
+    width: 21px !important;
+    height: 21px !important;
+    flex: 0 0 auto !important;
+  }
+  #chatDashboard.chat-active .input-area #voiceBtn {
+    order: 2 !important;
+    background: rgba(120, 145, 170, .16) !important;
+    color: var(--text-color, #dce8f5) !important;
+    border: 1px solid rgba(140, 160, 185, .28) !important;
+  }
+  #chatDashboard.chat-active .input-area #sendBtn {
+    order: 3 !important;
+    background: #168bff !important;
+    color: #ffffff !important;
+    border: 1px solid #168bff !important;
+  }
+  #chatDashboard.chat-active .input-area #sendBtn svg {
+    stroke: #ffffff !important;
+  }
+  body.light-mode #chatDashboard.chat-active .input-area #voiceBtn {
+    background: #edf3f9 !important;
+    color: #26384d !important;
+    border-color: #cbd7e5 !important;
+  }
+  body.light-mode #chatDashboard.chat-active .input-area #sendBtn {
+    background: #087bea !important;
+    color: #ffffff !important;
+    border-color: #087bea !important;
+  }
+  #chatDashboard.chat-active .input-area button:disabled {
+    opacity: .55 !important;
+    cursor: not-allowed !important;
+  }
+}
 
 </style>
 </head>
@@ -3196,7 +3281,16 @@ body.light-mode .tool-status-badge.status-error { color:#b91c1c; }
         <h1>Next SI AI Tools</h1>
         <p>Choose one tool to open its separate workspace.</p>
       </div>
-      <button class="tools-back" onclick="showHome()">← Back to Home</button>
+      <div class="tools-actions">
+        <button class="tools-theme-btn" id="toolsThemeBtn" onclick="toggleTheme()" aria-label="Change theme">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
+          </svg>
+          <span id="toolsThemeBtnText">Light Mode</span>
+        </button>
+        <button class="tools-back" onclick="showHome()">← Back to Home</button>
+      </div>
     </div>
     <div class="tools-grid">
       <button class="tool-card" onclick="openTool('chatbot')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H7l-3.5 2v-5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></span><strong>AI Chatbot</strong><small>Chat, learn and get help with everyday questions.</small><span class="tool-status-badge status-ready" data-tool-status="chatbot">Available</span></button>
@@ -3531,7 +3625,7 @@ body.light-mode .tool-status-badge.status-error { color:#b91c1c; }
 
   <!-- Microphone Button -->
   <button class="mic-btn" type="button"
-    onclick="startVoiceInput()" id="voiceBtn" title="Voice Input">
+    onclick="startVoiceInput()" id="voiceBtn" title="Voice Input" aria-label="Voice input">
 
     <svg viewBox="0 0 24 24" width="22" height="22"
       fill="none" stroke="currentColor" stroke-width="1.8"
@@ -4463,40 +4557,34 @@ function filterSidebarChats() {
 }
 
 window.addEventListener("DOMContentLoaded", loadChatHistory);
+function getThemeButtonMarkup(isLight) {
+  return isLight
+    ? `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg><span>Dark Mode</span>`
+    : `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg><span>Light Mode</span>`;
+}
+function syncThemeButtons() {
+  const isLight = document.body.classList.contains("light-mode");
+  const markup = getThemeButtonMarkup(isLight);
+  const sidebarThemeBtn = document.getElementById("themeBtn");
+  const dashboardThemeBtn = document.getElementById("toolsThemeBtn");
+  if (sidebarThemeBtn) sidebarThemeBtn.innerHTML = markup;
+  if (dashboardThemeBtn) dashboardThemeBtn.innerHTML = markup;
+}
 function toggleTheme() {
   document.body.classList.toggle("light-mode");
-
   const isLight = document.body.classList.contains("light-mode");
-
-  const themeBtn = document.getElementById("themeBtn");
-
-  themeBtn.innerHTML = isLight
-    ? `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
-         <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/>
-       </svg>
-       <span id="themeBtnText">Dark Mode</span>`
-    : `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
-         <circle cx="12" cy="12" r="4"/>
-         <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
-       </svg>
-       <span id="themeBtnText">Light Mode</span>`;
-
+  syncThemeButtons();
   localStorage.setItem("nextSITheme", isLight ? "light" : "dark");
 }
-// Load saved theme
+// Load saved theme and keep both theme buttons synchronized.
 const savedTheme = localStorage.getItem("nextSITheme");
-
-if (savedTheme === "light") {
-  document.body.classList.add("light-mode");
-
-  document.getElementById("themeBtn").innerHTML = `
-    <svg viewBox="0 0 24 24" width="19" height="19"
-      fill="none" stroke="currentColor" stroke-width="1.8">
-      <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/>
-    </svg>
-    <span id="themeBtnText">Dark Mode</span>
-  `;
+if (savedTheme === "light") document.body.classList.add("light-mode");
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", syncThemeButtons, { once:true });
+} else {
+  syncThemeButtons();
 }
+
 function startVoiceInput() {
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
