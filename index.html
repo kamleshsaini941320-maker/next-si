@@ -2617,6 +2617,46 @@ html, body {
   .home-links button { font-size: 11px !important; }
 }
 
+
+
+/* Next SI animated AI thinking indicator */
+.typing-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  color: #e8f2f5;
+  background: linear-gradient(135deg, #151f34, #1b2942);
+  border: 1px solid rgba(101, 230, 210, 0.28);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+}
+.typing-label {
+  font-size: 13px;
+  letter-spacing: 0.2px;
+  color: #d8e8ec;
+}
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #65e6d2;
+  animation: nsiTypingBounce 1.15s infinite ease-in-out;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+@keyframes nsiTypingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-5px); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-dots span { animation: none; opacity: 1; }
+}
+
 </style>
 </head>
 
@@ -3347,10 +3387,17 @@ async function sendMessage() {
   input.value = "";
 
   const thinking = document.createElement("div");
-  thinking.className = "message bot";
-  thinking.textContent = "AI सोच रहा है... ⏳";
+  thinking.className = "message bot typing-indicator";
+  thinking.setAttribute("role", "status");
+  thinking.setAttribute("aria-label", "Next SI is thinking");
+  thinking.innerHTML = `
+    <span class="typing-label">Next SI सोच रहा है</span>
+    <span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+  `;
 
-  document.getElementById("messages").appendChild(thinking);
+  const messagesBox = document.getElementById("messages");
+  messagesBox.appendChild(thinking);
+  messagesBox.scrollTop = messagesBox.scrollHeight;
 
   try {
     const response = await fetch(
