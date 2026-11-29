@@ -2444,6 +2444,179 @@ body.light-mode #chatDashboard .message-action-btn:hover {
   }
 }
 
+
+/* ===== Responsive layout polish: phone, tablet and laptop ===== */
+html, body {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.welcome-banner,
+.about-container,
+#chatDashboard,
+#chatDashboard .main,
+#chatDashboard .chatbox {
+  min-width: 0;
+}
+
+.about-container {
+  width: min(900px, calc(100% - 40px));
+  margin: 24px auto;
+  padding: clamp(20px, 4vw, 38px);
+}
+
+#contactPage input,
+#contactPage textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+#contactPage textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+#chatDashboard .main {
+  min-width: 0 !important;
+  width: 100% !important;
+  padding: 66px 24px 18px !important;
+}
+
+#chatDashboard .chatbox {
+  width: 100% !important;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+#chatDashboard .input-area textarea {
+  min-width: 0 !important;
+  width: 100% !important;
+  resize: none;
+  overflow-y: auto;
+}
+
+@media (min-width: 901px) {
+  #chatDashboard .main { padding-left: 32px !important; padding-right: 32px !important; }
+  #chatDashboard .message { max-width: min(85%, 850px); }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  #chatDashboard .main { padding: 66px 16px 14px !important; }
+  #chatDashboard .chatbox { padding: 16px !important; }
+  #chatDashboard .message { max-width: 92%; }
+  .sidebar { width: 245px !important; min-width: 245px !important; max-width: 75vw !important; }
+}
+
+@media (max-width: 600px) {
+  #chatDashboard.chat-active {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  #chatDashboard .main {
+    flex: 1 1 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 62px 9px 9px !important;
+    overflow: hidden !important;
+  }
+
+  #chatDashboard .chatbox {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    padding: 10px !important;
+    border-radius: 15px !important;
+  }
+
+  #chatDashboard .chatbox h2 {
+    font-size: 18px !important;
+    margin: 0 0 8px !important;
+    padding-bottom: 8px !important;
+  }
+
+  #chatDashboard #messages {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 5px 2px !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+
+  #chatDashboard .message,
+  #chatDashboard .message.bot {
+    max-width: 96% !important;
+    padding: 11px 12px !important;
+    margin: 9px 0 !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+  }
+
+  #chatDashboard .input-area {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    margin: 8px 0 0 !important;
+    padding: 6px !important;
+    gap: 5px !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-end !important;
+  }
+
+  #chatDashboard .input-area textarea {
+    min-height: 42px !important;
+    max-height: 110px !important;
+    padding: 10px 8px !important;
+    font-size: 15px !important;
+  }
+
+  #chatDashboard .input-area button {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    padding: 8px !important;
+  }
+
+  .welcome-banner {
+    width: auto !important;
+    margin: 12px !important;
+    padding: 78px 18px 30px !important;
+    border-radius: 19px !important;
+  }
+
+  .welcome-banner h1 { font-size: clamp(27px, 8vw, 36px) !important; }
+  .welcome-banner p { font-size: 14px !important; }
+  .home-links { right: 13px !important; gap: 12px !important; }
+
+  .about-container {
+    width: calc(100% - 24px) !important;
+    margin: 12px auto !important;
+    padding: 20px 16px !important;
+    border-radius: 17px !important;
+  }
+
+  #contactPage input,
+  #contactPage textarea {
+    font-size: 16px !important;
+    padding: 12px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #chatDashboard .main { padding-left: 6px !important; padding-right: 6px !important; }
+  #chatDashboard .chatbox { padding: 7px !important; }
+  #chatDashboard .input-area button { flex-basis: 36px !important; width: 36px !important; min-width: 36px !important; }
+  .home-links { gap: 9px !important; }
+  .home-links button { font-size: 11px !important; }
+}
+
 </style>
 </head>
 
