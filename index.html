@@ -2319,6 +2319,78 @@ body.light-mode footer { color: #536a7c !important; }
   @keyframes nsiFadeUp { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
 }
 
+
+/* ===== Next SI AI response action bar: ChatGPT-style ===== */
+#chatDashboard .message.bot {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  flex-wrap: nowrap !important;
+  width: fit-content;
+  max-width: min(92%, 850px) !important;
+  gap: 0 !important;
+}
+#chatDashboard .message.bot > .bot-content {
+  display: block !important;
+  flex: 0 0 auto !important;
+  flex-basis: auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+#chatDashboard .message.bot > .message-actions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  width: 100% !important;
+  margin-top: 9px !important;
+  padding-top: 5px !important;
+}
+#chatDashboard .message-action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #aab8ca !important;
+  cursor: pointer !important;
+  transition: background .18s ease, color .18s ease, border-color .18s ease !important;
+}
+#chatDashboard .message-action-btn:hover {
+  background: rgba(101,230,210,.11) !important;
+  color: #75ead8 !important;
+  border-color: rgba(101,230,210,.22) !important;
+}
+#chatDashboard .message-action-btn svg {
+  display: block;
+  flex: 0 0 auto;
+  pointer-events: none;
+}
+body.light-mode #chatDashboard .message-action-btn {
+  color: #526477 !important;
+}
+body.light-mode #chatDashboard .message-action-btn:hover {
+  background: rgba(22,141,131,.10) !important;
+  color: #168d83 !important;
+}
+@media (max-width: 600px) {
+  #chatDashboard .message.bot {
+    max-width: 98% !important;
+  }
+  #chatDashboard .message-actions {
+    margin-top: 7px !important;
+  }
+}
+
 </style>
 </head>
 
@@ -2816,123 +2888,110 @@ function renderFormattedText(container, text) {
 
   });
 }
+function createBotMessageActions(messageElement, text) {
+  const actions = document.createElement("div");
+  actions.className = "message-actions";
+
+  // Copy
+  const copyBtn = document.createElement("button");
+  copyBtn.className = "message-action-btn";
+  copyBtn.type = "button";
+  copyBtn.title = "Copy";
+  copyBtn.setAttribute("aria-label", "Copy response");
+  const copyIcon = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>`;
+  copyBtn.innerHTML = copyIcon;
+  copyBtn.onclick = async function () {
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.title = "Copied!";
+      copyBtn.innerHTML = "✓";
+      setTimeout(() => {
+        copyBtn.innerHTML = copyIcon;
+        copyBtn.title = "Copy";
+      }, 1600);
+    } catch (error) {
+      copyBtn.title = "Copy failed";
+    }
+  };
+  actions.appendChild(copyBtn);
+
+  // Speak
+  const speakBtn = document.createElement("button");
+  speakBtn.className = "message-action-btn";
+  speakBtn.type = "button";
+  speakBtn.title = "Speak";
+  speakBtn.setAttribute("aria-label", "Read response aloud");
+  speakBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>`;
+  speakBtn.onclick = function () {
+    if (!("speechSynthesis" in window)) {
+      alert("Voice output is not supported.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = /[\u0900-\u097F]/.test(text) ? "hi-IN" : "en-US";
+    speech.rate = 1;
+    speech.pitch = 1;
+    window.speechSynthesis.speak(speech);
+  };
+  actions.appendChild(speakBtn);
+
+  // Stop voice
+  const stopBtn = document.createElement("button");
+  stopBtn.className = "message-action-btn";
+  stopBtn.type = "button";
+  stopBtn.title = "Stop Voice";
+  stopBtn.setAttribute("aria-label", "Stop voice playback");
+  stopBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>`;
+  stopBtn.onclick = function () {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  };
+  actions.appendChild(stopBtn);
+
+  messageElement.appendChild(actions);
+}
+
 function addMessage(text, type) {
   const box = document.getElementById("messages");
   const msg = document.createElement("div");
-
   msg.className = "message " + type;
 
-  const content = document.createElement("span");
+  const content = document.createElement("div");
+  content.className = type === "bot" ? "bot-content" : "user-content";
 
   if (type === "bot") {
     renderFormattedText(content, text);
+    createBotMessageActions(msg, text);
   } else {
     content.textContent = text;
   }
 
-  msg.appendChild(content);
-
-  if (type === "bot") {
-
-    // Copy Button
-    const copyBtn = document.createElement("button");
-    copyBtn.className = "copy-btn";
-    copyBtn.title = "Copy";
-
-    const copyIcon = `
-      <svg viewBox="0 0 24 24" width="19" height="19"
-        fill="none" stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round">
-        <rect x="8" y="8" width="13" height="13" rx="2"/>
-        <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>
-      </svg>`;
-
-    copyBtn.innerHTML = copyIcon;
-
-    copyBtn.onclick = async function () {
-      try {
-        await navigator.clipboard.writeText(text);
-        copyBtn.textContent = "Copied!";
-
-        setTimeout(() => {
-          copyBtn.innerHTML = copyIcon;
-        }, 2000);
-      } catch (error) {
-        copyBtn.textContent = "Failed";
-      }
-    };
-
-    msg.appendChild(copyBtn);
-
-    // Speak Button
-    const speakBtn = document.createElement("button");
-    speakBtn.className = "copy-btn";
-    speakBtn.title = "Speak";
-
-    speakBtn.innerHTML = `
-      <svg viewBox="0 0 24 24" width="19" height="19"
-        fill="none" stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round">
-        <path d="M11 5 6 9H3v6h3l5 4z"/>
-        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-        <path d="M19 5a10 10 0 0 1 0 14"/>
-      </svg>`;
-
-    speakBtn.onclick = function () {
-      if (!("speechSynthesis" in window)) {
-        alert("Voice output is not supported.");
-        return;
-      }
-
-      window.speechSynthesis.cancel();
-
-      const speech = new SpeechSynthesisUtterance(text);
-
-      speech.lang = /[\u0900-\u097F]/.test(text)
-        ? "hi-IN"
-        : "en-US";
-
-      speech.rate = 1;
-      speech.pitch = 1;
-
-      window.speechSynthesis.speak(speech);
-    };
-
-    msg.appendChild(speakBtn);
-
-    // Stop Button
-    const stopBtn = document.createElement("button");
-    stopBtn.className = "copy-btn";
-    stopBtn.title = "Stop Voice";
-
-    stopBtn.innerHTML = `
-      <svg viewBox="0 0 24 24" width="19" height="19"
-        fill="currentColor">
-        <rect x="5" y="5" width="14" height="14" rx="2"/>
-      </svg>`;
-
-    stopBtn.onclick = function () {
-      window.speechSynthesis.cancel();
-    };
-
-    msg.appendChild(stopBtn);
-  }
-
+  // Keep action bar after the complete AI response.
+  msg.insertBefore(content, msg.firstChild);
   box.appendChild(msg);
   box.scrollTop = box.scrollHeight;
-
   saveChatHistory();
 }
+
 function displayChat(chat) {
   const box = document.getElementById("messages");
   box.innerHTML = "";
 
   chat.messages.forEach(msg => {
     const element = document.createElement("div");
-
     element.className = "message " + msg.type;
-    element.textContent = msg.text;
 
+    const content = document.createElement("div");
+    content.className = msg.type === "bot" ? "bot-content" : "user-content";
+
+    if (msg.type === "bot") {
+      renderFormattedText(content, msg.text);
+      createBotMessageActions(element, msg.text);
+    } else {
+      content.textContent = msg.text;
+    }
+
+    element.insertBefore(content, element.firstChild);
     box.appendChild(element);
   });
 
