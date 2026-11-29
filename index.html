@@ -2391,11 +2391,69 @@ body.light-mode #chatDashboard .message-action-btn:hover {
   }
 }
 
+
+/* Compact About / Contact links on the home screen */
+.welcome-banner {
+  position: relative !important;
+  padding-top: 78px !important;
+}
+
+.home-links {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 2px 9px;
+  border-bottom: 1px solid rgba(238, 229, 213, 0.55);
+}
+
+.home-links button {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 4px 2px !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--nsi-cream, #eee5d5) !important;
+  font: inherit;
+  font-size: 13px !important;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.home-links button:hover {
+  opacity: .75;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .welcome-banner {
+    padding-top: 75px !important;
+    margin: 12px !important;
+  }
+  .home-links {
+    top: 13px;
+    right: 14px;
+    gap: 13px;
+    padding-bottom: 7px;
+  }
+  .home-links button {
+    font-size: 12px !important;
+  }
+}
+
 </style>
 </head>
 
 <body>
 <section class="welcome-banner">
+  <nav class="home-links" aria-label="Main information links">
+    <button type="button" onclick="showAbout()">About Us</button>
+    <button type="button" onclick="showContact()">Contact Us</button>
+  </nav>
+
   <div class="india-badge">🇮🇳 INDIAN AI PLATFORM</div>
 
   <h1>Welcome to <span>Next SI</span></h1>
@@ -2406,9 +2464,6 @@ body.light-mode #chatDashboard .message-action-btn:hover {
 
 <button class="start-btn" onclick="showDashboard()">
   Start Chatting 🚀
-</button>
- <button class="start-btn" onclick="showAbout()">
-  About Us
 </button>
 </section>
 <!-- Next SI About Us Page -->
