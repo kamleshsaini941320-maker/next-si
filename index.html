@@ -3082,6 +3082,14 @@ body.light-mode .dashboard-settings-menu .tools-theme-btn:hover, body.light-mode
 @media(max-width:600px) { .tools-actions { justify-content:flex-end; } .dashboard-settings-btn { width:44px; height:44px; } .dashboard-settings-menu { right:0; } }
 
 
+/* Dashboard language selector */
+.nsi-language-label{display:block;padding:5px 10px 0;color:#aebdce;font-size:12px;font-weight:700;letter-spacing:.04em}
+.nsi-language-select{width:100%;min-height:43px;padding:9px 12px;border:1px solid #40516a;border-radius:10px;background:#202b3c;color:#f4ead8;font:inherit;font-weight:600;outline:none;cursor:pointer}
+.nsi-language-select:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+body.light-mode .nsi-language-label{color:#496477!important}
+body.light-mode .nsi-language-select{background:#e6f1f4;color:#17334a;border-color:#b9d1d9}
+body.light-mode .nsi-language-select option{background:#fff;color:#17334a}
+
 /* Premium dashboard settings control */
 .dashboard-settings-btn {
   position: relative;
@@ -3453,7 +3461,19 @@ body.light-mode .input-area button:disabled, body.light-mode button:disabled { o
             </svg>
           </button>
           <div class="dashboard-settings-menu" id="dashboardSettingsMenu" hidden>
-            <div class="dashboard-settings-heading">Dashboard Settings</div>
+            <div class="dashboard-settings-heading" data-nsi-i18n="Dashboard Settings">Dashboard Settings</div>
+            <label class="nsi-language-label" for="nsiLanguageSelect" data-nsi-i18n="Language">Language</label>
+            <select id="nsiLanguageSelect" class="nsi-language-select" onchange="setNextSILanguage(this.value)" aria-label="Select language">
+              <option value="en">English (Default)</option>
+              <option value="hi">हिन्दी</option>
+              <option value="bn">বাংলা</option>
+              <option value="ta">தமிழ்</option>
+              <option value="te">తెలుగు</option>
+              <option value="ur">اردو</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="ar">العربية</option>
+            </select>
             <button class="tools-theme-btn" id="toolsThemeBtn" onclick="toggleTheme()" aria-label="Change theme">
               <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
@@ -4386,7 +4406,8 @@ async function sendMessage() {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          message: text,
+          message: (getNextSILanguage() === "en" ? "" : "Please reply in " + nextSILanguageNames[getNextSILanguage()] + ". Keep the entire response in this language unless I ask otherwise.\n\n") + text,
+          language: getNextSILanguage(),
           memories: getMemories().map(memory => memory.text)
         })
       }
@@ -4723,6 +4744,76 @@ document.addEventListener("click", function(event) {
 document.addEventListener("keydown", function(event) {
   if (event.key === "Escape") closeDashboardSettings();
 });
+
+/* Next SI language preference and interface translations */
+const nextSILanguageNames = {en:"English",hi:"Hindi",bn:"Bengali",ta:"Tamil",te:"Telugu",ur:"Urdu",es:"Spanish",fr:"French",ar:"Arabic"};
+const nextSITranslations = {
+  hi:{"Dashboard Settings":"डैशबोर्ड सेटिंग्स","Language":"भाषा","Next SI AI Tools":"Next SI AI टूल्स","Choose one tool to open its separate workspace.":"अपना टूल चुनें और उसका अलग वर्कस्पेस खोलें।","Chat & Assistant":"चैट और सहायक","Everyday conversations, learning and AI assistance.":"रोज़मर्रा की बातचीत, पढ़ाई और AI सहायता।","AI Chatbot":"AI चैटबॉट","Chat, learn and get help with everyday questions.":"चैट करें, सीखें और सवालों के जवाब पाएँ।","Image Studio":"इमेज स्टूडियो","Create, edit and prepare images.":"इमेज बनाएँ, एडिट करें और तैयार करें।","AI Image Generator":"AI इमेज जनरेटर","Create images from text prompts.":"टेक्स्ट से इमेज बनाएँ।","AI Image Editor":"AI इमेज एडिटर","Edit and transform images.":"इमेज एडिट और बदलें।","Background Remover":"बैकग्राउंड हटाएँ","Remove an image background.":"इमेज का बैकग्राउंड हटाएँ।","Video Studio":"वीडियो स्टूडियो","Create video content and scripts.":"वीडियो और स्क्रिप्ट बनाएँ।","Text to Video":"टेक्स्ट से वीडियो","Turn a text idea into a video.":"टेक्स्ट आइडिया को वीडियो में बदलें।","Image to Video":"इमेज से वीडियो","Animate a still image.":"स्थिर इमेज में एनिमेशन जोड़ें।","Video Script Generator":"वीडियो स्क्रिप्ट जनरेटर","Draft scripts for your videos.":"वीडियो के लिए स्क्रिप्ट लिखें।","Website & Code":"वेबसाइट और कोड","Build websites and generate front-end code.":"वेबसाइट बनाएँ और फ्रंट-एंड कोड जनरेट करें।","Website Generator":"वेबसाइट जनरेटर","Plan and generate website layouts.":"वेबसाइट का लेआउट तैयार करें।","HTML Generator":"HTML जनरेटर","Create HTML code from instructions.":"निर्देशों से HTML कोड बनाएँ।","CSS Generator":"CSS जनरेटर","Create styles and layouts.":"स्टाइल और लेआउट बनाएँ।","JavaScript Generator":"JavaScript जनरेटर","Create JavaScript code.":"JavaScript कोड बनाएँ।","Light Mode":"लाइट मोड","Dark Mode":"डार्क मोड","Back to Home":"होम पर जाएँ","All AI Tools":"सभी AI टूल्स"},
+  bn:{"Dashboard Settings":"ড্যাশবোর্ড সেটিংস","Language":"ভাষা","Next SI AI Tools":"Next SI AI টুলস","Chat & Assistant":"চ্যাট ও সহায়ক","Image Studio":"ইমেজ স্টুডিও","Video Studio":"ভিডিও স্টুডিও","Website & Code":"ওয়েবসাইট ও কোড","Back to Home":"হোমে ফিরুন","Light Mode":"লাইট মোড","Dark Mode":"ডার্ক মোড","All AI Tools":"সব AI টুলস"},
+  ta:{"Dashboard Settings":"டாஷ்போர்டு அமைப்புகள்","Language":"மொழி","Next SI AI Tools":"Next SI AI கருவிகள்","Chat & Assistant":"அரட்டை மற்றும் உதவியாளர்","Image Studio":"பட ஸ்டுடியோ","Video Studio":"வீடியோ ஸ்டுடியோ","Website & Code":"வலைத்தளம் மற்றும் குறியீடு","Back to Home":"முகப்புக்குச் செல்","Light Mode":"லைட் மோடு","Dark Mode":"டார்க் மோடு","All AI Tools":"அனைத்து AI கருவிகள்"},
+  te:{"Dashboard Settings":"డాష్‌బోర్డ్ సెట్టింగ్‌లు","Language":"భాష","Next SI AI Tools":"Next SI AI టూల్స్","Chat & Assistant":"చాట్ మరియు సహాయకుడు","Image Studio":"ఇమేజ్ స్టూడియో","Video Studio":"వీడియో స్టూడియో","Website & Code":"వెబ్‌సైట్ మరియు కోడ్","Back to Home":"హోమ్‌కు వెళ్ళండి","Light Mode":"లైట్ మోడ్","Dark Mode":"డార్క్ మోడ్","All AI Tools":"అన్ని AI టూల్స్"},
+  ur:{"Dashboard Settings":"ڈیش بورڈ کی ترتیبات","Language":"زبان","Next SI AI Tools":"Next SI AI ٹولز","Chat & Assistant":"چیٹ اور معاون","Image Studio":"امیج اسٹوڈیو","Video Studio":"ویڈیو اسٹوڈیو","Website & Code":"ویب سائٹ اور کوڈ","Back to Home":"ہوم پر واپس جائیں","Light Mode":"لائٹ موڈ","Dark Mode":"ڈارک موڈ","All AI Tools":"تمام AI ٹولز"},
+  es:{"Dashboard Settings":"Configuración del panel","Language":"Idioma","Next SI AI Tools":"Herramientas de IA de Next SI","Chat & Assistant":"Chat y asistente","Image Studio":"Estudio de imágenes","Video Studio":"Estudio de vídeo","Website & Code":"Sitio web y código","Back to Home":"Volver al inicio","Light Mode":"Modo claro","Dark Mode":"Modo oscuro","All AI Tools":"Todas las herramientas"},
+  fr:{"Dashboard Settings":"Paramètres du tableau de bord","Language":"Langue","Next SI AI Tools":"Outils IA Next SI","Chat & Assistant":"Chat et assistant","Image Studio":"Studio d’images","Video Studio":"Studio vidéo","Website & Code":"Site web et code","Back to Home":"Retour à l’accueil","Light Mode":"Mode clair","Dark Mode":"Mode sombre","All AI Tools":"Tous les outils IA"},
+  ar:{"Dashboard Settings":"إعدادات لوحة التحكم","Language":"اللغة","Next SI AI Tools":"أدوات Next SI للذكاء الاصطناعي","Chat & Assistant":"الدردشة والمساعد","Image Studio":"استوديو الصور","Video Studio":"استوديو الفيديو","Website & Code":"الموقع الإلكتروني والبرمجة","Back to Home":"العودة إلى الرئيسية","Light Mode":"الوضع الفاتح","Dark Mode":"الوضع الداكن","All AI Tools":"كل أدوات الذكاء الاصطناعي"}
+};
+function getNextSILanguage(){return localStorage.getItem("nextSILanguage")||"en";}
+function translateNextSIText(root=document){
+  const lang=getNextSILanguage(), dict=nextSITranslations[lang]||{};
+  root.querySelectorAll?.("[data-nsi-i18n]").forEach(el=>{const key=el.getAttribute("data-nsi-i18n");if(dict[key])el.textContent=dict[key];else if(lang==="en")el.textContent=key;});
+  if(lang==="en") return;
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{const key=node.nodeValue.trim();if(dict[key])node.nodeValue=node.nodeValue.replace(key,dict[key]);});
+  root.querySelectorAll?.("[placeholder]").forEach(el=>{const key=el.getAttribute("placeholder");if(dict[key])el.setAttribute("placeholder",dict[key]);});
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==="ar"||lang==="ur")?"rtl":"ltr";
+}
+const nextSIOriginalTextNodes = new WeakMap();
+const nextSIOriginalAttributes = new WeakMap();
+function setNextSILanguage(lang){
+  if(!nextSILanguageNames[lang]) lang="en";
+  // Save the choice first, so chat requests and every tool use it immediately.
+  try{localStorage.setItem("nextSILanguage",lang);}catch(e){}
+  const dict=nextSITranslations[lang]||{};
+  const select=document.getElementById("nsiLanguageSelect");
+  if(select && select.value!==lang) select.value=lang;
+
+  // Translate visible interface text immediately, preserving the original English
+  // text so visitors can switch languages repeatedly without refreshing.
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+    if(!nextSIOriginalTextNodes.has(node)) nextSIOriginalTextNodes.set(node,node.nodeValue);
+    const original=nextSIOriginalTextNodes.get(node);
+    const trimmed=original.trim();
+    if(!trimmed) return;
+    const translated=(lang==="en")?original:(dict[trimmed] ? original.replace(trimmed,dict[trimmed]) : original);
+    node.nodeValue=translated;
+  });
+
+  // Translate common interface attributes such as placeholders and tooltips.
+  document.querySelectorAll("[placeholder], [title], [aria-label]").forEach(el=>{
+    ["placeholder","title","aria-label"].forEach(attr=>{
+      if(!el.hasAttribute(attr)) return;
+      let saved=nextSIOriginalAttributes.get(el);
+      if(!saved){saved={};nextSIOriginalAttributes.set(el,saved);}
+      if(saved[attr]===undefined) saved[attr]=el.getAttribute(attr);
+      const original=saved[attr];
+      el.setAttribute(attr,lang==="en"?original:(dict[original]||original));
+    });
+  });
+
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==="ar"||lang==="ur")?"rtl":"ltr";
+  syncThemeButtons();
+  // Theme button text is rebuilt by syncThemeButtons; translate it in the same change.
+  const themeSpan=document.querySelector("#toolsThemeBtn span");
+  if(themeSpan){const key=themeSpan.textContent.trim();if(dict[key])themeSpan.textContent=dict[key];}
+}
+function initNextSILanguage(){const lang=getNextSILanguage();const select=document.getElementById("nsiLanguageSelect");if(select)select.value=lang;setNextSILanguage(lang);}
+document.addEventListener("DOMContentLoaded",initNextSILanguage,{once:true});
 
 function getThemeButtonMarkup(isLight) {
   return isLight
