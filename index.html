@@ -3141,6 +3141,50 @@ body.light-mode .dashboard-settings-btn {
 }
 body.light-mode .dashboard-settings-btn::before { border-color: rgba(95,75,42,.15); }
 body.light-mode .dashboard-settings-btn::after { background: rgba(145,112,55,.13); }
+
+/* Light-mode visibility fix for premium dashboard settings */
+body.light-mode .dashboard-settings-btn {
+  background: linear-gradient(145deg, #ffffff 0%, #eaf2f7 100%) !important;
+  color: #123b55 !important;
+  border: 1px solid #8eafc2 !important;
+  box-shadow: 0 4px 14px rgba(25, 67, 91, .16), inset 0 1px 0 #ffffff !important;
+}
+body.light-mode .dashboard-settings-btn .dashboard-settings-gear {
+  stroke: #123b55 !important;
+  filter: drop-shadow(0 1px 1px rgba(18, 59, 85, .18)) !important;
+}
+body.light-mode .dashboard-settings-btn::before { border-color: rgba(18, 59, 85, .20) !important; }
+body.light-mode .dashboard-settings-btn::after { background: rgba(30, 112, 145, .16) !important; }
+body.light-mode .dashboard-settings-btn:hover,
+body.light-mode .dashboard-settings-btn:focus-visible,
+body.light-mode .dashboard-settings-btn[aria-expanded="true"] {
+  background: linear-gradient(145deg, #e4f3f8 0%, #d5e9f0 100%) !important;
+  color: #075b70 !important;
+  border-color: #4f91a8 !important;
+  box-shadow: 0 7px 18px rgba(25, 67, 91, .20), 0 0 0 3px rgba(45, 130, 157, .13) !important;
+}
+body.light-mode .dashboard-settings-btn:hover .dashboard-settings-gear,
+body.light-mode .dashboard-settings-btn:focus-visible .dashboard-settings-gear { stroke: #075b70 !important; }
+body.light-mode .dashboard-settings-menu {
+  background: #ffffff !important; color: #17334a !important;
+  border: 1px solid #b7cbd5 !important;
+  box-shadow: 0 12px 30px rgba(23, 51, 74, .18) !important;
+}
+body.light-mode .dashboard-settings-heading { color: #496477 !important; }
+body.light-mode .dashboard-settings-menu .tools-theme-btn,
+body.light-mode .dashboard-settings-menu .dashboard-home-btn {
+  background: #f0f6f8 !important; color: #17334a !important;
+  border: 1px solid #c2d4dc !important;
+}
+body.light-mode .dashboard-settings-menu .tools-theme-btn svg,
+body.light-mode .dashboard-settings-menu .dashboard-home-btn svg {
+  stroke: currentColor !important; color: #17536b !important;
+}
+body.light-mode .dashboard-settings-menu .tools-theme-btn:hover,
+body.light-mode .dashboard-settings-menu .dashboard-home-btn:hover {
+  background: #dceef2 !important; color: #075b70 !important; border-color: #8eb8c5 !important;
+}
+
 @keyframes nsiSettingsReveal {
   from { opacity: 0; transform: translateY(-6px) scale(.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
