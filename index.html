@@ -3390,6 +3390,28 @@ body.light-mode .input-area button:disabled, body.light-mode button:disabled { o
 }
 
 </style>
+
+<style>
+/* Document Studio workspaces */
+.document-tool-form{display:grid;gap:14px;margin-top:22px}
+.document-tool-form label{display:block;font-weight:700;color:var(--nsi-cream);margin-bottom:7px}
+.document-tool-form textarea,.document-tool-form input[type=file]{width:100%;border:1px solid var(--nsi-border);border-radius:12px;padding:13px;background:var(--nsi-black-card);color:var(--nsi-white);font:inherit}
+.document-tool-form textarea{min-height:150px;resize:vertical;line-height:1.55}
+.document-tool-form input[type=file]{cursor:pointer}
+.document-tool-hint{font-size:13px;color:var(--nsi-muted);line-height:1.5;margin:0}
+.document-tool-actions{display:flex;gap:10px;flex-wrap:wrap}
+.document-tool-actions button{border:1px solid var(--nsi-border);border-radius:11px;padding:12px 17px;background:#087f75;color:#fff;font-weight:700;cursor:pointer}
+.document-tool-actions button.secondary{background:var(--nsi-black-card);color:var(--nsi-cream)}
+.document-tool-actions button:disabled{opacity:.55;cursor:wait}
+.document-tool-output{white-space:pre-wrap;overflow-wrap:anywhere;min-height:90px;padding:16px;border:1px solid var(--nsi-border);border-radius:12px;background:var(--nsi-black-card);color:var(--nsi-white);line-height:1.65}
+.document-tool-status{min-height:22px;color:var(--nsi-muted);font-size:13px}
+body.light-mode .document-tool-form label{color:#28231b}
+body.light-mode .document-tool-form textarea,body.light-mode .document-tool-form input[type=file],body.light-mode .document-tool-output{background:#fff;color:#24211c;border-color:#d7cbb8}
+body.light-mode .document-tool-hint,body.light-mode .document-tool-status{color:#625b50}
+body.light-mode .document-tool-actions button.secondary{background:#fff;color:#28231b;border-color:#d7cbb8}
+@media(max-width:600px){.document-tool-actions button{flex:1 1 100%}}
+</style>
+
 </head>
 
 <body>
@@ -3517,6 +3539,15 @@ body.light-mode .input-area button:disabled, body.light-mode button:disabled { o
         <button class="tool-card" onclick="openTool('html-generator')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-11-2 14"/></svg></span><strong>HTML Generator</strong><small>Create HTML code from instructions.</small></button>
         <button class="tool-card" onclick="openTool('css-generator')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-1.5 16L12 22l-5.5-2zM8 8h8l-.4 4H9l.3 3 2.7.8 2.7-.8"/></svg></span><strong>CSS Generator</strong><small>Create styles and layouts.</small></button>
         <button class="tool-card" onclick="openTool('javascript-generator')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M13 8v8a2 2 0 0 1-4 0m8-1c0 2 4 2 4 0s-4-2-4-4 4-2 4 0"/></svg></span><strong>JavaScript Generator</strong><small>Generate JavaScript code and logic.</small></button>
+      </div>
+    </section>
+    <section class="tool-category" aria-label="Document Studio">
+      <div class="tool-category-heading"><h2>Document Studio</h2><p>Create, understand, improve and translate documents.</p></div>
+      <div class="tools-grid">
+        <button class="tool-card" onclick="openTool('document-writer')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8"/></svg></span><strong>AI Document Writer</strong><small>Draft letters, reports, applications and other documents.</small></button>
+        <button class="tool-card" onclick="openTool('document-analyzer')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h3"/><circle cx="18" cy="18" r="3"/></svg></span><strong>AI Document Analyzer</strong><small>Summarize a document and ask questions about its text.</small></button>
+        <button class="tool-card" onclick="openTool('resume-builder')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0M4 3h16v18H4z"/></svg></span><strong>AI Resume Builder</strong><small>Prepare a clear resume from the details you provide.</small></button>
+        <button class="tool-card" onclick="openTool('document-translator')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h10M9 3v2m-3 4c1 3 3 5 6 6M12 8c-1 3-3 5-6 7M14 19l3-8 3 8m-5-3h4"/></svg></span><strong>AI Document Translator</strong><small>Translate document text into your selected language.</small></button>
       </div>
     </section>
   </div>
@@ -3965,7 +3996,11 @@ const nextSIToolDetails = {
   "website-generator": ["Website Generator","This workspace will help create website projects. Its tool-specific interface and connection will be added separately."],
   "html-generator": ["HTML Generator","This workspace will generate HTML after its tool interface is connected."],
   "css-generator": ["CSS Generator","This workspace will generate CSS after its tool interface is connected."],
-  "javascript-generator": ["JavaScript Generator","This workspace will generate JavaScript after its tool interface is connected."]
+  "javascript-generator": ["JavaScript Generator","This workspace will generate JavaScript after its tool interface is connected."],
+  "document-writer": ["AI Document Writer","Draft letters, reports, applications and other documents."],
+  "document-analyzer": ["AI Document Analyzer","Upload a Word, PDF or text file to summarize it or ask questions about its contents."],
+  "resume-builder": ["AI Resume Builder","Share your education, skills and experience to draft a resume."],
+  "document-translator": ["AI Document Translator","Upload a document or paste text to translate it into your selected language."]
 };
 
 function openTool(toolId) {
@@ -4947,5 +4982,148 @@ async function sendContactMessage(event) {
   }
 }
 </script>
+
+<script>
+(function(){
+  const documentTranslations = {
+    hi:{"Document Studio":"डॉक्यूमेंट स्टूडियो","Create, understand, improve and translate documents.":"दस्तावेज़ बनाएँ, समझें, सुधारें और अनुवाद करें।","AI Document Writer":"AI डॉक्यूमेंट राइटर","AI Document Analyzer":"AI डॉक्यूमेंट विश्लेषक","AI Resume Builder":"AI रिज़्यूमे बिल्डर","AI Document Translator":"AI डॉक्यूमेंट अनुवादक","Generate Document":"दस्तावेज़ बनाएँ","Analyze Document":"दस्तावेज़ का विश्लेषण करें","Build Resume":"रिज़्यूमे बनाएँ","Translate Document":"दस्तावेज़ का अनुवाद करें","Your details":"आपकी जानकारी","What would you like to create?":"आप क्या बनाना चाहते हैं?","What should I do with this document?":"इस दस्तावेज़ के साथ क्या करना है?","Text or translation notes (optional)":"टेक्स्ट या अनुवाद संबंधी निर्देश (वैकल्पिक)","AI Result":"AI परिणाम","Download Word file":"Word फ़ाइल डाउनलोड करें","Clear":"साफ़ करें","Your result will appear here.":"आपका परिणाम यहाँ दिखाई देगा।","Upload a file (DOCX, PDF or TXT)":"फ़ाइल अपलोड करें (DOCX, PDF या TXT)"},
+    bn:{"Document Studio":"ডকুমেন্ট স্টুডিও","Create, understand, improve and translate documents.":"ডকুমেন্ট তৈরি, বোঝা, উন্নত ও অনুবাদ করুন।","AI Document Writer":"AI ডকুমেন্ট রাইটার","AI Document Analyzer":"AI ডকুমেন্ট বিশ্লেষক","AI Resume Builder":"AI রেজুমে বিল্ডার","AI Document Translator":"AI ডকুমেন্ট অনুবাদক","Generate Document":"ডকুমেন্ট তৈরি করুন","Analyze Document":"ডকুমেন্ট বিশ্লেষণ করুন","Build Resume":"রেজুমে তৈরি করুন","Translate Document":"ডকুমেন্ট অনুবাদ করুন","Your details":"আপনার তথ্য","What would you like to create?":"আপনি কী তৈরি করতে চান?","What should I do with this document?":"এই ডকুমেন্ট দিয়ে কী করতে হবে?","Text or translation notes (optional)":"টেক্সট বা অনুবাদের নির্দেশ (ঐচ্ছিক)","AI Result":"AI ফলাফল","Download Word file":"Word ফাইল ডাউনলোড","Clear":"মুছুন","Your result will appear here.":"আপনার ফলাফল এখানে দেখা যাবে।","Upload a file (DOCX, PDF or TXT)":"ফাইল আপলোড করুন (DOCX, PDF বা TXT)"},
+    ta:{"Document Studio":"ஆவண ஸ்டுடியோ","Create, understand, improve and translate documents.":"ஆவணங்களை உருவாக்கவும், புரிந்துகொள்ளவும், மேம்படுத்தவும், மொழிபெயர்க்கவும்.","AI Document Writer":"AI ஆவண எழுத்தாளர்","AI Document Analyzer":"AI ஆவண பகுப்பாய்வி","AI Resume Builder":"AI ரெஸ்யூம் உருவாக்கி","AI Document Translator":"AI ஆவண மொழிபெயர்ப்பாளர்","Generate Document":"ஆவணத்தை உருவாக்கு","Analyze Document":"ஆவணத்தை பகுப்பாய்வு செய்","Build Resume":"ரெஸ்யூம் உருவாக்கு","Translate Document":"ஆவணத்தை மொழிபெயர்","Your details":"உங்கள் விவரங்கள்","What would you like to create?":"நீங்கள் எதை உருவாக்க விரும்புகிறீர்கள்?","What should I do with this document?":"இந்த ஆவணத்தில் என்ன செய்ய வேண்டும்?","Text or translation notes (optional)":"உரை அல்லது மொழிபெயர்ப்பு குறிப்புகள் (விருப்பம்)","AI Result":"AI முடிவு","Download Word file":"Word கோப்பைப் பதிவிறக்கு","Clear":"அழி","Your result will appear here.":"உங்கள் முடிவு இங்கே தோன்றும்.","Upload a file (DOCX, PDF or TXT)":"கோப்பைப் பதிவேற்றவும் (DOCX, PDF அல்லது TXT)"},
+    te:{"Document Studio":"డాక్యుమెంట్ స్టూడియో","Create, understand, improve and translate documents.":"డాక్యుమెంట్లను రూపొందించండి, అర్థం చేసుకోండి, మెరుగుపరచండి, అనువదించండి.","AI Document Writer":"AI డాక్యుమెంట్ రైటర్","AI Document Analyzer":"AI డాక్యుమెంట్ విశ్లేషణ","AI Resume Builder":"AI రెజ్యూమ్ బిల్డర్","AI Document Translator":"AI డాక్యుమెంట్ అనువాదకుడు","Generate Document":"డాక్యుమెంట్ రూపొందించండి","Analyze Document":"డాక్యుమెంట్ విశ్లేషించండి","Build Resume":"రెజ్యూమ్ రూపొందించండి","Translate Document":"డాక్యుమెంట్ అనువదించండి","Your details":"మీ వివరాలు","What would you like to create?":"మీరు ఏమి రూపొందించాలనుకుంటున్నారు?","What should I do with this document?":"ఈ డాక్యుమెంట్‌తో ఏమి చేయాలి?","Text or translation notes (optional)":"టెక్స్ట్ లేదా అనువాద సూచనలు (ఐచ్ఛికం)","AI Result":"AI ఫలితం","Download Word file":"Word ఫైల్ డౌన్‌లోడ్","Clear":"క్లియర్","Your result will appear here.":"మీ ఫలితం ఇక్కడ కనిపిస్తుంది.","Upload a file (DOCX, PDF or TXT)":"ఫైల్ అప్‌లోడ్ చేయండి (DOCX, PDF లేదా TXT)"},
+    ur:{"Document Studio":"دستاویز اسٹوڈیو","Create, understand, improve and translate documents.":"دستاویزات بنائیں، سمجھیں، بہتر کریں اور ترجمہ کریں۔","AI Document Writer":"AI دستاویز رائٹر","AI Document Analyzer":"AI دستاویز تجزیہ کار","AI Resume Builder":"AI ریزیومے بلڈر","AI Document Translator":"AI دستاویز مترجم","Generate Document":"دستاویز بنائیں","Analyze Document":"دستاویز کا تجزیہ کریں","Build Resume":"ریزیومے بنائیں","Translate Document":"دستاویز کا ترجمہ کریں","Your details":"آپ کی تفصیلات","What would you like to create?":"آپ کیا بنانا چاہتے ہیں؟","What should I do with this document?":"اس دستاویز کے ساتھ کیا کرنا ہے؟","Text or translation notes (optional)":"متن یا ترجمے کی ہدایات (اختیاری)","AI Result":"AI نتیجہ","Download Word file":"Word فائل ڈاؤن لوڈ کریں","Clear":"صاف کریں","Your result will appear here.":"آپ کا نتیجہ یہاں نظر آئے گا۔","Upload a file (DOCX, PDF or TXT)":"فائل اپ لوڈ کریں (DOCX، PDF یا TXT)"},
+    es:{"Document Studio":"Estudio de documentos","Create, understand, improve and translate documents.":"Crea, comprende, mejora y traduce documentos.","AI Document Writer":"Redactor de documentos IA","AI Document Analyzer":"Analizador de documentos IA","AI Resume Builder":"Creador de currículums IA","AI Document Translator":"Traductor de documentos IA","Generate Document":"Generar documento","Analyze Document":"Analizar documento","Build Resume":"Crear currículum","Translate Document":"Traducir documento","Your details":"Tus datos","What would you like to create?":"¿Qué te gustaría crear?","What should I do with this document?":"¿Qué debo hacer con este documento?","Text or translation notes (optional)":"Texto o notas de traducción (opcional)","AI Result":"Resultado de IA","Download Word file":"Descargar archivo Word","Clear":"Borrar","Your result will appear here.":"Tu resultado aparecerá aquí.","Upload a file (DOCX, PDF or TXT)":"Subir un archivo (DOCX, PDF o TXT)"},
+    fr:{"Document Studio":"Studio de documents","Create, understand, improve and translate documents.":"Créez, comprenez, améliorez et traduisez des documents.","AI Document Writer":"Rédacteur de documents IA","AI Document Analyzer":"Analyseur de documents IA","AI Resume Builder":"Créateur de CV IA","AI Document Translator":"Traducteur de documents IA","Generate Document":"Générer le document","Analyze Document":"Analyser le document","Build Resume":"Créer le CV","Translate Document":"Traduire le document","Your details":"Vos informations","What would you like to create?":"Que souhaitez-vous créer ?","What should I do with this document?":"Que dois-je faire avec ce document ?","Text or translation notes (optional)":"Texte ou notes de traduction (facultatif)","AI Result":"Résultat IA","Download Word file":"Télécharger le fichier Word","Clear":"Effacer","Your result will appear here.":"Votre résultat apparaîtra ici.","Upload a file (DOCX, PDF or TXT)":"Importer un fichier (DOCX, PDF ou TXT)"},
+    ar:{"Document Studio":"استوديو المستندات","Create, understand, improve and translate documents.":"أنشئ المستندات وافهمها وحسّنها وترجمها.","AI Document Writer":"كاتب المستندات بالذكاء الاصطناعي","AI Document Analyzer":"محلل المستندات بالذكاء الاصطناعي","AI Resume Builder":"منشئ السيرة الذاتية بالذكاء الاصطناعي","AI Document Translator":"مترجم المستندات بالذكاء الاصطناعي","Generate Document":"إنشاء المستند","Analyze Document":"تحليل المستند","Build Resume":"إنشاء السيرة الذاتية","Translate Document":"ترجمة المستند","Your details":"تفاصيلك","What would you like to create?":"ماذا تريد أن تنشئ؟","What should I do with this document?":"ماذا تريدني أن أفعل بهذا المستند؟","Text or translation notes (optional)":"النص أو ملاحظات الترجمة (اختياري)","AI Result":"نتيجة الذكاء الاصطناعي","Download Word file":"تنزيل ملف Word","Clear":"مسح","Your result will appear here.":"ستظهر نتيجتك هنا.","Upload a file (DOCX, PDF or TXT)":"ارفع ملفًا (DOCX أو PDF أو TXT)"}
+  };
+  Object.entries(documentTranslations).forEach(([lang,dict])=>{if(typeof nextSITranslations!=="undefined"&&nextSITranslations[lang])Object.assign(nextSITranslations[lang],dict);});
+  if(typeof setNextSILanguage==="function"&&typeof getNextSILanguage==="function")setNextSILanguage(getNextSILanguage());
+
+  const docTools = new Set(["document-writer","document-analyzer","resume-builder","document-translator"]);
+  const toolConfig = {
+    "document-writer": {label:"What would you like to create?", placeholder:"Example: Write a polite leave application for two days...", action:"Generate Document", prompt:"Create a complete, well-structured document based on these instructions. Use clear headings where useful."},
+    "document-analyzer": {label:"What should I do with this document?", placeholder:"Example: Summarize it, list key points, or answer: What are the main findings?", action:"Analyze Document", prompt:"Analyze the supplied document text and follow the user's instruction. Base the answer only on the supplied text; if something is not present, say so."},
+    "resume-builder": {label:"Your details", placeholder:"Name (optional), education, skills, projects, achievements and experience. Do not include sensitive personal details.", action:"Build Resume", prompt:"Create a professional, truthful resume using only the details provided. Do not invent qualifications, experience, contact details or achievements. Use placeholders for missing contact information."},
+    "document-translator": {label:"Text or translation notes (optional)", placeholder:"Upload a document, or paste the text you want translated...", action:"Translate Document", prompt:"Translate the supplied document text into the visitor's selected website language. Preserve meaning, headings and lists. Do not add new facts."}
+  };
+
+  function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+  function languageName(){
+    const code=(typeof getNextSILanguage==="function")?getNextSILanguage():"en";
+    const names=(typeof nextSILanguageNames!=="undefined")?nextSILanguageNames:{};
+    return names[code]||"English";
+  }
+  function renderDocumentTool(toolId){
+    const cfg=toolConfig[toolId]; if(!cfg)return;
+    const panel=document.querySelector("#toolWorkspace .tool-panel"); if(!panel)return;
+    panel.querySelector("#documentToolForm")?.remove();
+    const needsFile=(toolId==="document-analyzer"||toolId==="document-translator");
+    panel.insertAdjacentHTML("beforeend", `
+      <div class="document-tool-form" id="documentToolForm">
+        ${needsFile?`<div><label for="documentToolFile">Upload a file (DOCX, PDF or TXT)</label><input id="documentToolFile" type="file" accept=".docx,.pdf,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><p class="document-tool-hint">File text is extracted in your browser. The original file is not uploaded. Legacy .doc files are not supported; save them as .docx or PDF first.</p></div>`:""}
+        <div><label for="documentToolInput">${escapeHtml(cfg.label)}</label><textarea id="documentToolInput" maxlength="2800" placeholder="${escapeHtml(cfg.placeholder)}"></textarea><p class="document-tool-hint">Selected output language: <strong>${escapeHtml(languageName())}</strong>. For free-tier reliability, the combined request is limited to about 3,500 characters.</p></div>
+        <div class="document-tool-actions"><button type="button" id="documentToolRun">${escapeHtml(cfg.action)}</button><button type="button" class="secondary" id="documentToolDownload" disabled>Download Word file</button><button type="button" class="secondary" id="documentToolClear">Clear</button></div>
+        <div class="document-tool-status" id="documentToolStatus" role="status" aria-live="polite"></div>
+        <div><label for="documentToolOutput">AI Result</label><div class="document-tool-output" id="documentToolOutput">Your result will appear here.</div></div>
+      </div>`);
+    document.getElementById("documentToolRun").addEventListener("click",()=>runDocumentTool(toolId));
+    document.getElementById("documentToolClear").addEventListener("click",()=>{
+      const input=document.getElementById("documentToolInput"); if(input)input.value="";
+      const file=document.getElementById("documentToolFile"); if(file)file.value="";
+      document.getElementById("documentToolOutput").textContent="Your result will appear here.";
+      document.getElementById("documentToolStatus").textContent="";
+      document.getElementById("documentToolDownload").disabled=true;
+      window.nextSIDocumentResult="";
+    });
+    document.getElementById("documentToolDownload").addEventListener("click",downloadDocumentResult);
+    if(typeof setNextSILanguage==="function"&&typeof getNextSILanguage==="function")setNextSILanguage(getNextSILanguage());
+  }
+
+  function loadExternalScript(src){return new Promise((resolve,reject)=>{
+    const existing=[...document.scripts].find(el=>el.src===src);
+    if(existing){if(existing.dataset.loaded==="yes")return resolve();existing.addEventListener("load",resolve,{once:true});existing.addEventListener("error",reject,{once:true});return;}
+    const script=document.createElement("script");script.src=src;script.async=true;
+    script.onload=()=>{script.dataset.loaded="yes";resolve();};script.onerror=()=>reject(new Error("Could not load the document reader library. Check your internet connection and try again."));document.head.appendChild(script);
+  });}
+
+  async function extractUploadedText(file){
+    if(!file) return "";
+    const name=file.name.toLowerCase();
+    if(name.endsWith(".txt"))return await file.text();
+    if(name.endsWith(".docx")){
+      await loadExternalScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js");
+      const result=await window.mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+      return result.value||"";
+    }
+    if(name.endsWith(".pdf")){
+      await loadExternalScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+      const pdfjs=window.pdfjsLib; if(!pdfjs)throw new Error("PDF reader could not be initialized.");
+      pdfjs.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+      let pages=[];
+      for(let n=1;n<=Math.min(pdf.numPages,12);n++){
+        const page=await pdf.getPage(n);const content=await page.getTextContent();
+        pages.push(content.items.map(item=>item.str).join(" "));
+      }
+      return pages.join("\n\n");
+    }
+    throw new Error("Unsupported file. Please upload a DOCX, PDF or TXT file.");
+  }
+
+  async function runDocumentTool(toolId){
+    const cfg=toolConfig[toolId]; if(!cfg)return;
+    const runBtn=document.getElementById("documentToolRun");
+    const status=document.getElementById("documentToolStatus");
+    const output=document.getElementById("documentToolOutput");
+    const downloadBtn=document.getElementById("documentToolDownload");
+    const input=(document.getElementById("documentToolInput")?.value||"").trim();
+    const file=document.getElementById("documentToolFile")?.files?.[0]||null;
+    runBtn.disabled=true;downloadBtn.disabled=true;status.textContent="Reading your content and preparing the request...";
+    output.textContent="";
+    try{
+      let fileText="";
+      if(file)fileText=await extractUploadedText(file);
+      if((toolId==="document-analyzer")&&!fileText&&!input)throw new Error("Please upload a document first.");
+      if(toolId==="document-translator"&&!fileText&&!input)throw new Error("Please upload a document or paste text to translate.");
+      if((toolId==="document-writer"||toolId==="resume-builder")&&!input)throw new Error("Please enter the details first.");
+      if(fileText.length>2800)fileText=fileText.slice(0,2800)+"\n[Text shortened to fit the free request limit.]";
+      const content=[input,fileText?"DOCUMENT TEXT:\n"+fileText:""].filter(Boolean).join("\n\n");
+      const lang=(typeof getNextSILanguage==="function")?getNextSILanguage():"en";
+      const langName=languageName();
+      const instruction=(lang==="en"?"Respond in English.":"Respond entirely in "+langName+".")+" Do not claim you created or edited an uploaded file; return the finished text only.\n\nTask: "+cfg.prompt+"\n\nUser instruction/details: "+content;
+      if(instruction.length>3950)throw new Error("This request is too long. Please shorten the pasted text or upload a shorter document (up to about 2,800 extracted characters).");
+      status.textContent="Next SI is working...";
+      const response=await fetch("https://next-si-ai.kamleshsaini941320.workers.dev/",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message:instruction,language:lang,memories:[]})
+      });
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||data.details||"The AI service could not complete this request.");
+      const answer=(data.answer||"").trim();
+      if(!answer)throw new Error("No result was returned. Please try again.");
+      window.nextSIDocumentResult=answer;
+      output.textContent=answer;downloadBtn.disabled=false;status.textContent="Completed. Review the result before using it.";
+    }catch(error){
+      status.textContent="";output.textContent="Unable to complete: "+(error.message||"Please try again.");
+    }finally{runBtn.disabled=false;}
+  }
+
+  function downloadDocumentResult(){
+    const text=window.nextSIDocumentResult||"";if(!text)return;
+    const html='<!doctype html><html><head><meta charset="utf-8"><title>Next SI Document</title></head><body><pre style="white-space:pre-wrap;font-family:Arial,sans-serif;font-size:11pt">'+escapeHtml(text)+'</pre></body></html>';
+    const blob=new Blob([html],{type:"application/msword;charset=utf-8"});
+    const url=URL.createObjectURL(blob);const a=document.createElement("a");
+    a.href=url;a.download="Next-SI-document.doc";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+
+  const oldOpenTool=window.openTool;
+  window.openTool=function(toolId){
+    if(!docTools.has(toolId))document.getElementById("documentToolForm")?.remove();
+    if(typeof oldOpenTool==="function")oldOpenTool(toolId);
+    if(docTools.has(toolId))renderDocumentTool(toolId);
+  };
+})();
+</script>
+
 </body>
 </html>
