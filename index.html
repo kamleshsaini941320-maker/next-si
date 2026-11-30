@@ -3219,6 +3219,29 @@ body.light-mode .tool-status-badge.status-error { color:#b91c1c; }
   }
 }
 
+
+
+/* Mobile chat alignment: user prompts on the right, AI replies on the left */
+@media (max-width: 600px) {
+  #chatDashboard #messages {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  #chatDashboard #messages .message.user {
+    align-self: flex-end !important;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    max-width: 88% !important;
+  }
+  #chatDashboard #messages .message.bot {
+    align-self: flex-start !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    max-width: 96% !important;
+  }
+}
+
 </style>
 </head>
 
