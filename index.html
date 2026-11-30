@@ -3048,6 +3048,24 @@ body.light-mode .tool-status { color:#625b50; background:#f5f0e7; border-color:#
 @media(max-width:600px) { #toolsDashboard,#toolWorkspace { padding:22px 14px; } .tools-top { align-items:flex-start; flex-direction:column; } .tools-actions { width:100%; } .tools-actions button { flex:1 1 auto; } #toolWorkspace .tool-panel { padding:20px; } }
 
 
+
+/* Dashboard settings dropdown */
+.dashboard-settings-wrap { position:relative; display:flex; align-items:center; }
+.dashboard-settings-btn { width:46px; height:46px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--nsi-border); border-radius:13px; background:var(--nsi-black-card); color:var(--nsi-cream); cursor:pointer; transition:background .18s ease, transform .18s ease; }
+.dashboard-settings-btn:hover { transform:translateY(-1px); }
+.dashboard-settings-menu { position:absolute; z-index:1000; top:calc(100% + 10px); right:0; width:230px; padding:10px; border:1px solid var(--nsi-border); border-radius:15px; background:#171f2d; box-shadow:0 14px 35px rgba(0,0,0,.28); display:flex; flex-direction:column; gap:7px; }
+.dashboard-settings-menu[hidden] { display:none !important; }
+.dashboard-settings-heading { padding:7px 10px 9px; color:#aebdce; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.dashboard-settings-menu .tools-theme-btn, .dashboard-settings-menu .dashboard-home-btn { width:100%; min-height:43px; display:flex; align-items:center; justify-content:flex-start; gap:10px; padding:10px 12px; border:1px solid #40516a; border-radius:10px; background:#202b3c; color:#f4ead8; font-weight:600; cursor:pointer; text-align:left; }
+.dashboard-settings-menu .tools-theme-btn span { display:inline; }
+.dashboard-settings-menu .dashboard-home-btn:hover, .dashboard-settings-menu .tools-theme-btn:hover { background:#2b3a50; }
+body.light-mode .dashboard-settings-btn { background:#e6f1f4 !important; color:#17334a !important; border-color:#b9d1d9 !important; }
+body.light-mode .dashboard-settings-menu { background:#fffdf8; border-color:#cbdde4; box-shadow:0 14px 35px rgba(27,61,77,.16); }
+body.light-mode .dashboard-settings-heading { color:#526879; }
+body.light-mode .dashboard-settings-menu .tools-theme-btn, body.light-mode .dashboard-settings-menu .dashboard-home-btn { background:#e6f1f4 !important; color:#17334a !important; border-color:#b9d1d9 !important; }
+body.light-mode .dashboard-settings-menu .tools-theme-btn:hover, body.light-mode .dashboard-settings-menu .dashboard-home-btn:hover { background:#d5ece8 !important; color:#075e56 !important; }
+@media(max-width:600px) { .tools-actions { justify-content:flex-end; } .dashboard-settings-btn { width:44px; height:44px; } .dashboard-settings-menu { right:0; } }
+
 /* Unified theme-safe controls: keep every button, icon and menu visible */
 button, [role="button"] { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, [role="button"]:focus-visible {
@@ -3305,14 +3323,28 @@ body.light-mode .tool-status-badge.status-error { color:#b91c1c; }
         <p>Choose one tool to open its separate workspace.</p>
       </div>
       <div class="tools-actions">
-        <button class="tools-theme-btn" id="toolsThemeBtn" onclick="toggleTheme()" aria-label="Change theme">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
-          </svg>
-          <span id="toolsThemeBtnText">Light Mode</span>
-        </button>
-        <button class="tools-back" onclick="showHome()">← Back to Home</button>
+        <div class="dashboard-settings-wrap">
+          <button class="dashboard-settings-btn" id="dashboardSettingsToggle" type="button"
+            onclick="toggleDashboardSettings(event)" aria-label="Dashboard settings" aria-expanded="false" aria-controls="dashboardSettingsMenu" title="Settings">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.9Z" transform="translate(-1 -1) scale(1.08)"/>
+            </svg>
+          </button>
+          <div class="dashboard-settings-menu" id="dashboardSettingsMenu" hidden>
+            <div class="dashboard-settings-heading">Dashboard Settings</div>
+            <button class="tools-theme-btn" id="toolsThemeBtn" onclick="toggleTheme()" aria-label="Change theme">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>
+              </svg>
+              <span id="toolsThemeBtnText">Light Mode</span>
+            </button>
+            <button class="dashboard-home-btn" type="button" onclick="closeDashboardSettings(); showHome();">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
+              <span>Back to Home</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
     <div class="tools-grid">
@@ -4580,6 +4612,29 @@ function filterSidebarChats() {
 }
 
 window.addEventListener("DOMContentLoaded", loadChatHistory);
+function toggleDashboardSettings(event) {
+  if (event) event.stopPropagation();
+  const menu = document.getElementById("dashboardSettingsMenu");
+  const toggle = document.getElementById("dashboardSettingsToggle");
+  if (!menu || !toggle) return;
+  const opening = menu.hidden;
+  menu.hidden = !opening;
+  toggle.setAttribute("aria-expanded", opening ? "true" : "false");
+}
+function closeDashboardSettings() {
+  const menu = document.getElementById("dashboardSettingsMenu");
+  const toggle = document.getElementById("dashboardSettingsToggle");
+  if (menu) menu.hidden = true;
+  if (toggle) toggle.setAttribute("aria-expanded", "false");
+}
+document.addEventListener("click", function(event) {
+  const wrap = document.querySelector(".dashboard-settings-wrap");
+  if (wrap && !wrap.contains(event.target)) closeDashboardSettings();
+});
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") closeDashboardSettings();
+});
+
 function getThemeButtonMarkup(isLight) {
   return isLight
     ? `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg><span>Dark Mode</span>`
