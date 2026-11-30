@@ -3461,7 +3461,7 @@ body.light-mode .document-tool-actions button.secondary{background:#fff;color:#2
   </div>
 
   <button class="start-btn" onclick="showDashboard()">
-    Start Chatting <span aria-hidden="true">→</span>
+    Explore <span aria-hidden="true">→</span>
   </button>
 </section>
 
@@ -5042,7 +5042,7 @@ async function sendContactMessage(event) {
     "notes-maker": {label:"Topic or chapter text", placeholder:"Paste chapter text or enter the topic and class/level...", action:"Make Notes", task:"Create concise, well-organized study notes. Use headings, key definitions, important points and a short recap. If source text is supplied, stay faithful to it and do not add unsupported claims."},
     "mcq-generator": {label:"Topic and question details", placeholder:"Enter topic, class/level and how many MCQs you need...", action:"Generate MCQs", task:"Generate multiple-choice questions with four options each. Provide the correct answer and a brief explanation in a separate answer key. Ensure only one option is correct unless stated otherwise."},
     "flashcard-generator": {label:"Topic or study material", placeholder:"Enter a topic or paste study material...", action:"Create Flashcards", task:"Create revision flashcards in Question / Answer format. Keep each answer concise and cover the most important concepts. If source material is supplied, base cards on that material."},
-    "question-paper-maker": {label:"Paper requirements", placeholder:"Enter subject, class/level, chapters, marks, duration and question types...", action:"Create Practice Paper", task:"Create a practice question paper using only the requirements and topics supplied. Include clear sections, marks per question and total marks. Add an answer key separately only if requested."}
+    "question-paper-maker": {label:"Paper requirements", placeholder:"Enter subject, class/level, chapters, marks, duration and question types...", action:"Create Practice Paper", task:"Create a well-formatted practice question paper using only the requirements and topics supplied. IMPORTANT MARKS FORMAT: Put the marks on the SAME LINE as each question, immediately after the question text, for example: '1. Define photosynthesis. (2 marks)' or '2. Explain the process. (5 marks)'. Never place marks on the next line, below the question, or in a separate marks column/paragraph. Keep each question and its marks together on one line (a long question may wrap visually, but its marks must remain at the end of that same question). Use clear sections, continuous question numbering within each section, and show total marks separately in the paper heading or instructions. Add an answer key separately only if requested."}
   };
   function renderEducationTool(toolId){
     const cfg=educationConfig[toolId]; if(!cfg)return;
@@ -5059,7 +5059,19 @@ async function sendContactMessage(event) {
     text=text.replace(/\*\*(.*?)\*\*/g,"$1").replace(/^#{1,6}\s*/gm,"").replace(/```[\s\S]*?```/g,m=>m.replace(/```/g,""));
     text=text.replace(/\s+(?=(?:\d{1,2}[.)]|[-•])\s)/g,"\n");
     text=text.replace(/\s+(?=(?:Introduction|Explanation|Examples?|Summary|Conclusion|Quick Revision|Key Points|अर्थ|परिभाषा|उदाहरण|सारांश|मुख्य बिंदु|त्वरित दोहराव)\s*[:：]?)/gi,"\n\n");
-    const lines=text.split("\n").map(line=>line.trim()).filter(Boolean);
+    let lines=text.split("\n").map(line=>line.trim()).filter(Boolean);
+    // If the model puts a marks label on its own line, attach it to the preceding question.
+    if(document.getElementById("toolWorkspaceTitle")?.textContent?.toLowerCase().includes("question paper")){
+      const merged=[];
+      for(const line of lines){
+        if(/^(?:\[?\(?\s*\d+\s*(?:marks?| अंक|अंक)\s*\)?\]?|\(\s*\d+\s*\))$/i.test(line) && merged.length){
+          merged[merged.length-1]=merged[merged.length-1].replace(/\s+$/,'')+' '+line;
+        }else{
+          merged.push(line);
+        }
+      }
+      lines=merged;
+    }
     if(lines.length<=2){
       const sentences=text.match(/[^.!?।]+[.!?।]?/g)||[text];
       const clean=sentences.map(x=>x.trim()).filter(Boolean);
