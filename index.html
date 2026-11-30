@@ -3066,6 +3066,93 @@ body.light-mode .dashboard-settings-menu .tools-theme-btn, body.light-mode .dash
 body.light-mode .dashboard-settings-menu .tools-theme-btn:hover, body.light-mode .dashboard-settings-menu .dashboard-home-btn:hover { background:#d5ece8 !important; color:#075e56 !important; }
 @media(max-width:600px) { .tools-actions { justify-content:flex-end; } .dashboard-settings-btn { width:44px; height:44px; } .dashboard-settings-menu { right:0; } }
 
+
+/* Premium dashboard settings control */
+.dashboard-settings-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  border: 1px solid rgba(232,215,184,.42);
+  background: linear-gradient(145deg, #302a20 0%, #171613 72%);
+  color: #f2e5ce;
+  box-shadow: 0 7px 20px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.09);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.dashboard-settings-btn::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(232,215,184,.13);
+  border-radius: 12px;
+  pointer-events: none;
+  z-index: -1;
+}
+.dashboard-settings-btn::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(232,215,184,.10);
+  filter: blur(12px);
+  pointer-events: none;
+}
+.dashboard-settings-gear {
+  position: relative;
+  z-index: 1;
+  display: block;
+  filter: drop-shadow(0 1px 3px rgba(232,215,184,.22));
+  transition: transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.dashboard-settings-btn:hover,
+.dashboard-settings-btn:focus-visible {
+  transform: translateY(-2px);
+  border-color: #f0dfc2;
+  box-shadow: 0 10px 26px rgba(0,0,0,.32), 0 0 0 3px rgba(232,215,184,.10);
+  outline: none;
+}
+.dashboard-settings-btn:hover .dashboard-settings-gear,
+.dashboard-settings-btn:focus-visible .dashboard-settings-gear {
+  transform: rotate(55deg);
+}
+.dashboard-settings-btn[aria-expanded="true"] {
+  border-color: #f0dfc2;
+  box-shadow: 0 0 0 3px rgba(232,215,184,.13), 0 8px 22px rgba(0,0,0,.28);
+}
+.dashboard-settings-menu {
+  transform-origin: top right;
+  animation: nsiSettingsReveal .2s ease-out;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.dashboard-settings-menu .tools-theme-btn svg,
+.dashboard-settings-menu .dashboard-home-btn svg {
+  flex: 0 0 19px;
+  opacity: .9;
+}
+body.light-mode .dashboard-settings-btn {
+  background: linear-gradient(145deg, #fffdf8, #e7dfd1) !important;
+  color: #4b4030 !important;
+  border-color: #cbb995 !important;
+  box-shadow: 0 7px 20px rgba(68,55,35,.13), inset 0 1px 0 #fff !important;
+}
+body.light-mode .dashboard-settings-btn::before { border-color: rgba(95,75,42,.15); }
+body.light-mode .dashboard-settings-btn::after { background: rgba(145,112,55,.13); }
+@keyframes nsiSettingsReveal {
+  from { opacity: 0; transform: translateY(-6px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-settings-btn, .dashboard-settings-gear, .dashboard-settings-menu { animation: none !important; transition: none !important; }
+}
+@media (max-width: 600px) {
+  .dashboard-settings-btn { width: 48px; height: 48px; border-radius: 15px; }
+  .dashboard-settings-menu { width: min(250px, calc(100vw - 28px)); }
+}
+
 /* Unified theme-safe controls: keep every button, icon and menu visible */
 button, [role="button"] { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, [role="button"]:focus-visible {
@@ -3326,9 +3413,9 @@ body.light-mode .tool-status-badge.status-error { color:#b91c1c; }
         <div class="dashboard-settings-wrap">
           <button class="dashboard-settings-btn" id="dashboardSettingsToggle" type="button"
             onclick="toggleDashboardSettings(event)" aria-label="Dashboard settings" aria-expanded="false" aria-controls="dashboardSettingsMenu" title="Settings">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"/>
-              <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.9Z" transform="translate(-1 -1) scale(1.08)"/>
+            <svg class="dashboard-settings-gear" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10.2 2.8h3.6l.55 2.05a7.7 7.7 0 0 1 1.65.96l2.02-.62 1.8 3.12-1.48 1.5c.13.75.13 1.52 0 2.27l1.48 1.5-1.8 3.12-2.02-.62a7.7 7.7 0 0 1-1.65.96l-.55 2.05h-3.6l-.55-2.05A7.7 7.7 0 0 1 8 16.11l-2.02.62-1.8-3.12 1.48-1.5a6.7 6.7 0 0 1 0-2.27l-1.48-1.5 1.8-3.12L8 5.84a7.7 7.7 0 0 1 1.65-.96l.55-2.05Z"/>
+              <circle cx="12" cy="10.95" r="3.05"/>
             </svg>
           </button>
           <div class="dashboard-settings-menu" id="dashboardSettingsMenu" hidden>
