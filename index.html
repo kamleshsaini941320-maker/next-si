@@ -3417,10 +3417,19 @@ body.light-mode .document-tool-actions button.secondary{background:#fff;color:#2
 .a4-preview-pages{display:flex;align-items:flex-start;gap:18px;width:max-content;margin:0 auto}
 .a4-page{position:relative;box-sizing:border-box;width:794px;height:1123px;flex:0 0 794px;overflow:hidden;background:#fff;color:#202938;padding:48px 58px 58px;box-shadow:0 4px 18px rgba(0,0,0,.18);font:16px/1.65 Aptos,'Segoe UI','Nirmala UI','Noto Sans Devanagari',Arial,sans-serif;letter-spacing:.08px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left!important;direction:auto}
 .a4-page:before{content:'NSi  |  NEXT SI';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-32deg);font:bold 48px Arial,sans-serif;color:rgba(120,135,155,.13);white-space:nowrap;pointer-events:none}
-.a4-page-content{position:relative;z-index:1;height:100%;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left!important;direction:auto}.a4-page-content .a4-line{display:block;min-height:1.6em;margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}.a4-page-content .a4-line.a4-heading{font-weight:700;font-size:1.12em;line-height:1.45;color:#123d68;margin-top:13px;margin-bottom:8px;letter-spacing:.1px}.a4-page-number{position:absolute;bottom:22px;right:30px;color:#87909c;font-size:12px}
+.a4-page-content{position:relative;z-index:1;height:100%;min-height:0;box-sizing:border-box;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left!important;direction:auto}.a4-page-content .a4-line{display:block;min-height:1.6em;margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}.a4-page-content .a4-line.a4-heading{font-weight:700;font-size:1.12em;line-height:1.45;color:#123d68;margin-top:13px;margin-bottom:8px;letter-spacing:.1px}.a4-page-number{position:absolute;bottom:22px;right:30px;color:#87909c;font-size:12px}
 .a4-preview-note{font-size:12px;color:var(--nsi-muted);margin:6px 0 10px}
 .a4-pdf-export .a4-page{width:794px!important;height:1123px!important;flex:0 0 794px!important;padding:48px 58px 58px!important;font-size:16px!important;line-height:1.65!important}.a4-pdf-export .a4-page-content{height:100%!important}
-@media(max-width:600px){.a4-preview-wrap{padding:10px 10px 16px;overflow-x:auto}.a4-preview-pages{margin:0;gap:12px;justify-content:flex-start}.a4-page{width:calc(100vw - 42px);height:auto;aspect-ratio:794/1123;flex:0 0 calc(100vw - 42px);padding:6.5% 7% 7%;font-size:clamp(13px,3.7vw,15px);line-height:1.58;text-align:left!important}.a4-page-content,.a4-page-content *{text-align:left!important}.a4-page:before{font-size:clamp(22px,7vw,36px)}.a4-page-number{bottom:3%;right:5%;font-size:10px}}
+@media(max-width:600px){
+  .a4-preview-wrap{width:100%;max-width:100%;padding:8px 8px 12px;overflow-x:auto;box-sizing:border-box}
+  .a4-preview-pages{width:max-content;max-width:none;margin:0;gap:10px;justify-content:flex-start;align-items:flex-start}
+  .a4-page{width:calc(100vw - 48px);height:calc((100vw - 48px)*1.414);min-height:0;aspect-ratio:auto;flex:0 0 calc(100vw - 48px);padding:5.5% 6% 6%;font-size:clamp(11px,3.05vw,12.5px);line-height:1.48;letter-spacing:0;text-align:left!important;box-sizing:border-box}
+  .a4-page-content,.a4-page-content *{text-align:left!important;box-sizing:border-box}
+  .a4-page-content .a4-line{min-height:1.35em;margin-bottom:3px;line-height:1.42}
+  .a4-page-content .a4-line.a4-heading{font-size:1.08em;line-height:1.35;margin-top:8px;margin-bottom:5px}
+  .a4-page:before{font-size:clamp(20px,6vw,28px)}
+  .a4-page-number{bottom:2.5%;right:4%;font-size:9px}
+}
 
 </style>
 
@@ -5261,7 +5270,7 @@ async function sendContactMessage(event) {
       if(line && line.length<72 && /[:：]$/.test(line)){el.classList.add("a4-heading");}
       el.textContent=line||"\u00a0";
       current.content.appendChild(el);
-      if(current.content.scrollHeight>current.content.clientHeight+1){
+      if(current.content.clientHeight>0 && current.content.scrollHeight>current.content.clientHeight+2){
         current.content.removeChild(el);
         if(hasContent())newPage();
         current.content.appendChild(el);
