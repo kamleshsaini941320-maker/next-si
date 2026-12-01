@@ -3417,7 +3417,16 @@ body.light-mode .document-tool-actions button.secondary{background:#fff;color:#2
 .a4-preview-pages{display:flex;align-items:flex-start;gap:18px;width:max-content;margin:0 auto}
 .a4-page{position:relative;box-sizing:border-box;width:794px;height:1123px;flex:0 0 794px;overflow:hidden;background:#fff;color:#202938;padding:48px 58px 58px;box-shadow:0 4px 18px rgba(0,0,0,.18);font:16px/1.65 Aptos,'Segoe UI','Nirmala UI','Noto Sans Devanagari',Arial,sans-serif;letter-spacing:.08px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left!important;direction:auto}
 .a4-page:before{content:'NSi  |  NEXT SI';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-32deg);font:bold 48px Arial,sans-serif;color:rgba(120,135,155,.13);white-space:nowrap;pointer-events:none}
-.a4-page-content{position:relative;z-index:1;height:100%;min-height:0;box-sizing:border-box;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left!important;direction:auto}.a4-page-content .a4-line{display:block;min-height:1.6em;margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}.a4-page-content .a4-line.a4-heading{font-weight:700;font-size:1.12em;line-height:1.45;color:#123d68;margin-top:13px;margin-bottom:8px;letter-spacing:.1px}.a4-page-number{position:absolute;bottom:22px;right:30px;color:#87909c;font-size:12px}
+.a4-page-content{position:relative;z-index:1;height:100%;min-height:0;box-sizing:border-box;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left!important;direction:auto}.a4-page-content .a4-line{display:block;min-height:1.6em;margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}.a4-page-content .a4-line.a4-heading{font-weight:700;font-size:1.12em;line-height:1.45;color:#123d68;margin-top:13px;margin-bottom:8px;letter-spacing:.1px}.a4-page-content .a4-block{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px;font-size:1em;line-height:1.55;font-weight:400;color:#202938;text-align:left!important}
+.a4-page-content .a4-heading{font-size:1.22em;line-height:1.3;font-weight:700;color:#174f7e;margin:15px 0 8px;break-after:avoid}
+.a4-page-content .a4-title{font-size:1.55em;line-height:1.2;font-weight:800;color:#153e63;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid #d9e7f3}
+.a4-layout-resume-builder .a4-title{text-align:center!important}
+.a4-layout-question-paper-maker .a4-title,.a4-layout-quiz-generator .a4-title{text-align:center!important;text-transform:uppercase;letter-spacing:.3px}
+.a4-layout-flashcard-generator .a4-bullet{border-bottom:1px solid #e5eaf0;padding:5px 4px}
+.a4-layout-document-translator .a4-paragraph{margin-bottom:8px}
+.a4-page-content .a4-number{padding-left:4px}
+.a4-page-content .a4-bullet{padding-left:12px}
+.a4-page-number{position:absolute;bottom:22px;right:30px;color:#87909c;font-size:12px}
 .a4-preview-note{font-size:12px;color:var(--nsi-muted);margin:6px 0 10px}
 .a4-pdf-export .a4-page{width:794px!important;height:1123px!important;flex:0 0 794px!important;padding:48px 58px 58px!important;font-size:16px!important;line-height:1.65!important}.a4-pdf-export .a4-page-content{height:100%!important}
 @media(max-width:600px){
@@ -3427,6 +3436,9 @@ body.light-mode .document-tool-actions button.secondary{background:#fff;color:#2
   .a4-page-content,.a4-page-content *{text-align:left!important;box-sizing:border-box}
   .a4-page-content .a4-line{min-height:1.35em;margin-bottom:3px;line-height:1.42}
   .a4-page-content .a4-line.a4-heading{font-size:1.08em;line-height:1.35;margin-top:8px;margin-bottom:5px}
+  .a4-page-content .a4-block{font-size:1em;line-height:1.42;margin-bottom:5px}
+  .a4-page-content .a4-heading{font-size:1.12em;line-height:1.32;margin-top:9px;margin-bottom:5px}
+  .a4-page-content .a4-title{font-size:1.3em;margin-bottom:12px;padding-bottom:7px}
   .a4-page:before{font-size:clamp(20px,6vw,28px)}
   .a4-page-number{bottom:2.5%;right:4%;font-size:9px}
 }
@@ -5079,43 +5091,17 @@ async function sendContactMessage(event) {
     const run=document.getElementById("educationToolRun");
     document.getElementById("educationToolClear").addEventListener("click",()=>{document.getElementById("educationToolInput").value="";document.getElementById("educationPhotoFile").value="";document.getElementById("educationPhotoPreview").style.display="none";document.getElementById("educationToolOutput").textContent="Your result will appear here.";document.getElementById("educationToolStatus").textContent="";document.getElementById("educationPdfDownload").disabled=true;window.nextSIEducationResult="";});
     document.getElementById("educationPhotoFile").addEventListener("change",e=>{const f=e.target.files?.[0],img=document.getElementById("educationPhotoPreview");if(f){img.src=URL.createObjectURL(f);img.style.display="block";}else img.style.display="none";});
-    document.getElementById("educationPdfDownload").addEventListener("click",()=>downloadNextSIPdf(window.nextSIEducationResult,"Next-SI-study-material.pdf"));
+    document.getElementById("educationPdfDownload").addEventListener("click",()=>downloadNextSIPdf(window.nextSIEducationResult,"Next-SI-study-material.pdf",window.nextSIEducationLayout));
     run.addEventListener("click",()=>runEducationTool(toolId));
     if(typeof setNextSILanguage==="function")setNextSILanguage(getNextSILanguage());
   }
   function formatEducationAnswer(raw){
     let text=String(raw||"").replace(/\r/g,"").trim();
-    text=text.replace(/\*\*(.*?)\*\*/g,"$1").replace(/^#{1,6}\s*/gm,"").replace(/```[\s\S]*?```/g,m=>m.replace(/```/g,""));
-    text=text.replace(/\s+(?=(?:\d{1,2}[.)]|[-•])\s)/g,"\n");
-    text=text.replace(/\s+(?=(?:Introduction|Explanation|Examples?|Summary|Conclusion|Quick Revision|Key Points|अर्थ|परिभाषा|उदाहरण|सारांश|मुख्य बिंदु|त्वरित दोहराव)\s*[:：]?)/gi,"\n\n");
-    let lines=text.split("\n").map(line=>line.trim()).filter(Boolean);
-    // If the model puts a marks label on its own line, attach it to the preceding question.
-    if(document.getElementById("toolWorkspaceTitle")?.textContent?.toLowerCase().includes("question paper")){
-      const merged=[];
-      for(const line of lines){
-        if(/^(?:\[?\(?\s*\d+\s*(?:marks?| अंक|अंक)\s*\)?\]?|\(\s*\d+\s*\))$/i.test(line) && merged.length){
-          merged[merged.length-1]=merged[merged.length-1].replace(/\s+$/,'')+' '+line;
-        }else{
-          merged.push(line);
-        }
-      }
-      lines=merged;
-    }
-    if(lines.length<=2){
-      const sentences=text.match(/[^.!?।]+[.!?।]?/g)||[text];
-      const clean=sentences.map(x=>x.trim()).filter(Boolean);
-      if(clean.length>1){
-        const title=clean.shift();
-        return title+"\n\n"+clean.map((x,i)=>(i+1)+". "+x).join("\n");
-      }
-    }
-    let number=0;
-    return lines.map(line=>{
-      if(/^(?:\d{1,2}[.)]|[-•])\s*/.test(line)){number=0;return line.replace(/^[-•]\s*/,"• ");}
-      if(/^(?:[A-Z][^.!?]{0,55}|[\u0900-\u097F][^.!?]{0,55})[:：]?$/.test(line))return "\n"+line;
-      if(line.length>0 && !/^\d+[.)]/.test(line)){number++;return number+". "+line;}
-      return line;
-    }).join("\n").replace(/\n{3,}/g,"\n\n").trim();
+    text=text.replace(/```[\s\S]*?```/g,m=>m.replace(/```[a-zA-Z]*\n?/g,"").replace(/```/g,""));
+    text=text.replace(/^\s*#{1,6}\s*/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/__(.*?)__/g,"$1").replace(/`([^`]+)`/g,"$1");
+    text=text.replace(/\n?\s+(?=(?:\d{1,2}[.)]|[-•])\s)/g,"\n");
+    text=text.replace(/\n{3,}/g,"\n\n");
+    return text.trim();
   }
 
   async function runEducationTool(toolId){
@@ -5125,17 +5111,25 @@ async function sendContactMessage(event) {
     const run=document.getElementById("educationToolRun"), status=document.getElementById("educationToolStatus"), output=document.getElementById("educationToolOutput");
     if(!input&&!photo){status.textContent="Please enter a topic/details or upload a photo first.";return;}
     const lang=getNextSILanguage(), langName=languageName();
-    const instruction=(lang==="en"?"Write the entire answer in English.":"Write the entire answer only in "+langName+". Translate headings, labels and explanations too; do not leave English words unless they are proper names or technical terms.")+"\n\nYou are the Education Studio tutor. Produce a well-organized study answer, never one long paragraph. Follow these formatting rules strictly: "+
-      "1) Start with a clear, topic-specific title. 2) Organize the answer into meaningful headings in a logical order. 3) Explain the topic fully enough to answer the student, not just a few vague lines. 4) Use numbered points for steps, causes, features and explanations; use bullets only for sub-points or lists. 5) Keep paragraphs short (2-4 lines) and leave a blank line between sections. 6) Define important terms clearly and give a relevant example when useful. 7) For comparisons, use paired points with matching labels; for processes, use ordered steps. 8) Include formulas/units where relevant and explain symbols. 9) End with a concise summary or key takeaways; do not add a summary if it would be repetitive. 10) Match the requested class/level and avoid unnecessary filler. 11) Never omit parts of the question; if something is unclear, state the assumption. 12) Do not use Markdown markers such as **, ##, or code fences. Do not invent facts or citations. Use simple, age-appropriate language.\n\nTask: "+cfg.task+"\n\nStudent's topic/details: "+input;
+    const formatByTool={
+      "ai-tutor":"Use this teaching sequence when relevant: (1) meaning and basic idea, (2) prerequisite concepts, (3) detailed step-by-step explanation, (4) worked real-life or textbook-style example, (5) common confusion or mistakes, (6) short recap. Explain every part the student asks about; do not stop at a definition.",
+      "quiz-generator":"Create the requested number and level of questions. Number every question, make options easy to scan, avoid ambiguous questions, and place a clearly separated Answer Key with brief explanations at the end. If number/difficulty is missing, choose a reasonable default and state it.",
+      "notes-maker":"Create useful study notes with a title, chapter overview, topic-wise headings, definitions, detailed key points, examples, formulas/dates/names where relevant, and a final quick-revision section. Preserve all important facts from any supplied source.",
+      "mcq-generator":"Create the requested number of MCQs with four clearly labelled options (A-D). Ensure one unambiguous correct answer per question. Add a separate Answer Key with a short explanation for each answer.",
+      "flashcard-generator":"Create clearly separated flashcards. Each card must have a concise Question/Front and a complete but brief Answer/Back. Cover the main concepts without repeating the same fact.",
+      "question-paper-maker":"Create a realistic practice paper matching the supplied class, subject, chapters, marks, duration and pattern. Include clear sections and continuous numbering. Put marks at the end of each question on the same line, e.g. (2 marks). Check that the sum of marks matches the stated total; if information is missing, state the assumption. Do not add an answer key unless requested."
+    };
+    const instruction=(lang==="en"?"Write the entire answer in English.":"Write the entire answer only in "+langName+". Translate headings, labels and explanations too; keep only proper names and essential technical terms in their original form.")+
+      "\n\nYou are Next SI Education Studio, a capable subject tutor and content creator. First understand the exact request and identify every requested part, constraint, level and output type. Fulfil the request completely; do not answer a different or easier question. Detail must be useful and sufficient: explain the why/how, steps, examples and important context when the task calls for explanation. Do not pad the answer with repetition. If the request says explain, teach thoroughly; if it asks for a list, give a complete organized list; if it asks for a quiz/paper/cards, create that exact deliverable. If key details are missing, make a sensible clearly stated assumption instead of silently omitting the task.\n\nPresentation rules: begin with a meaningful title; use descriptive section headings; use numbered steps for sequences and numbered points for multi-part explanations; use bullets for sub-points; keep paragraphs short and readable; separate questions and answers clearly; use tables only when they genuinely improve comparisons and provide a readable text alternative; format equations, units and examples clearly. Finish with a useful recap only when appropriate. Avoid one giant paragraph, fake citations, unsupported facts, filler, excessive emojis, Markdown symbols (** or ##), and code fences. Match the visitor's requested class/skill level and keep the tone clear, respectful and engaging.\n\nTool-specific output requirements: "+cfg.task+" "+(formatByTool[toolId]||"")+"\n\nStudent's exact request and material:\n"+input;
     if(instruction.length>3950){status.textContent="Please shorten your input and try again.";return;}
     run.disabled=true;output.textContent="";status.textContent=photo?"Reading photo text, then preparing study material...":"Next SI is preparing your study material...";
     try{
       if(photo){await loadExternalScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");const ocr=await Tesseract.recognize(photo,"eng+hin",{logger:m=>{if(m.status==="recognizing text")status.textContent="Reading photo text: "+Math.round((m.progress||0)*100)+"%";}});const photoText=(ocr.data.text||"").trim();if(!photoText)throw new Error("No readable text found in the photo. Please upload a clearer photo or type the question.");input+=(input?"\n\n":"")+"Text extracted from uploaded photo:\n"+photoText;}
-      const finalInstruction=instruction.replace("Student's topic/details: "+(document.getElementById("educationToolInput")?.value||"").trim(),"Student's topic/details: "+input);
+      const finalInstruction=instruction.replace(/Student's exact request and material:\n[\s\S]*$/, "Student's exact request and material:\n"+input);
       const response=await fetch("https://next-si-ai.kamleshsaini941320.workers.dev/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:finalInstruction,language:lang,memories:[]})});
       const data=await response.json(); if(!response.ok)throw new Error(data.error||"AI service unavailable.");
       const answer=(data.answer||"").trim(); if(!answer)throw new Error("No answer was returned.");
-      const formatted=formatEducationAnswer(answer);renderA4Pages(output,formatted);window.nextSIEducationResult=formatted;document.getElementById("educationPdfDownload").disabled=false;status.textContent="Completed. Please review the material before downloading.";
+      const formatted=formatEducationAnswer(answer);renderA4Pages(output,formatted,toolId);window.nextSIEducationLayout=toolId;window.nextSIEducationResult=formatted;document.getElementById("educationPdfDownload").disabled=false;status.textContent="Completed. Please review the material before downloading.";
     }catch(error){status.textContent="Unable to complete: "+(error.message||"Please try again.");}
     finally{run.disabled=false;}
   }
@@ -5178,7 +5172,7 @@ async function sendContactMessage(event) {
       window.nextSIDocumentResult="";
     });
     document.getElementById("documentToolDownload").addEventListener("click",downloadDocumentResult);
-    document.getElementById("documentToolPdfDownload").addEventListener("click",()=>downloadNextSIPdf(window.nextSIDocumentResult,"Next-SI-document.pdf"));
+    document.getElementById("documentToolPdfDownload").addEventListener("click",()=>downloadNextSIPdf(window.nextSIDocumentResult,"Next-SI-document.pdf",window.nextSIDocumentLayout));
     if(typeof setNextSILanguage==="function"&&typeof getNextSILanguage==="function")setNextSILanguage(getNextSILanguage());
   }
 
@@ -5213,35 +5207,34 @@ async function sendContactMessage(event) {
     throw new Error("Unsupported file. Please upload a DOCX, PDF or TXT file.");
   }
 
-  // Turn model output into clean headings and readable bullet points.
+  // Convert AI text into semantic blocks used by the on-screen preview and exports.
   function parseDocumentAnswer(raw){
-    const source=String(raw||"").replace(/\\\*/g,"*").replace(/\r/g,"");
-    const rows=source.split("\n");
+    const source=String(raw||"").replace(/\r/g,"").trim();
     const blocks=[];
-    for(let rawLine of rows){
-      let line=rawLine.trim();
-      if(!line) continue;
-      line=line.replace(/^\s*[-*•]\s+/,"").replace(/^\s*\d+[.)]\s+/,"");
-      line=line.replace(/^#{1,6}\s*/,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/__(.*?)__/g,"$1").replace(/`([^`]+)`/g,"$1").trim();
-      if(!line) continue;
-      const isHeading=/^#{1,6}\s/.test(rawLine.trim()) || (/^\*\*[^*]+\*\*\s*:?$/.test(rawLine.trim())) || (line.length<65 && /:$/.test(line));
-      if(isHeading){blocks.push({type:"heading",text:line.replace(/:$/ ,"")});}
-      else {blocks.push({type:"bullet",text:line});}
+    for(const rawLine of source.split("\n")){
+      let line=rawLine.trim(); if(!line) continue;
+      const markdownHeading=/^#{1,6}\s+/.test(line);
+      const boldHeading=/^\*\*[^*]+\*\*\s*:?$/.test(line);
+      const numberPrefix=(line.match(/^(\d+[.)])\s+/)||[])[1]||"";
+      const isNumber=!!numberPrefix;
+      const isBullet=/^[-*•]\s+/.test(line);
+      line=line.replace(/^#{1,6}\s*/,"").replace(/^\*\*(.*?)\*\*:?$/,"$1").replace(/^[-*•]\s+/,"").replace(/^\d+[.)]\s+/,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/__(.*?)__/g,"$1").replace(/`([^`]+)`/g,"$1").trim();
+      if(!line)continue;
+      const looksHeading=markdownHeading||boldHeading||(!isNumber&&!isBullet&&line.length<72&&(/:$/.test(line)||/^(Introduction|Overview|Conclusion|Summary|Examples?|Key (?:Points|Takeaways)|अर्थ|परिभाषा|उदाहरण|निष्कर्ष|सारांश|मुख्य बिंदु|विशेषताएँ|कारण|प्रकार|लाभ|हानियाँ)\b/i.test(line)));
+      if(looksHeading)blocks.push({type:"heading",text:line.replace(/:$/ ,"")});
+      else if(isNumber)blocks.push({type:"number",text:numberPrefix+" "+line});
+      else if(isBullet)blocks.push({type:"bullet",text:line});
+      else blocks.push({type:"paragraph",text:line});
     }
-    if(!blocks.length) blocks.push({type:"bullet",text:String(raw||"").trim()});
-    return blocks;
+    if(blocks.length && blocks[0].type==="paragraph" && blocks[0].text.length<=100)blocks[0].type="title";
+    return blocks.length?blocks:[{type:"paragraph",text:source}];
   }
   function renderDocumentAnswer(container, raw){
     container.replaceChildren();
-    const blocks=parseDocumentAnswer(raw);
-    let list=null;
-    for(const block of blocks){
-      if(block.type==="heading"){
-        list=null;const h=document.createElement("h3");h.textContent=block.text;container.appendChild(h);
-      }else{
-        if(!list){list=document.createElement("ul");container.appendChild(list);}
-        const li=document.createElement("li");li.textContent=block.text;list.appendChild(li);
-      }
+    for(const block of parseDocumentAnswer(raw)){
+      const el=document.createElement(block.type==="heading"?"h3":block.type==="number"?"p":"p");
+      el.className="doc-answer-"+block.type;el.textContent=block.type==="number"?block.text:block.text;
+      container.appendChild(el);
     }
   }
   function cleanDocumentAnswer(raw){
@@ -5254,37 +5247,52 @@ async function sendContactMessage(event) {
   function makeA4Page(pageNumber){
     const page=document.createElement("section");page.className="a4-page";
     const content=document.createElement("div");content.className="a4-page-content";
-    const number=document.createElement("span");number.className="a4-page-number";number.textContent=String(pageNumber);
+    const number=document.createElement("span");number.className="a4-page-number";number.textContent="Page "+pageNumber;
     page.append(content,number);return {page,content,number};
   }
-  function paginateA4Text(raw, target){
+  function createA4Block(block){
+    const el=document.createElement(block.type==="title"?"h1":block.type==="heading"?"h2":"p");
+    el.className="a4-block a4-"+block.type;
+    el.textContent=block.type==="number"?block.text:block.type==="bullet"?"•  "+block.text:block.text;
+    return el;
+  }
+  function paginateA4Text(raw,target,layout){
     const text=String(raw||"").replace(/\r/g,"").trim();
-    const lines=text.split("\n");
+    const blocks=parseDocumentAnswer(text);
     target.replaceChildren();
-    let pageNo=1, current=makeA4Page(pageNo);target.appendChild(current.page);
-    const hasContent=()=>current.content.childElementCount>0;
-    const newPage=()=>{pageNo++;current=makeA4Page(pageNo);target.appendChild(current.page);};
-    for(const rawLine of lines){
-      const line=rawLine.trimEnd();
-      const el=document.createElement("div");el.className="a4-line";
-      if(line && line.length<72 && /[:：]$/.test(line)){el.classList.add("a4-heading");}
-      el.textContent=line||"\u00a0";
+    let pageNo=1,current=makeA4Page(pageNo);if(layout)current.page.classList.add("a4-layout-"+layout);target.appendChild(current.page);
+    const newPage=()=>{pageNo++;current=makeA4Page(pageNo);if(layout)current.page.classList.add("a4-layout-"+layout);target.appendChild(current.page);};
+    for(const block of blocks){
+      const el=createA4Block(block);
       current.content.appendChild(el);
-      if(current.content.clientHeight>0 && current.content.scrollHeight>current.content.clientHeight+2){
+      if(current.content.scrollHeight>current.content.clientHeight+3){
         current.content.removeChild(el);
-        if(hasContent())newPage();
+        if(current.content.childElementCount>0)newPage();
         current.content.appendChild(el);
-        // Extremely long single lines are safely wrapped by CSS instead of being discarded.
+      }
+      if(current.content.scrollHeight>current.content.clientHeight+3){
+        current.content.removeChild(el);
+        const words=(block.type==="bullet"?"•  ":"")+block.text;
+        const parts=words.split(/\s+/);let piece="", active=null;
+        for(const word of parts){
+          if(!active){active=createA4Block({type:block.type,text:""});current.content.appendChild(active);}
+          const candidate=piece?piece+" "+word:word;
+          active.textContent=candidate;
+          if(current.content.scrollHeight>current.content.clientHeight+3&&piece){
+            active.textContent=piece;newPage();active=createA4Block({type:block.type,text:word});current.content.appendChild(active);piece=word;
+          }else piece=candidate;
+        }
       }
     }
-    if(!text){current.content.textContent="Your result will appear here.";}
+    if(!text)current.content.textContent="Your result will appear here.";
     return pageNo;
   }
-  function renderA4Pages(target, raw){
+  function renderA4Pages(target, raw, layout){
     if(!target)return;
-    paginateA4Text(raw,target);
+    target.dataset.documentType=layout||"general";
+    paginateA4Text(raw,target,layout||"general");
   }
-  async function downloadNextSIPdf(raw,filename){
+  async function downloadNextSIPdf(raw,filename,layout){
     const content=String(raw||"").trim();if(!content)return;
     const status=document.querySelector("#educationToolStatus,#documentToolStatus");
     const buttons=[...document.querySelectorAll("#educationPdfDownload,#documentToolPdfDownload")];
@@ -5297,7 +5305,7 @@ async function sendContactMessage(event) {
       host.style.cssText="position:fixed;left:-12000px;top:0;width:794px;background:#fff;z-index:-1;";
       const pages=document.createElement("div");pages.style.cssText="display:block;width:794px;margin:0;padding:0;";
       host.appendChild(pages);document.body.appendChild(host);
-      paginateA4Text(content,pages);
+      paginateA4Text(content,pages,layout||"general");
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
       const {jsPDF}=window.jspdf;
       const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:"a4",compress:true});
@@ -5333,12 +5341,15 @@ async function sendContactMessage(event) {
       const zip=new JSZip();
       const blocks=parseDocumentAnswer(text);
       const paragraphs=blocks.map(block=>{
-        const style=block.type==="heading"?'<w:pPr><w:pStyle w:val="Heading1"/></w:pPr>':'<w:pPr><w:ind w:left="360"/><w:spacing w:after="120"/></w:pPr>';
+        let pPr='<w:pPr><w:spacing w:after="140" w:line="360" w:lineRule="auto"/></w:pPr>';
+        if(block.type==="title")pPr='<w:pPr><w:pStyle w:val="Title"/><w:jc w:val="center"/><w:spacing w:after="300"/></w:pPr>';
+        else if(block.type==="heading")pPr='<w:pPr><w:pStyle w:val="Heading1"/><w:keepNext/></w:pPr>';
+        else if(block.type==="bullet")pPr='<w:pPr><w:ind w:left="420"/><w:spacing w:after="120"/></w:pPr>';
         const prefix=block.type==="bullet"?'• ':'';
-        return `<w:p>${style}<w:r><w:t xml:space="preserve">${xmlEscape(prefix+block.text)}</w:t></w:r></w:p>`;
+        return `<w:p>${pPr}<w:r><w:t xml:space="preserve">${xmlEscape(prefix+block.text)}</w:t></w:r></w:p>`;
       }).join("");
       const documentXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${paragraphs}<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`;
-      const stylesXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Nirmala UI"/><w:sz w:val="24"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/></w:pPr><w:rPr><w:b/><w:color w:val="1677CC"/><w:sz w:val="30"/></w:rPr></w:style></w:styles>`;
+      const stylesXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Nirmala UI"/><w:sz w:val="24"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/></w:pPr><w:rPr><w:b/><w:color w:val="1677CC"/><w:sz w:val="30"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:color w:val="153E63"/><w:sz w:val="36"/></w:rPr></w:style></w:styles>`;
       zip.file("[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/></Types>`);
       zip.folder("_rels").file(".rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
       zip.folder("word").file("document.xml",documentXml);
@@ -5372,7 +5383,7 @@ async function sendContactMessage(event) {
       const content=[input,fileText?"DOCUMENT TEXT:\n"+fileText:""].filter(Boolean).join("\n\n");
       const lang=(typeof getNextSILanguage==="function")?getNextSILanguage():"en";
       const langName=languageName();
-      const instruction=(lang==="en"?"Respond in English.":"Respond entirely in "+langName+".")+" Do not claim you created or edited an uploaded file; return the finished text only. Format the answer using short headings and clear numbered or bullet points. Do not use Markdown markers like ** or ##.\n\nTask: "+cfg.prompt+"\n\nUser instruction/details: "+content;
+      const instruction=(lang==="en"?"Respond fully in English.":"Respond fully in "+langName+"; translate headings and labels too.")+"\n\nYou are Next SI Document Studio, a professional writing and document assistant. Follow the visitor's exact instruction and selected tool's purpose. Deliver a complete, directly usable result, not generic advice. Choose a structure suitable for the document type (letter, report, resume, analysis or translation). Use a clear title, logical headings, short readable paragraphs, properly numbered steps and meaningful bullets. Preserve supplied facts, figures and meaning. Never invent missing facts; use clearly marked placeholders or state what is unavailable. For analysis, separate source facts from observations; for translation, preserve meaning and structure; for resumes, never fabricate experience or qualifications. Avoid one long paragraph, filler, unsupported citations, Markdown markers such as ** or ##, and code fences. Return only the finished document content.\n\nSelected task: "+cfg.prompt+"\n\nVisitor's exact instructions and supplied material:\n"+content;
       if(instruction.length>3950)throw new Error("This request is too long. Please shorten the pasted text or upload a shorter document (up to about 2,800 extracted characters).");
       status.textContent="Next SI is working...";
       const response=await fetch("https://next-si-ai.kamleshsaini941320.workers.dev/",{
@@ -5385,7 +5396,7 @@ async function sendContactMessage(event) {
       if(!answer)throw new Error("No result was returned. Please try again.");
       const cleanAnswer=cleanDocumentAnswer(answer);
       window.nextSIDocumentResult=cleanAnswer;
-      renderA4Pages(output,cleanAnswer);downloadBtn.disabled=false;document.getElementById("documentToolPdfDownload").disabled=false;status.textContent="Completed. Review the result before using it.";
+      renderA4Pages(output,cleanAnswer,toolId);window.nextSIDocumentLayout=toolId;downloadBtn.disabled=false;document.getElementById("documentToolPdfDownload").disabled=false;status.textContent="Completed. Review the result before using it.";
     }catch(error){
       status.textContent="";output.textContent="Unable to complete: "+(error.message||"Please try again.");
     }finally{runBtn.disabled=false;}
