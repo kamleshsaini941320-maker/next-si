@@ -3415,12 +3415,12 @@ body.light-mode .document-tool-actions button.secondary{background:#fff;color:#2
 /* A4 document preview: side-by-side on desktop and swipeable on mobile */
 .a4-preview-wrap{width:100%;overflow-x:auto;padding:14px 4px 22px;background:rgba(100,120,145,.08);border:1px solid var(--nsi-border);border-radius:14px;-webkit-overflow-scrolling:touch;box-sizing:border-box}
 .a4-preview-pages{display:flex;align-items:flex-start;gap:18px;width:max-content;margin:0 auto}
-.a4-page{position:relative;box-sizing:border-box;width:794px;height:1123px;flex:0 0 794px;overflow:hidden;background:#fff;color:#202938;padding:48px 58px 58px;box-shadow:0 4px 18px rgba(0,0,0,.18);font:15px/1.5 Arial,'Noto Sans Devanagari',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.a4-page{position:relative;box-sizing:border-box;width:794px;height:1123px;flex:0 0 794px;overflow:hidden;background:#fff;color:#202938;padding:48px 58px 58px;box-shadow:0 4px 18px rgba(0,0,0,.18);font:16px/1.65 Aptos,'Segoe UI','Nirmala UI','Noto Sans Devanagari',Arial,sans-serif;letter-spacing:.08px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left!important;direction:auto}
 .a4-page:before{content:'NSi  |  NEXT SI';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-32deg);font:bold 48px Arial,sans-serif;color:rgba(120,135,155,.13);white-space:nowrap;pointer-events:none}
-.a4-page-content{position:relative;z-index:1;height:100%;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}.a4-page-content .a4-line{display:block;min-height:1.45em;margin:0 0 5px;white-space:pre-wrap;overflow-wrap:anywhere}.a4-page-content .a4-line.a4-heading{font-weight:700;color:#172b45;margin-top:10px;margin-bottom:7px}.a4-page-number{position:absolute;bottom:22px;right:30px;color:#87909c;font-size:12px}
+.a4-page-content{position:relative;z-index:1;height:100%;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left!important;direction:auto}.a4-page-content .a4-line{display:block;min-height:1.6em;margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}.a4-page-content .a4-line.a4-heading{font-weight:700;font-size:1.12em;line-height:1.45;color:#123d68;margin-top:13px;margin-bottom:8px;letter-spacing:.1px}.a4-page-number{position:absolute;bottom:22px;right:30px;color:#87909c;font-size:12px}
 .a4-preview-note{font-size:12px;color:var(--nsi-muted);margin:6px 0 10px}
-.a4-pdf-export .a4-page{width:794px!important;height:1123px!important;flex:0 0 794px!important;padding:48px 58px 58px!important;font-size:15px!important;line-height:1.5!important}.a4-pdf-export .a4-page-content{height:100%!important}
-@media(max-width:600px){.a4-preview-wrap{padding:8px 6px}.a4-preview-pages{margin:0;gap:10px}.a4-page{width:calc(100vw - 58px);height:auto;aspect-ratio:794/1123;flex:0 0 calc(100vw - 58px);padding:6% 7% 7%;font-size:clamp(10px,2.4vw,13px);line-height:1.42}.a4-page:before{font-size:clamp(22px,7vw,36px)}.a4-page-number{bottom:3%;right:5%;font-size:10px}}
+.a4-pdf-export .a4-page{width:794px!important;height:1123px!important;flex:0 0 794px!important;padding:48px 58px 58px!important;font-size:16px!important;line-height:1.65!important}.a4-pdf-export .a4-page-content{height:100%!important}
+@media(max-width:600px){.a4-preview-wrap{padding:10px 10px 16px;overflow-x:auto}.a4-preview-pages{margin:0;gap:12px;justify-content:flex-start}.a4-page{width:calc(100vw - 42px);height:auto;aspect-ratio:794/1123;flex:0 0 calc(100vw - 42px);padding:6.5% 7% 7%;font-size:clamp(13px,3.7vw,15px);line-height:1.58;text-align:left!important}.a4-page-content,.a4-page-content *{text-align:left!important}.a4-page:before{font-size:clamp(22px,7vw,36px)}.a4-page-number{bottom:3%;right:5%;font-size:10px}}
 
 </style>
 
@@ -5117,7 +5117,7 @@ async function sendContactMessage(event) {
     if(!input&&!photo){status.textContent="Please enter a topic/details or upload a photo first.";return;}
     const lang=getNextSILanguage(), langName=languageName();
     const instruction=(lang==="en"?"Write the entire answer in English.":"Write the entire answer only in "+langName+". Translate headings, labels and explanations too; do not leave English words unless they are proper names or technical terms.")+"\n\nYou are the Education Studio tutor. Produce a well-organized study answer, never one long paragraph. Follow these formatting rules strictly: "+
-      "1) Begin with a short relevant title. 2) Use separate section headings on their own lines. 3) Put every important idea on a NEW line. 4) Use numbered points (1., 2., 3.) for explanations and steps; use indented dash bullets only for sub-points. 5) Keep each point short and clear. 6) For definitions use 'Term: explanation' on separate lines. 7) For examples add a separate 'Example' heading. 8) End with a short 'Quick Revision' or 'Summary' section containing 3-5 numbered points. 9) Do not combine the whole answer into a paragraph. 10) Do not use Markdown markers such as **, ##, or code fences. Do not invent facts or citations. Use simple, age-appropriate language.\n\nTask: "+cfg.task+"\n\nStudent's topic/details: "+input;
+      "1) Start with a clear, topic-specific title. 2) Organize the answer into meaningful headings in a logical order. 3) Explain the topic fully enough to answer the student, not just a few vague lines. 4) Use numbered points for steps, causes, features and explanations; use bullets only for sub-points or lists. 5) Keep paragraphs short (2-4 lines) and leave a blank line between sections. 6) Define important terms clearly and give a relevant example when useful. 7) For comparisons, use paired points with matching labels; for processes, use ordered steps. 8) Include formulas/units where relevant and explain symbols. 9) End with a concise summary or key takeaways; do not add a summary if it would be repetitive. 10) Match the requested class/level and avoid unnecessary filler. 11) Never omit parts of the question; if something is unclear, state the assumption. 12) Do not use Markdown markers such as **, ##, or code fences. Do not invent facts or citations. Use simple, age-appropriate language.\n\nTask: "+cfg.task+"\n\nStudent's topic/details: "+input;
     if(instruction.length>3950){status.textContent="Please shorten your input and try again.";return;}
     run.disabled=true;output.textContent="";status.textContent=photo?"Reading photo text, then preparing study material...":"Next SI is preparing your study material...";
     try{
@@ -5235,6 +5235,13 @@ async function sendContactMessage(event) {
       }
     }
   }
+  function cleanDocumentAnswer(raw){
+    let text=String(raw||"").replace(/\r/g,"").trim();
+    text=text.replace(/^\s*#{1,6}\s*/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/__(.*?)__/g,"$1").replace(/`([^`]+)`/g,"$1");
+    text=text.replace(/^\s*[-*]\s+/gm,"• ");
+    text=text.replace(/\n{3,}/g,"\n\n");
+    return text;
+  }
   function makeA4Page(pageNumber){
     const page=document.createElement("section");page.className="a4-page";
     const content=document.createElement("div");content.className="a4-page-content";
@@ -5322,7 +5329,7 @@ async function sendContactMessage(event) {
         return `<w:p>${style}<w:r><w:t xml:space="preserve">${xmlEscape(prefix+block.text)}</w:t></w:r></w:p>`;
       }).join("");
       const documentXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${paragraphs}<w:sectPr><w:headerReference w:type="default" r:id="rIdHeader"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`;
-      const stylesXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="22"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/></w:pPr><w:rPr><w:b/><w:color w:val="1677CC"/><w:sz w:val="28"/></w:rPr></w:style></w:styles>`;
+      const stylesXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:rFonts w:ascii="Aptos" w:hAnsi="Aptos" w:eastAsia="Aptos" w:cs="Nirmala UI"/><w:sz w:val="24"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/></w:pPr><w:rPr><w:b/><w:color w:val="1677CC"/><w:sz w:val="30"/></w:rPr></w:style></w:styles>`;
       zip.file("[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/></Types>`);
       zip.folder("_rels").file(".rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`);
       zip.folder("word").file("document.xml",documentXml);
@@ -5367,8 +5374,9 @@ async function sendContactMessage(event) {
       if(!response.ok)throw new Error(data.error||data.details||"The AI service could not complete this request.");
       const answer=(data.answer||"").trim();
       if(!answer)throw new Error("No result was returned. Please try again.");
-      window.nextSIDocumentResult=answer;
-      renderA4Pages(output,answer);downloadBtn.disabled=false;document.getElementById("documentToolPdfDownload").disabled=false;status.textContent="Completed. Review the result before using it.";
+      const cleanAnswer=cleanDocumentAnswer(answer);
+      window.nextSIDocumentResult=cleanAnswer;
+      renderA4Pages(output,cleanAnswer);downloadBtn.disabled=false;document.getElementById("documentToolPdfDownload").disabled=false;status.textContent="Completed. Review the result before using it.";
     }catch(error){
       status.textContent="";output.textContent="Unable to complete: "+(error.message||"Please try again.");
     }finally{runBtn.disabled=false;}
