@@ -3413,13 +3413,13 @@ body.light-mode .document-tool-hint,body.light-mode .document-tool-status{color:
 body.light-mode .document-tool-actions button.secondary{background:#fff;color:#28231b;border-color:#d7cbb8}
 @media(max-width:600px){.document-tool-actions button{flex:1 1 100%}}
 /* A4 document preview: side-by-side on desktop and swipeable on mobile */
-.a4-preview-wrap{width:100%;overflow-x:auto;padding:14px 4px 22px;background:rgba(100,120,145,.08);border:1px solid var(--nsi-border);border-radius:14px; -webkit-overflow-scrolling:touch}
+.a4-preview-wrap{width:100%;overflow-x:auto;padding:14px 4px 22px;background:rgba(100,120,145,.08);border:1px solid var(--nsi-border);border-radius:14px;-webkit-overflow-scrolling:touch;box-sizing:border-box}
 .a4-preview-pages{display:flex;align-items:flex-start;gap:18px;width:max-content;margin:0 auto}
-.a4-page{position:relative;width:794px;height:1123px;flex:0 0 794px;overflow:hidden;background:#fff;color:#202938;padding:72px 68px 70px;box-shadow:0 4px 18px rgba(0,0,0,.18);font:15px/1.55 Arial,'Noto Sans Devanagari',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.a4-page{position:relative;box-sizing:border-box;width:794px;height:1123px;flex:0 0 794px;overflow:hidden;background:#fff;color:#202938;padding:48px 58px 58px;box-shadow:0 4px 18px rgba(0,0,0,.18);font:15px/1.5 Arial,'Noto Sans Devanagari',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
 .a4-page:before{content:'NSi  |  NEXT SI';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-32deg);font:bold 48px Arial,sans-serif;color:rgba(120,135,155,.13);white-space:nowrap;pointer-events:none}
-.a4-page-content{position:relative;z-index:1}.a4-page-number{position:absolute;bottom:25px;right:35px;color:#87909c;font-size:12px}
+.a4-page-content{position:relative;z-index:1}.a4-page-number{position:absolute;bottom:22px;right:30px;color:#87909c;font-size:12px}
 .a4-preview-note{font-size:12px;color:var(--nsi-muted);margin:6px 0 10px}
-@media(max-width:600px){.a4-preview-wrap{padding:10px 8px}.a4-preview-pages{margin:0;gap:12px}.a4-page{transform-origin:top left;width:794px;height:1123px;flex-basis:794px}}
+@media(max-width:600px){.a4-preview-wrap{padding:8px 6px}.a4-preview-pages{margin:0;gap:10px}.a4-page{width:calc(100vw - 58px);height:auto;aspect-ratio:794/1123;flex:0 0 calc(100vw - 58px);padding:6% 7% 7%;font-size:clamp(10px,2.4vw,13px);line-height:1.42}.a4-page:before{font-size:clamp(22px,7vw,36px)}.a4-page-number{bottom:3%;right:5%;font-size:10px}}
 
 </style>
 
@@ -5252,12 +5252,12 @@ async function sendContactMessage(event) {
     const content=String(raw||"").trim();if(!content)return;
     try{
       if(!window.html2pdf){await loadExternalScript("https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js");}
-      const host=document.createElement("div");host.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#202938";
+      const host=document.createElement("div");host.style.cssText="position:fixed;left:-10000px;top:0;width:794px;margin:0;padding:0;background:#fff;color:#202938";
       const pages=document.createElement("div");pages.className="a4-preview-pages";pages.style.cssText="display:block;width:794px;margin:0";
       const lines=content.split(/\n/);let chunk="";const chunks=[];for(const line of lines){if(chunk.length+line.length>2350&&chunk){chunks.push(chunk);chunk="";}chunk+=(chunk?"\n":"")+line;}if(chunk)chunks.push(chunk);
-      chunks.forEach((part,i)=>{const page=document.createElement("section");page.className="a4-page";page.style.cssText="width:794px;height:1123px;page-break-after:always;break-after:page;box-shadow:none;margin:0";const body=document.createElement("div");body.className="a4-page-content";body.textContent=part;const num=document.createElement("span");num.className="a4-page-number";num.textContent=String(i+1);page.append(body,num);pages.appendChild(page);});
+      chunks.forEach((part,i)=>{const page=document.createElement("section");page.className="a4-page";page.style.cssText="box-sizing:border-box;width:794px;height:1123px;break-inside:avoid;page-break-inside:avoid;box-shadow:none;margin:0;padding:48px 58px 58px";const body=document.createElement("div");body.className="a4-page-content";body.textContent=part;const num=document.createElement("span");num.className="a4-page-number";num.textContent=String(i+1);page.append(body,num);pages.appendChild(page);});
       host.appendChild(pages);document.body.appendChild(host);
-      await window.html2pdf().set({margin:0,filename:filename||"Next-SI-document.pdf",image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"px",format:[794,1123],orientation:"portrait"},pagebreak:{mode:["css","legacy"]}}).from(pages).save();
+      await window.html2pdf().set({margin:0,filename:filename||"Next-SI-document.pdf",image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"px",format:[794,1123],orientation:"portrait"},pagebreak:{mode:["avoid-all"]}}).from(pages).save();
       host.remove();
     }catch(error){document.querySelectorAll("#educationToolStatus,#documentToolStatus").forEach(el=>el.textContent="PDF download failed. Please check internet and try again.");}
   }
