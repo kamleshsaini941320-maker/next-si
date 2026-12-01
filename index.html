@@ -5096,10 +5096,11 @@ async function sendContactMessage(event) {
     if(typeof setNextSILanguage==="function")setNextSILanguage(getNextSILanguage());
   }
   function formatEducationAnswer(raw){
+    // Keep heading markers until semantic parsing so headings remain visually distinct.
     let text=String(raw||"").replace(/\r/g,"").trim();
-    text=text.replace(/```[\s\S]*?```/g,m=>m.replace(/```[a-zA-Z]*\n?/g,"").replace(/```/g,""));
-    text=text.replace(/^\s*#{1,6}\s*/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/__(.*?)__/g,"$1").replace(/`([^`]+)`/g,"$1");
-    text=text.replace(/\n?\s+(?=(?:\d{1,2}[.)]|[-•])\s)/g,"\n");
+    text=text.replace(/```([a-zA-Z]*)\n?([\s\S]*?)```/g,(_,lang,body)=>body.trim());
+    text=text.replace(/\*\*(.*?)\*\*/g,"$1").replace(/__(.*?)__/g,"$1").replace(/`([^`]+)`/g,"$1");
+    text=text.replace(/\n[ \t]+(?=(?:\d{1,2}[.)]|[-•*])\s)/g,"\n");
     text=text.replace(/\n{3,}/g,"\n\n");
     return text.trim();
   }
@@ -5112,15 +5113,15 @@ async function sendContactMessage(event) {
     if(!input&&!photo){status.textContent="Please enter a topic/details or upload a photo first.";return;}
     const lang=getNextSILanguage(), langName=languageName();
     const formatByTool={
-      "ai-tutor":"Use this teaching sequence when relevant: (1) meaning and basic idea, (2) prerequisite concepts, (3) detailed step-by-step explanation, (4) worked real-life or textbook-style example, (5) common confusion or mistakes, (6) short recap. Explain every part the student asks about; do not stop at a definition.",
-      "quiz-generator":"Create the requested number and level of questions. Number every question, make options easy to scan, avoid ambiguous questions, and place a clearly separated Answer Key with brief explanations at the end. If number/difficulty is missing, choose a reasonable default and state it.",
-      "notes-maker":"Create useful study notes with a title, chapter overview, topic-wise headings, definitions, detailed key points, examples, formulas/dates/names where relevant, and a final quick-revision section. Preserve all important facts from any supplied source.",
-      "mcq-generator":"Create the requested number of MCQs with four clearly labelled options (A-D). Ensure one unambiguous correct answer per question. Add a separate Answer Key with a short explanation for each answer.",
-      "flashcard-generator":"Create clearly separated flashcards. Each card must have a concise Question/Front and a complete but brief Answer/Back. Cover the main concepts without repeating the same fact.",
-      "question-paper-maker":"Create a realistic practice paper matching the supplied class, subject, chapters, marks, duration and pattern. Include clear sections and continuous numbering. Put marks at the end of each question on the same line, e.g. (2 marks). Check that the sum of marks matches the stated total; if information is missing, state the assumption. Do not add an answer key unless requested."
+      "ai-tutor":"Teach as a patient expert tutor. Give a complete lesson appropriate to the stated class: learning objective, basic concept, key terms, detailed explanation in logical steps, why/how, worked example with reasoning, practical connection, common mistakes/misconceptions, and recap. Answer all sub-questions in the prompt. Do not invent syllabus facts or claim guaranteed exam importance.",
+      "quiz-generator":"Create exactly the requested number of questions. Use a sensible mix of question types only if requested or suitable. Number continuously, make each question unambiguous, keep options on separate lines, and place a separate answer key with brief explanations after all questions. Check that every answer matches its question. State assumptions for missing class, difficulty or count.",
+      "notes-maker":"Create complete, revision-ready notes: chapter overview, topic-wise headings, accurate definitions, explanations, key points, examples, formulas/units/dates/names where relevant, important distinctions and quick-revision summary. Preserve important source details and do not silently omit subtopics. Make notes detailed enough to study from, not just a short outline.",
+      "mcq-generator":"Create exactly the requested number of MCQs, each with four separate options labelled A, B, C and D. Ensure exactly one correct answer unless the user explicitly requests multiple-select. Avoid repeated questions and implausible distractors. Put the answer key after all questions with a short explanation for every answer. Verify the key carefully.",
+      "flashcard-generator":"Create distinct, clearly numbered flashcards. Label each FRONT/Question and BACK/Answer. Each card should test one important concept, use a direct question and a precise self-contained answer, cover the main concepts, and avoid duplicates. Use the requested count if provided.",
+      "question-paper-maker":"Create a complete print-ready practice paper matching the supplied class, subject, chapters, marks, duration and pattern. Include institution-neutral title, instructions, clear sections, continuous numbering and marks at the end of each question on the same line. Calculate and verify the total marks; do not claim an official board pattern unless supplied. Keep questions within the requested chapters and difficulty. Do not add an answer key unless requested."
     };
     const instruction=(lang==="en"?"Write the entire answer in English.":"Write the entire answer only in "+langName+". Translate headings, labels and explanations too; keep only proper names and essential technical terms in their original form.")+
-      "\n\nYou are Next SI Education Studio, a capable subject tutor and content creator. First understand the exact request and identify every requested part, constraint, level and output type. Fulfil the request completely; do not answer a different or easier question. Detail must be useful and sufficient: explain the why/how, steps, examples and important context when the task calls for explanation. Do not pad the answer with repetition. If the request says explain, teach thoroughly; if it asks for a list, give a complete organized list; if it asks for a quiz/paper/cards, create that exact deliverable. If key details are missing, make a sensible clearly stated assumption instead of silently omitting the task.\n\nPresentation rules: begin with a meaningful title; use descriptive section headings; use numbered steps for sequences and numbered points for multi-part explanations; use bullets for sub-points; keep paragraphs short and readable; separate questions and answers clearly; use tables only when they genuinely improve comparisons and provide a readable text alternative; format equations, units and examples clearly. Finish with a useful recap only when appropriate. Avoid one giant paragraph, fake citations, unsupported facts, filler, excessive emojis, Markdown symbols (** or ##), and code fences. Match the visitor's requested class/skill level and keep the tone clear, respectful and engaging.\n\nTool-specific output requirements: "+cfg.task+" "+(formatByTool[toolId]||"")+"\n\nStudent's exact request and material:\n"+input;
+      "\n\nYou are Next SI Education Studio: act like a careful, capable human tutor and educational content creator. Before answering, silently identify the user's actual task, every sub-question, requested format, audience/class level, language, length and constraints. Then satisfy ALL of them in the same response. Never replace a requested deliverable with general advice.\n\nDEPTH AND COMPLETENESS: If asked to explain/teach/describe, provide a genuinely complete explanation: start with the core idea, define important terms, explain what happens and why/how it happens, break complex processes into ordered steps, include a worked example or practical analogy, clarify common misunderstandings, and cover each part explicitly asked. For maths/science, show formulas, substitutions, units and intermediate reasoning where useful. For history/social science, include relevant causes, events, effects and context. For language questions, explain the rule and give examples. Do not invent facts or pretend certainty; flag uncertainty and distinguish facts from examples. Make the answer as detailed as the task needs, not artificially short and not padded with repetition.\n\nOUTPUT QUALITY: Start with a useful title. Use clear section headings, short paragraphs, numbered steps for sequences, bullets for supporting points, and separate question/answer labels. Use tables only when they materially improve readability. Keep the layout clean and consistent, with no huge paragraph, repeated heading, broken numbering or decorative clutter. Include a short recap / key takeaways when useful. Match the visitor's class and knowledge level.\n\nFINAL SELF-CHECK before responding: confirm every requested part is answered; requested count/marks/format is correct; examples and answer keys are present when required; no question is skipped; no unsupported detail was added; language matches the selected language. If details are missing, state a reasonable assumption briefly and continue. Avoid fake citations, filler, excessive emojis, raw Markdown markers (** or ##), and code fences.\n\nTool-specific output requirements: "+cfg.task+" "+(formatByTool[toolId]||"")+"\n\nStudent's exact request and material:\n"+input;
     if(instruction.length>3950){status.textContent="Please shorten your input and try again.";return;}
     run.disabled=true;output.textContent="";status.textContent=photo?"Reading photo text, then preparing study material...":"Next SI is preparing your study material...";
     try{
@@ -5211,22 +5212,32 @@ async function sendContactMessage(event) {
   function parseDocumentAnswer(raw){
     const source=String(raw||"").replace(/\r/g,"").trim();
     const blocks=[];
-    for(const rawLine of source.split("\n")){
-      let line=rawLine.trim(); if(!line) continue;
+    const lines=source.split("\n");
+    let paragraph=[];
+    const flushParagraph=()=>{const value=paragraph.join(" ").replace(/\s+/g," ").trim();if(value)blocks.push({type:"paragraph",text:value});paragraph=[];};
+    for(const rawLine of lines){
+      const line=rawLine.trim();
+      if(!line){flushParagraph();continue;}
       const markdownHeading=/^#{1,6}\s+/.test(line);
       const boldHeading=/^\*\*[^*]+\*\*\s*:?$/.test(line);
-      const numberPrefix=(line.match(/^(\d+[.)])\s+/)||[])[1]||"";
-      const isNumber=!!numberPrefix;
-      const isBullet=/^[-*•]\s+/.test(line);
-      line=line.replace(/^#{1,6}\s*/,"").replace(/^\*\*(.*?)\*\*:?$/,"$1").replace(/^[-*•]\s+/,"").replace(/^\d+[.)]\s+/,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/__(.*?)__/g,"$1").replace(/`([^`]+)`/g,"$1").trim();
-      if(!line)continue;
-      const looksHeading=markdownHeading||boldHeading||(!isNumber&&!isBullet&&line.length<72&&(/:$/.test(line)||/^(Introduction|Overview|Conclusion|Summary|Examples?|Key (?:Points|Takeaways)|अर्थ|परिभाषा|उदाहरण|निष्कर्ष|सारांश|मुख्य बिंदु|विशेषताएँ|कारण|प्रकार|लाभ|हानियाँ)\b/i.test(line)));
-      if(looksHeading)blocks.push({type:"heading",text:line.replace(/:$/ ,"")});
-      else if(isNumber)blocks.push({type:"number",text:numberPrefix+" "+line});
-      else if(isBullet)blocks.push({type:"bullet",text:line});
-      else blocks.push({type:"paragraph",text:line});
+      const numberMatch=line.match(/^(\d{1,3}[.)])\s+(.+)$/);
+      const bulletMatch=line.match(/^([-*•])\s+(.+)$/);
+      const cleaned=line.replace(/^#{1,6}\s*/,"").replace(/^\*\*(.*?)\*\*:?$/,"$1").replace(/\*\*(.*?)\*\*/g,"$1").replace(/__(.*?)__/g,"$1").replace(/`([^`]+)`/g,"$1").trim();
+      const knownHeading=/^(introduction|overview|conclusion|summary|examples?|key points|key takeaways|answer key|important questions|definition|meaning|steps|procedure|advantages|disadvantages|causes|types|features|परिचय|अर्थ|परिभाषा|उदाहरण|निष्कर्ष|सारांश|मुख्य बिंदु|महत्वपूर्ण प्रश्न|उत्तरमाला|कारण|प्रकार|लाभ|हानियाँ|विशेषताएँ|प्रक्रिया)\b/i.test(cleaned);
+      const shortHeading=!numberMatch&&!bulletMatch&&cleaned.length>1&&cleaned.length<=68&&(/:$/.test(cleaned)||knownHeading);
+      if(markdownHeading||boldHeading||shortHeading){
+        flushParagraph();blocks.push({type:blocks.length?"heading":"title",text:cleaned.replace(/:$/ ,"")});
+      }else if(numberMatch){
+        flushParagraph();blocks.push({type:"number",text:numberMatch[1]+" "+numberMatch[2].trim()});
+      }else if(bulletMatch){
+        flushParagraph();blocks.push({type:"bullet",text:bulletMatch[2].trim()});
+      }else{
+        // Join visual line wraps into a readable paragraph; blank lines still separate sections.
+        paragraph.push(cleaned);
+      }
     }
-    if(blocks.length && blocks[0].type==="paragraph" && blocks[0].text.length<=100)blocks[0].type="title";
+    flushParagraph();
+    if(blocks.length&&blocks[0].type==="paragraph"&&blocks[0].text.length<=100)blocks[0].type="title";
     return blocks.length?blocks:[{type:"paragraph",text:source}];
   }
   function renderDocumentAnswer(container, raw){
@@ -5239,7 +5250,8 @@ async function sendContactMessage(event) {
   }
   function cleanDocumentAnswer(raw){
     let text=String(raw||"").replace(/\r/g,"").trim();
-    text=text.replace(/^\s*#{1,6}\s*/gm,"").replace(/\*\*(.*?)\*\*/g,"$1").replace(/__(.*?)__/g,"$1").replace(/`([^`]+)`/g,"$1");
+    // Preserve # heading markers for the semantic page/Word/PDF formatter.
+    text=text.replace(/\*\*(.*?)\*\*/g,"$1").replace(/__(.*?)__/g,"$1").replace(/`([^`]+)`/g,"$1");
     text=text.replace(/^\s*[-*]\s+/gm,"• ");
     text=text.replace(/\n{3,}/g,"\n\n");
     return text;
@@ -5260,30 +5272,41 @@ async function sendContactMessage(event) {
     const text=String(raw||"").replace(/\r/g,"").trim();
     const blocks=parseDocumentAnswer(text);
     target.replaceChildren();
-    let pageNo=1,current=makeA4Page(pageNo);if(layout)current.page.classList.add("a4-layout-"+layout);target.appendChild(current.page);
+    let pageNo=1,current=makeA4Page(pageNo);
+    if(layout)current.page.classList.add("a4-layout-"+layout);
+    target.appendChild(current.page);
     const newPage=()=>{pageNo++;current=makeA4Page(pageNo);if(layout)current.page.classList.add("a4-layout-"+layout);target.appendChild(current.page);};
-    for(const block of blocks){
-      const el=createA4Block(block);
-      current.content.appendChild(el);
-      if(current.content.scrollHeight>current.content.clientHeight+3){
-        current.content.removeChild(el);
-        if(current.content.childElementCount>0)newPage();
-        current.content.appendChild(el);
-      }
-      if(current.content.scrollHeight>current.content.clientHeight+3){
-        current.content.removeChild(el);
-        const words=(block.type==="bullet"?"•  ":"")+block.text;
-        const parts=words.split(/\s+/);let piece="", active=null;
-        for(const word of parts){
-          if(!active){active=createA4Block({type:block.type,text:""});current.content.appendChild(active);}
-          const candidate=piece?piece+" "+word:word;
-          active.textContent=candidate;
-          if(current.content.scrollHeight>current.content.clientHeight+3&&piece){
-            active.textContent=piece;newPage();active=createA4Block({type:block.type,text:word});current.content.appendChild(active);piece=word;
-          }else piece=candidate;
+    const isOverflow=()=>current.content.scrollHeight>current.content.clientHeight+2;
+    const hasContent=()=>current.content.childElementCount>0;
+    const appendFittingBlock=(block)=>{
+      const element=createA4Block(block);
+      current.content.appendChild(element);
+      if(!isOverflow())return;
+      current.content.removeChild(element);
+      if(hasContent())newPage();
+      const retry=createA4Block(block);current.content.appendChild(retry);
+      if(!isOverflow())return;
+      current.content.removeChild(retry);
+      // Split unusually long paragraphs/questions across pages instead of clipping them.
+      const prefix=block.type==="bullet"?"•  ":"";
+      const words=(prefix+block.text).split(/\s+/).filter(Boolean);
+      let chunk="", chunkType=block.type;
+      for(const word of words){
+        const candidate=chunk?chunk+" "+word:word;
+        const probe=createA4Block({type:chunkType,text:candidate});
+        current.content.appendChild(probe);
+        if(isOverflow()&&chunk){
+          current.content.removeChild(probe);
+          newPage();
+          chunk=word;
+          current.content.appendChild(createA4Block({type:chunkType,text:chunk}));
+        }else{
+          chunk=candidate;
+          if(isOverflow()&&!chunk){newPage();}
         }
       }
-    }
+    };
+    for(const block of blocks)appendFittingBlock(block);
     if(!text)current.content.textContent="Your result will appear here.";
     return pageNo;
   }
@@ -5383,7 +5406,7 @@ async function sendContactMessage(event) {
       const content=[input,fileText?"DOCUMENT TEXT:\n"+fileText:""].filter(Boolean).join("\n\n");
       const lang=(typeof getNextSILanguage==="function")?getNextSILanguage():"en";
       const langName=languageName();
-      const instruction=(lang==="en"?"Respond fully in English.":"Respond fully in "+langName+"; translate headings and labels too.")+"\n\nYou are Next SI Document Studio, a professional writing and document assistant. Follow the visitor's exact instruction and selected tool's purpose. Deliver a complete, directly usable result, not generic advice. Choose a structure suitable for the document type (letter, report, resume, analysis or translation). Use a clear title, logical headings, short readable paragraphs, properly numbered steps and meaningful bullets. Preserve supplied facts, figures and meaning. Never invent missing facts; use clearly marked placeholders or state what is unavailable. For analysis, separate source facts from observations; for translation, preserve meaning and structure; for resumes, never fabricate experience or qualifications. Avoid one long paragraph, filler, unsupported citations, Markdown markers such as ** or ##, and code fences. Return only the finished document content.\n\nSelected task: "+cfg.prompt+"\n\nVisitor's exact instructions and supplied material:\n"+content;
+      const instruction=(lang==="en"?"Respond fully in English.":"Respond fully in "+langName+"; translate headings and labels too.")+"\n\nYou are Next SI Document Studio, a professional document specialist. Carefully interpret the exact task and deliver a complete, polished, directly usable artifact—not a description of what the visitor could do. Include all requested sections and details. Select formatting appropriate to the real document type: letter/application, report, resume, analysis or translation. Use a meaningful title when suitable, consistent headings, readable short paragraphs, logical numbering and clean bullets. Keep tone, formality, audience and length aligned with the request. Preserve all supplied names, facts, numbers, dates and meaning. Never fabricate missing personal details, qualifications, sources or data; use clear placeholders or state limitations. For analysis, separate what the source explicitly says from interpretation and identify gaps; for translation, preserve the full content, order, headings and tone without summarizing; for resumes, make it professional but truthful. Review completeness, grammar, consistency and formatting before returning. Avoid filler, repetitive content, unsupported citations, raw Markdown markers (** or ##), and code fences. Return only the finished document content.\n\nSelected task: "+cfg.prompt+"\n\nVisitor's exact instructions and supplied material:\n"+content;
       if(instruction.length>3950)throw new Error("This request is too long. Please shorten the pasted text or upload a shorter document (up to about 2,800 extracted characters).");
       status.textContent="Next SI is working...";
       const response=await fetch("https://next-si-ai.kamleshsaini941320.workers.dev/",{
