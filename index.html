@@ -3545,6 +3545,57 @@ body.light-mode #documentToolForm input[type="file"] {
 @media(max-width:600px){#nsiClipMaker{margin:14px 0;padding:14px}#nsiClipMaker .nsi-clip-fields{grid-template-columns:1fr}}
 </style>
 
+<style id="nsi-advanced-platform-theme">
+/* ===== Next SI Advanced Platform UI Layer ===== */
+:root{
+  --nsi-bg:#080d18;--nsi-surface:#101a2b;--nsi-surface-2:#142238;
+  --nsi-line:rgba(148,170,205,.17);--nsi-text:#f4f7fb;--nsi-sub:#a8b6ca;
+  --nsi-blue:#58a6ff;--nsi-cyan:#54d5ed;--nsi-shadow:0 18px 50px rgba(0,0,0,.28);
+}
+body{background:radial-gradient(ellipse at 15% -10%,rgba(39,104,180,.16),transparent 38%),var(--nsi-bg)!important;color:var(--nsi-text)!important}
+#toolsDashboard,#toolWorkspace{background:transparent!important;padding:clamp(18px,3vw,42px)!important}
+#toolsDashboard .tools-wrap,#toolWorkspace .tools-wrap{max-width:1240px!important}
+#toolsDashboard .tools-top{padding:clamp(20px,3vw,32px)!important;margin-bottom:30px!important;border:1px solid var(--nsi-line)!important;border-radius:24px!important;background:linear-gradient(120deg,rgba(20,43,73,.96),rgba(13,23,39,.96))!important;box-shadow:var(--nsi-shadow)!important}
+#toolsDashboard .tools-top h1{font-size:clamp(28px,4vw,42px)!important;letter-spacing:-.035em!important;color:#f7fbff!important}
+#toolsDashboard .tools-top p{color:#b9c8dc!important;font-size:15px!important}
+.tool-category{margin:0 0 38px!important}
+.tool-category-heading{border:0!important;padding:0 0 14px!important}
+.tool-category-heading h2{font-size:clamp(19px,2vw,23px)!important;color:#f2f7ff!important;letter-spacing:-.02em!important}
+.tool-category-heading p{font-size:14px!important;color:#9eafc6!important}
+.tools-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))!important;gap:16px!important}
+.tool-card{position:relative!important;isolation:isolate!important;min-height:158px!important;padding:21px!important;border:1px solid var(--nsi-line)!important;border-radius:19px!important;background:linear-gradient(145deg,rgba(21,36,58,.98),rgba(13,23,39,.98))!important;box-shadow:0 8px 24px rgba(0,0,0,.12)!important;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important}
+.tool-card:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(circle at 100% 0,rgba(84,213,237,.12),transparent 48%);opacity:.8}
+.tool-card:hover,.tool-card:focus-visible{transform:translateY(-5px)!important;border-color:rgba(84,213,237,.65)!important;box-shadow:0 16px 36px rgba(0,0,0,.28),0 0 0 3px rgba(84,213,237,.07)!important;outline:none!important}
+.tool-card .tool-icon{width:46px!important;height:46px!important;border-radius:14px!important;margin-bottom:16px!important;color:var(--nsi-cyan)!important;background:rgba(84,213,237,.09)!important;border:1px solid rgba(84,213,237,.2)!important}
+.tool-card strong{font-size:16px!important;color:#f5f8ff!important}
+.tool-card small{font-size:13px!important;line-height:1.65!important;color:#a9b8cc!important}
+.dashboard-settings-btn{border-radius:14px!important;background:rgba(255,255,255,.06)!important;border-color:var(--nsi-line)!important;color:#e9f4ff!important}
+.dashboard-settings-menu{background:#101b2c!important;border-color:var(--nsi-line)!important;box-shadow:var(--nsi-shadow)!important;backdrop-filter:blur(18px)}
+#toolWorkspace .tool-panel{max-width:900px!important;padding:clamp(20px,4vw,34px)!important;border-radius:22px!important;background:linear-gradient(145deg,#111f33,#0e1929)!important;border:1px solid var(--nsi-line)!important;box-shadow:var(--nsi-shadow)!important}
+.tool-back{border-radius:12px!important;background:#15263d!important;color:#eaf4ff!important;border-color:var(--nsi-line)!important}
+button,input,textarea,select{font:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--nsi-cyan)!important;outline-offset:2px!important}
+body.light-mode{--nsi-bg:#f3f6fb;--nsi-surface:#fff;--nsi-surface-2:#edf3fb;--nsi-text:#182538;--nsi-sub:#586a82;--nsi-line:rgba(45,75,115,.16);background:radial-gradient(ellipse at 15% -10%,rgba(60,130,220,.10),transparent 38%),#f3f6fb!important;color:#182538!important}
+body.light-mode #toolsDashboard .tools-top{background:linear-gradient(120deg,#e6f0fc,#f9fbff)!important;border-color:#d6e2f1!important}
+body.light-mode #toolsDashboard .tools-top h1,body.light-mode .tool-category-heading h2{color:#172a43!important}
+body.light-mode #toolsDashboard .tools-top p,body.light-mode .tool-category-heading p{color:#596d86!important}
+body.light-mode .tool-card,body.light-mode #toolWorkspace .tool-panel{background:linear-gradient(145deg,#fff,#f5f8fd)!important;border-color:#dce5f0!important;box-shadow:0 8px 24px rgba(35,65,100,.08)!important}
+body.light-mode .tool-card strong{color:#1b2c43!important}
+body.light-mode .tool-card small{color:#5b6d84!important}
+body.light-mode .tool-back{background:#e8f0fa!important;color:#1b3554!important;border-color:#d0deed!important}
+body.light-mode .dashboard-settings-menu{background:#fff!important;border-color:#dce5f0!important}
+@media(max-width:650px){
+ #toolsDashboard,#toolWorkspace{padding:14px 12px!important}
+ #toolsDashboard .tools-top{padding:19px!important;border-radius:18px!important}
+ .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .tool-card{min-height:142px!important;padding:14px!important;border-radius:15px!important}
+ .tool-card .tool-icon{width:39px!important;height:39px!important;margin-bottom:12px!important}
+ .tool-card strong{font-size:14px!important}
+ .tool-card small{font-size:12px!important}
+}
+@media(max-width:390px){.tools-grid{grid-template-columns:1fr!important}.tool-card{min-height:118px!important}}
+@media(prefers-reduced-motion:reduce){.tool-card,.dashboard-settings-btn{transition:none!important}.tool-card:hover{transform:none!important}}
+</style>
 </head>
 
 <body>
@@ -5030,6 +5081,85 @@ function setNextSILanguage(lang){
 function initNextSILanguage(){const lang=getNextSILanguage();const select=document.getElementById("nsiLanguageSelect");if(select)select.value=lang;setNextSILanguage(lang);}
 document.addEventListener("DOMContentLoaded",initNextSILanguage,{once:true});
 
+
+// Expanded core interface translations. Tool output language is also sent to the AI backend.
+Object.assign(nextSITranslations.hi, {
+ "Your AI Workspace":"आपका AI वर्कस्पेस","New Chat":"नई चैट","Chat History":"चैट हिस्ट्री",
+ "Search chats":"चैट खोजें","No chats yet":"अभी कोई चैट नहीं है","More options":"अन्य विकल्प",
+ "About Us":"हमारे बारे में","Contact Us":"संपर्क करें","Privacy Policy":"गोपनीयता नीति",
+ "Send Message":"संदेश भेजें","Your Name":"आपका नाम","Your Email":"आपका ईमेल","Your Message":"आपका संदेश",
+ "Settings":"सेटिंग्स","Select language":"भाषा चुनें","AI Tools":"AI टूल्स",
+ "Choose one tool to open its separate workspace.":"अपना टूल चुनें और उसका अलग वर्कस्पेस खोलें।",
+ "All AI Tools":"सभी AI टूल्स","Back to Home":"होम पर जाएँ","Light Mode":"लाइट मोड","Dark Mode":"डार्क मोड",
+ "Create, edit and prepare images.":"इमेज बनाएँ, एडिट करें और तैयार करें।",
+ "Create video content and scripts.":"वीडियो कंटेंट और स्क्रिप्ट बनाएँ।",
+ "Build websites and generate front-end code.":"वेबसाइट बनाएँ और फ्रंट-एंड कोड तैयार करें।",
+ "Chat, learn and get help with everyday questions.":"चैट करें, सीखें और रोज़मर्रा के सवालों में मदद पाएँ।",
+ "Upload a file (DOCX, PDF or TXT)":"फाइल अपलोड करें (DOCX, PDF या TXT)",
+ "Your result will appear here.":"आपका परिणाम यहाँ दिखाई देगा।",
+ "Please enter a topic or details first.":"कृपया पहले विषय या जानकारी लिखें।",
+ "Start":"शुरू करें","Create":"बनाएँ","Download":"डाउनलोड करें","Reset":"रीसेट करें",
+ "Choose a tool":"टूल चुनें","Search tools":"टूल खोजें","Coming soon":"जल्द आ रहा है"
+});
+Object.assign(nextSITranslations.bn, {
+ "Your AI Workspace":"আপনার AI ওয়ার্কস্পেস","New Chat":"নতুন চ্যাট","Chat History":"চ্যাটের ইতিহাস",
+ "About Us":"আমাদের সম্পর্কে","Contact Us":"যোগাযোগ করুন","Privacy Policy":"গোপনীয়তা নীতি",
+ "Send Message":"বার্তা পাঠান","Your Name":"আপনার নাম","Your Email":"আপনার ইমেল","Your Message":"আপনার বার্তা",
+ "Settings":"সেটিংস","All AI Tools":"সব AI টুলস","Back to Home":"হোমে ফিরুন"
+});
+Object.assign(nextSITranslations.ta, {
+ "Your AI Workspace":"உங்கள் AI பணியிடம்","New Chat":"புதிய அரட்டை","Chat History":"அரட்டை வரலாறு",
+ "About Us":"எங்களைப் பற்றி","Contact Us":"தொடர்பு கொள்ள","Privacy Policy":"தனியுரிமைக் கொள்கை",
+ "Send Message":"செய்தி அனுப்பு","Your Name":"உங்கள் பெயர்","Your Email":"உங்கள் மின்னஞ்சல்",
+ "Your Message":"உங்கள் செய்தி","Settings":"அமைப்புகள்"
+});
+Object.assign(nextSITranslations.te, {
+ "Your AI Workspace":"మీ AI వర్క్‌స్పేస్","New Chat":"కొత్త చాట్","Chat History":"చాట్ చరిత్ర",
+ "About Us":"మా గురించి","Contact Us":"సంప్రదించండి","Privacy Policy":"గోప్యతా విధానం",
+ "Send Message":"సందేశం పంపండి","Your Name":"మీ పేరు","Your Email":"మీ ఇమెయిల్",
+ "Your Message":"మీ సందేశం","Settings":"సెట్టింగ్‌లు"
+});
+Object.assign(nextSITranslations.ur, {
+ "Your AI Workspace":"آپ کا AI ورک اسپیس","New Chat":"نئی چیٹ","Chat History":"چیٹ کی تاریخ",
+ "About Us":"ہمارے بارے میں","Contact Us":"رابطہ کریں","Privacy Policy":"رازداری کی پالیسی",
+ "Send Message":"پیغام بھیجیں","Your Name":"آپ کا نام","Your Email":"آپ کا ای میل",
+ "Your Message":"آپ کا پیغام","Settings":"ترتیبات"
+});
+
+// Translate newly rendered tool forms/cards too, without changing their source text.
+function translateNextSIDynamic(root, lang=getNextSILanguage()){
+  if(!root || lang==="en") return;
+  const dict=nextSITranslations[lang]||{};
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+    if(!nextSIOriginalTextNodes.has(node))nextSIOriginalTextNodes.set(node,node.nodeValue);
+    const original=nextSIOriginalTextNodes.get(node), key=original.trim();
+    if(key && dict[key]) node.nodeValue=original.replace(key,dict[key]);
+  });
+  if(root.querySelectorAll) root.querySelectorAll("[placeholder],[title],[aria-label]").forEach(el=>{
+    ["placeholder","title","aria-label"].forEach(attr=>{
+      if(!el.hasAttribute(attr))return;
+      let saved=nextSIOriginalAttributes.get(el);
+      if(!saved){saved={};nextSIOriginalAttributes.set(el,saved);}
+      if(saved[attr]===undefined)saved[attr]=el.getAttribute(attr);
+      const original=saved[attr];if(dict[original])el.setAttribute(attr,dict[original]);
+    });
+  });
+}
+const nsiDynamicLanguageObserver=new MutationObserver(records=>{
+  const lang=getNextSILanguage();if(lang==="en")return;
+  records.forEach(record=>record.addedNodes.forEach(node=>{
+    if(node.nodeType===Node.ELEMENT_NODE)translateNextSIDynamic(node,lang);
+    else if(node.nodeType===Node.TEXT_NODE){
+      if(!nextSIOriginalTextNodes.has(node))nextSIOriginalTextNodes.set(node,node.nodeValue);
+      const original=nextSIOriginalTextNodes.get(node),key=original.trim(),dict=nextSITranslations[lang]||{};
+      if(key&&dict[key])node.nodeValue=original.replace(key,dict[key]);
+    }
+  }));
+});
+if(document.body)nsiDynamicLanguageObserver.observe(document.body,{childList:true,subtree:true});
+
 function getThemeButtonMarkup(isLight) {
   return isLight
     ? `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></svg><span>Dark Mode</span>`
@@ -5069,7 +5199,7 @@ function startVoiceInput() {
 
   const recognition = new SpeechRecognition();
 
-  recognition.lang = "hi-IN";
+  recognition.lang = ({en:"en-IN",hi:"hi-IN",bn:"bn-IN",ta:"ta-IN",te:"te-IN",ur:"ur-PK",es:"es-ES",fr:"fr-FR",ar:"ar-SA"})[getNextSILanguage()] || "en-IN";
   recognition.continuous = false;
   recognition.interimResults = false;
 
