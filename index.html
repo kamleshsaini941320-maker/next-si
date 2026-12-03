@@ -3678,11 +3678,8 @@ body.light-mode #documentToolForm input[type="file"] {
       </div>
     </section>
     <section class="tool-category" aria-label="Video Studio">
-      <div class="tool-category-heading"><h2>Video Studio</h2><p>Create video content and scripts.</p></div>
+      <div class="tool-category-heading"><h2>Video Studio</h2><p>Upload videos and create short clips.</p></div>
       <div class="tools-grid">
-        <button class="tool-card" onclick="openTool('text-video')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><strong>Text to Video</strong><small>Turn a text idea into a video.</small></button>
-        <button class="tool-card" onclick="openTool('image-video')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5-4 4m-9 3 5-5"/></svg></span><strong>Image to Video</strong><small>Animate a still image.</small></button>
-        <button class="tool-card" onclick="openTool('video-script')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg></span><strong>Video Script Generator</strong><small>Draft scripts for your videos.</small></button>
         <button class="tool-card" onclick="openTool('video-clip-maker')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 5v14M16 5v14M3 9h5M16 15h5"/></svg></span><strong>AI Clip Maker</strong><small>Upload a video and trim a selected clip. AI highlights will be added later.</small></button>
 
       </div>
@@ -4149,6 +4146,7 @@ const nextSIToolDetails = {
   "text-video": ["Text to Video","This workspace will create videos from text after a video service is connected."],
   "image-video": ["Image to Video","This workspace will animate images after a video service is connected."],
   "video-script": ["Video Script Generator","This tool will help draft video scripts. Its AI connection will be added separately."],
+  "video-clip-maker": ["NSI AI Clip Maker","Create a short video clip by choosing the start and end time. Automatic AI highlights will be added in a later version."],
   "website-generator": ["Website Generator","This workspace will help create website projects. Its tool-specific interface and connection will be added separately."],
   "html-generator": ["HTML Generator","This workspace will generate HTML after its tool interface is connected."],
   "css-generator": ["CSS Generator","This workspace will generate CSS after its tool interface is connected."],
