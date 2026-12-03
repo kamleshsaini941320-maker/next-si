@@ -3528,6 +3528,23 @@ body.light-mode #documentToolForm input[type="file"] {
 }
 </style>
 
+
+<style id="nsi-video-clip-maker-style">
+#nsiClipMaker{max-width:920px;margin:22px auto;padding:22px;border:1px solid rgba(238,229,213,.22);border-radius:18px;background:#211f1b;color:#fff}
+#nsiClipMaker .nsi-clip-drop{display:block;padding:25px;border:1px dashed #c9b995;border-radius:14px;text-align:center;background:rgba(238,229,213,.05);cursor:pointer}
+#nsiClipMaker input[type=file]{display:none}
+#nsiClipMaker video{display:block;width:100%;max-height:420px;margin:18px auto;border-radius:12px;background:#080808}
+#nsiClipMaker .nsi-clip-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+#nsiClipMaker label{display:block;font-size:14px;color:#e8d7b8}
+#nsiClipMaker input[type=number]{width:100%;margin-top:7px;padding:12px;border:1px solid #615846;border-radius:9px;background:#15130f;color:#fff}
+#nsiClipMaker button{padding:12px 17px;border:0;border-radius:10px;background:#eee5d5;color:#11100e;font-weight:700;cursor:pointer}
+#nsiClipMaker button:disabled{opacity:.5;cursor:not-allowed}
+#nsiClipMaker .nsi-clip-status{min-height:26px;margin:14px 0;color:#e8d7b8;overflow-wrap:anywhere}
+#nsiClipMaker .nsi-clip-note{font-size:13px;line-height:1.6;color:#c9c0b2}
+#nsiClipMaker .nsi-clip-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){#nsiClipMaker{margin:14px 0;padding:14px}#nsiClipMaker .nsi-clip-fields{grid-template-columns:1fr}}
+</style>
+
 </head>
 
 <body>
@@ -3666,6 +3683,8 @@ body.light-mode #documentToolForm input[type="file"] {
         <button class="tool-card" onclick="openTool('text-video')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><strong>Text to Video</strong><small>Turn a text idea into a video.</small></button>
         <button class="tool-card" onclick="openTool('image-video')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5-4 4m-9 3 5-5"/></svg></span><strong>Image to Video</strong><small>Animate a still image.</small></button>
         <button class="tool-card" onclick="openTool('video-script')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg></span><strong>Video Script Generator</strong><small>Draft scripts for your videos.</small></button>
+        <button class="tool-card" onclick="openTool('video-clip-maker')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 5v14M16 5v14M3 9h5M16 15h5"/></svg></span><strong>AI Clip Maker</strong><small>Upload a video and trim a selected clip. AI highlights will be added later.</small></button>
+
       </div>
     </section>
     <section class="tool-category" aria-label="Website & Code">
@@ -5559,6 +5578,125 @@ async function sendContactMessage(event) {
     setTimeout(recoverIfEverythingIsHidden, 500);
   }
 })();
+</script>
+
+
+<script type="module" id="nsi-video-clip-maker-script">
+const nsiClipState = { file:null, ffmpeg:null, loaded:false, outputUrl:null, busy:false };
+
+function nsiClipEsc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function nsiRenderClipMaker(){
+  const panel=document.querySelector("#toolWorkspace .tool-panel");
+  if(!panel || document.getElementById("nsiClipMaker")) return;
+  panel.insertAdjacentHTML("beforeend", `
+    <div id="nsiClipMaker">
+      <label class="nsi-clip-drop" for="nsiClipFile">
+        <strong>Choose a video</strong><br><span class="nsi-clip-note">MP4, MOV, WebM and other browser-supported video files</span>
+        <input id="nsiClipFile" type="file" accept="video/*">
+      </label>
+      <p id="nsiClipFileInfo" class="nsi-clip-note">No video selected.</p>
+      <video id="nsiClipPreview" controls playsinline style="display:none"></video>
+      <div class="nsi-clip-fields">
+        <label>Start time (seconds)<input id="nsiClipStart" type="number" min="0" step="0.1" value="0"></label>
+        <label>End time (seconds)<input id="nsiClipEnd" type="number" min="0" step="0.1" value="15"></label>
+      </div>
+      <div class="nsi-clip-actions">
+        <button id="nsiClipMake" type="button" disabled>Create Clip</button>
+        <button id="nsiClipReset" type="button">Reset</button>
+      </div>
+      <p id="nsiClipStatus" class="nsi-clip-status" role="status" aria-live="polite">Choose a video to begin.</p>
+      <a id="nsiClipDownload" style="display:none;color:#eee5d5;font-weight:700" download="next-si-clip.mp4">Download your clip</a>
+      <p class="nsi-clip-note">Privacy: the selected video is processed in this browser; this feature does not upload it to Next SI. Processing uses your device's memory and processor. For this first version, use a short test video (preferably under 100 MB). AI automatic highlight detection and 9:16 reframing are not included yet.</p>
+    </div>`);
+  const fileInput=document.getElementById("nsiClipFile");
+  const preview=document.getElementById("nsiClipPreview");
+  const make=document.getElementById("nsiClipMake");
+  const status=document.getElementById("nsiClipStatus");
+  fileInput.addEventListener("change",()=>{
+    const file=fileInput.files?.[0];
+    if(!file)return;
+    if(!file.type.startsWith("video/")){status.textContent="Please choose a video file.";fileInput.value="";return;}
+    if(file.size>100*1024*1024){status.textContent="This first version supports test files up to 100 MB. Please choose a smaller video.";fileInput.value="";return;}
+    nsiClipState.file=file;
+    if(preview.src)URL.revokeObjectURL(preview.src);
+    preview.src=URL.createObjectURL(file);preview.style.display="block";
+    document.getElementById("nsiClipFileInfo").textContent=file.name+" • "+(file.size/1024/1024).toFixed(1)+" MB";
+    preview.onloadedmetadata=()=>{document.getElementById("nsiClipEnd").value=Math.min(15,preview.duration).toFixed(1);document.getElementById("nsiClipStart").value="0";make.disabled=false;status.textContent="Video ready. Select start and end times.";};
+  });
+  document.getElementById("nsiClipReset").addEventListener("click",()=>{
+    fileInput.value="";nsiClipState.file=null;preview.pause();preview.removeAttribute("src");preview.load();preview.style.display="none";
+    document.getElementById("nsiClipFileInfo").textContent="No video selected.";make.disabled=true;
+    const link=document.getElementById("nsiClipDownload");if(link.href)URL.revokeObjectURL(link.href);link.removeAttribute("href");link.style.display="none";status.textContent="Choose a video to begin.";
+  });
+  make.addEventListener("click",nsiCreateClip);
+}
+
+async function nsiLoadFFmpeg(){
+  if(nsiClipState.loaded)return nsiClipState.ffmpeg;
+  const status=document.getElementById("nsiClipStatus");
+  status.textContent="Loading free video-processing library. First load needs an internet connection...";
+  const {FFmpeg}=await import("https://esm.sh/@ffmpeg/ffmpeg@0.12.10");
+  const {toBlobURL}=await import("https://esm.sh/@ffmpeg/util@0.12.1");
+  const ffmpeg=new FFmpeg();
+  ffmpeg.on("progress",({progress})=>{const pct=Math.max(0,Math.min(100,Math.round(progress*100)));const s=document.getElementById("nsiClipStatus");if(s)s.textContent="Processing video: "+pct+"%";});
+  const base="https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd";
+  await ffmpeg.load({
+    coreURL:await toBlobURL(base+"/ffmpeg-core.js","text/javascript"),
+    wasmURL:await toBlobURL(base+"/ffmpeg-core.wasm","application/wasm"),
+    workerURL:await toBlobURL(base+"/ffmpeg-core.worker.js","text/javascript")
+  });
+  nsiClipState.ffmpeg=ffmpeg;nsiClipState.loaded=true;return ffmpeg;
+}
+
+async function nsiCreateClip(){
+  const file=nsiClipState.file;
+  const status=document.getElementById("nsiClipStatus");
+  const button=document.getElementById("nsiClipMake");
+  const start=Number(document.getElementById("nsiClipStart").value);
+  const end=Number(document.getElementById("nsiClipEnd").value);
+  const preview=document.getElementById("nsiClipPreview");
+  if(!file){status.textContent="Choose a video first.";return;}
+  if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start||end>preview.duration){status.textContent="Enter valid start and end times within the video duration.";return;}
+  if(end-start>180){status.textContent="For this first test version, make clips up to 3 minutes long.";return;}
+  button.disabled=true;
+  let inputName="nsi-input-"+Date.now();
+  let outputName="nsi-clip-"+Date.now()+".mp4";
+  try{
+    const ffmpeg=await nsiLoadFFmpeg();
+    status.textContent="Preparing video...";
+    await ffmpeg.writeFile(inputName,new Uint8Array(await file.arrayBuffer()));
+    status.textContent="Cutting your clip...";
+    await ffmpeg.exec(["-ss",String(start),"-i",inputName,"-t",String(end-start),"-c:v","libx264","-preset","ultrafast","-c:a","aac","-movflags","+faststart",outputName]);
+    const data=await ffmpeg.readFile(outputName);
+    const blob=new Blob([data.buffer],{type:"video/mp4"});
+    const link=document.getElementById("nsiClipDownload");
+    if(nsiClipState.outputUrl)URL.revokeObjectURL(nsiClipState.outputUrl);
+    nsiClipState.outputUrl=URL.createObjectURL(blob);
+    link.href=nsiClipState.outputUrl;link.style.display="inline-block";link.textContent="Download your MP4 clip";
+    status.textContent="Clip created successfully. Preview it and download when ready.";
+  }catch(error){
+    status.textContent="Could not process this video: "+(error?.message||"Please try another smaller video or browser.");
+  }finally{
+    try{await nsiClipState.ffmpeg?.deleteFile(inputName);}catch(e){}
+    try{await nsiClipState.ffmpeg?.deleteFile(outputName);}catch(e){}
+    button.disabled=false;
+  }
+}
+
+const nsiOriginalOpenTool=window.openTool;
+if(typeof nsiOriginalOpenTool==="function"){
+  window.openTool=function(toolId){
+    nsiOriginalOpenTool(toolId);
+    if(toolId==="video-clip-maker"){
+      document.getElementById("toolWorkspaceTitle").textContent="NSI AI Clip Maker";
+      document.getElementById("toolWorkspaceDescription").textContent="Create a short video clip by choosing the start and end time. Automatic AI highlights will be added in a later version.";
+      nsiRenderClipMaker();
+    }else{
+      document.getElementById("nsiClipMaker")?.remove();
+    }
+  };
+}
 </script>
 
 </body>
