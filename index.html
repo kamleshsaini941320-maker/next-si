@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Next SI - AI Intelligence Platform | Smart AI Chatbot</title>
 
-<meta name="description" content="Explore Next SI (Next SI Intelligence), an AI platform for smart conversations, learning, coding help, document tools and productivity. Open the Next SI AI assistant online.">
+<meta name="description" content="Next SI is a free AI intelligence platform for smart conversations, coding help, maths, science, education and AI technology.">
 
-<meta name="keywords" content="Next SI, Next SI AI, Next SI Intelligence, Next SI chatbot, AI assistant, AI learning tools, coding help">
+<meta name="keywords" content="Next SI, AI Chatbot, AI Assistant, Free AI Tools, Coding Help, AI Technology">
 
 <meta name="author" content="Next SI">
 
@@ -23,53 +23,6 @@
 <meta property="og:url" content="https://next-si.pages.dev/">
 
 <meta property="og:type" content="website">
-<meta property="og:locale" content="en_IN">
-<meta property="og:site_name" content="Next SI">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Next SI - AI Intelligence Platform">
-<meta name="twitter:description" content="Explore AI conversations, learning, coding and productivity tools with Next SI.">
-<link rel="icon" type="image/png" sizes="512x512" href="/next-si-nsi-favicon.png">
-<link rel="apple-touch-icon" href="/next-si-nsi-favicon.png">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://next-si.pages.dev/#organization",
-      "name": "Next SI",
-      "alternateName": ["Next SI Intelligence", "NextSI"],
-      "url": "https://next-si.pages.dev/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://next-si.pages.dev/next-si-nsi-favicon.png"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://next-si.pages.dev/#website",
-      "url": "https://next-si.pages.dev/",
-      "name": "Next SI",
-      "alternateName": ["Next SI Intelligence", "NextSI AI"],
-      "publisher": {"@id": "https://next-si.pages.dev/#organization"},
-      "inLanguage": ["en-IN", "hi-IN"]
-    },
-    {
-      "@type": "WebApplication",
-      "@id": "https://next-si.pages.dev/#webapp",
-      "name": "Next SI AI",
-      "alternateName": "Next SI Intelligence Platform",
-      "url": "https://next-si.pages.dev/",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Any device with a modern web browser",
-      "description": "An AI platform for conversations, education, coding assistance and productivity tools.",
-      "publisher": {"@id": "https://next-si.pages.dev/#organization"},
-      "inLanguage": ["en-IN", "hi-IN"]
-    }
-  ]
-}
-</script>
 <style>
 * {
   box-sizing: border-box;
@@ -3500,6 +3453,81 @@ body.light-mode .document-tool-actions button.secondary{background:#fff;color:#2
 <link rel="icon" type="image/png" sizes="512x512" href="/next-si-nsi-favicon.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/next-si-nsi-favicon.png">
+
+<style id="nextsi-modern-upload-ui">
+/* Next SI — modern upload controls for Education Studio + Document Studio */
+#educationToolForm input[type="file"],
+#documentToolForm input[type="file"] {
+  display: block;
+  width: 100%;
+  min-height: 76px;
+  box-sizing: border-box;
+  padding: 17px;
+  border: 1px dashed rgba(54, 169, 255, .62);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(36, 157, 255, .14), transparent 34%),
+    linear-gradient(135deg, rgba(20, 44, 72, .96), rgba(12, 25, 44, .98));
+  color: #dcecff;
+  font: 500 14px/1.5 inherit;
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease, background .2s ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 8px 24px rgba(0,0,0,.12);
+}
+#educationToolForm input[type="file"]:hover,
+#documentToolForm input[type="file"]:hover {
+  border-color: #39b7ff;
+  box-shadow: 0 0 0 4px rgba(38, 157, 255, .10), 0 12px 28px rgba(0,0,0,.18);
+  transform: translateY(-1px);
+}
+#educationToolForm input[type="file"]:focus-visible,
+#documentToolForm input[type="file"]:focus-visible {
+  outline: 3px solid rgba(47, 177, 255, .35);
+  outline-offset: 3px;
+}
+#educationToolForm input[type="file"]::file-selector-button,
+#documentToolForm input[type="file"]::file-selector-button {
+  margin: 0 13px 0 0;
+  padding: 10px 16px;
+  border: 1px solid rgba(105, 202, 255, .55);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #168bff, #5267f5);
+  color: #fff;
+  font: 700 13px/1.2 inherit;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(22, 139, 255, .24);
+  transition: filter .2s ease, transform .2s ease;
+}
+#educationToolForm input[type="file"]::file-selector-button:hover,
+#documentToolForm input[type="file"]::file-selector-button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+body.light-mode #educationToolForm input[type="file"],
+body.light-mode #documentToolForm input[type="file"] {
+  color: #27384c;
+  border-color: #9cccf0;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(36, 157, 255, .09), transparent 34%),
+    linear-gradient(135deg, #fff, #f1f7ff);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 22px rgba(39, 83, 125, .08);
+}
+@media (max-width: 600px) {
+  #educationToolForm input[type="file"],
+  #documentToolForm input[type="file"] {
+    min-height: 72px;
+    padding: 13px;
+    border-radius: 15px;
+    font-size: 13px;
+  }
+  #educationToolForm input[type="file"]::file-selector-button,
+  #documentToolForm input[type="file"]::file-selector-button {
+    padding: 9px 12px;
+    margin-right: 8px;
+  }
+}
+</style>
+
 </head>
 
 <body>
