@@ -3615,6 +3615,23 @@ body.light-mode #toolWorkspace .nsi-tool-app textarea,body.light-mode #toolWorks
 body.light-mode #toolWorkspace .nsi-tool-result{background:#f7fbff;color:#17283a;border-color:#cbdde4}
 </style>
 
+
+<style id="next-si-navigation-layout-fix">
+/* Keep the public home page clean: tool cards belong only to the dashboard. */
+#welcomeBanner, .welcome-banner { position: relative; }
+#toolsDashboard, #toolWorkspace { box-sizing: border-box; width: 100%; }
+#toolsDashboard[style*="display:none"], #toolWorkspace[style*="display:none"] { display: none !important; }
+#toolsDashboard { min-height: 100vh; padding: clamp(22px, 4vw, 42px) clamp(14px, 3vw, 28px); }
+#toolWorkspace { min-height: 100vh; padding: clamp(18px, 3vw, 34px) clamp(14px, 3vw, 28px); }
+#toolWorkspace .tools-wrap { max-width: 1080px; margin: 0 auto; }
+#toolWorkspace .tool-back { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; }
+#toolWorkspace .tool-panel { min-height: min(68vh, 680px); padding: clamp(22px, 4vw, 42px); border: 1px solid var(--nsi-border, rgba(80,160,255,.25)); border-radius: 22px; background: linear-gradient(145deg, rgba(18,35,61,.98), rgba(9,18,34,.98)); box-shadow: 0 22px 70px rgba(0,0,0,.28); }
+#toolWorkspaceTitle { margin: 0 0 12px; font-size: clamp(27px, 4vw, 40px); line-height: 1.15; }
+#toolWorkspaceDescription { max-width: 720px; font-size: 16px; line-height: 1.75; color: var(--nsi-muted, #aebed3); }
+body.light-mode #toolWorkspace .tool-panel { background: linear-gradient(145deg, #fff, #f2f7ff); box-shadow: 0 18px 55px rgba(20,50,90,.10); }
+@media (max-width: 640px) { #toolsDashboard, #toolWorkspace { padding: 18px 12px; } #toolWorkspace .tool-panel { min-height: 62vh; border-radius: 17px; } }
+</style>
+
 </head>
 
 <body>
@@ -3669,7 +3686,7 @@ body.light-mode #toolWorkspace .nsi-tool-result{background:#f7fbff;color:#17283a
 </section>
 
 <!-- Next SI AI Tools Dashboard -->
-<section id="toolsDashboard" aria-label="AI Tools Dashboard">
+<section id="toolsDashboard" aria-label="AI Tools Dashboard" style="display:none !important;">
   <div class="tools-wrap">
     <div class="tools-top">
       <div>
@@ -3788,7 +3805,7 @@ body.light-mode #toolWorkspace .nsi-tool-result{background:#f7fbff;color:#17283a
     </section>
 
     <!-- One isolated workspace is shown at a time -->
-<section id="toolWorkspace" aria-live="polite">
+<section id="toolWorkspace" aria-live="polite" style="display:none !important;">
   <div class="tools-wrap">
     <button class="tool-back" onclick="backToTools()">← All AI Tools</button>
     <div class="tool-panel">
@@ -4255,8 +4272,8 @@ const nextSIToolDetails = {
 
 function openTool(toolId) {
   if (toolId === "chatbot") {
-    document.getElementById("toolsDashboard").style.display = "none";
-    document.getElementById("toolWorkspace").style.display = "none";
+    document.getElementById("toolsDashboard").style.setProperty("display", "none", "important");
+    document.getElementById("toolWorkspace").style.setProperty("display", "none", "important");
     document.getElementById("chatDashboard").classList.add("chat-active");
     document.getElementById("chatDashboard").style.setProperty("display", "flex", "important");
     document.body.classList.remove("sidebar-open");
@@ -4266,9 +4283,9 @@ function openTool(toolId) {
   const details = nextSIToolDetails[toolId];
   if (!details) return;
   window.nextSICurrentToolId = toolId;
-  document.getElementById("toolsDashboard").style.display = "none";
+  document.getElementById("toolsDashboard").style.setProperty("display", "none", "important");
   document.getElementById("chatDashboard").classList.remove("chat-active");
-  document.getElementById("chatDashboard").style.display = "none";
+  document.getElementById("chatDashboard").style.setProperty("display", "none", "important");
   document.getElementById("toolWorkspaceTitle").textContent = details[0];
   document.getElementById("toolWorkspaceDescription").textContent = details[1];
   document.getElementById("toolWorkspace").style.setProperty("display", "block", "important");
@@ -4276,9 +4293,9 @@ function openTool(toolId) {
 }
 
 function backToTools() {
-  document.getElementById("toolWorkspace").style.display = "none";
+  document.getElementById("toolWorkspace").style.setProperty("display", "none", "important");
   document.getElementById("chatDashboard").classList.remove("chat-active");
-  document.getElementById("chatDashboard").style.display = "none";
+  document.getElementById("chatDashboard").style.setProperty("display", "none", "important");
   document.getElementById("toolsDashboard").style.setProperty("display", "block", "important");
   window.scrollTo({ top: 0, behavior: "instant" });
 }
