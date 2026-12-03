@@ -5633,20 +5633,70 @@ function nsiRenderClipMaker(){
 async function nsiLoadFFmpeg(){
   if(nsiClipState.loaded)return nsiClipState.ffmpeg;
   const status=document.getElementById("nsiClipStatus");
-  status.textContent="Loading free video-processing library. First load needs an internet connection...";
-  const {FFmpeg}=await import("https://esm.sh/@ffmpeg/ffmpeg@0.12.10");
-  const {toBlobURL}=await import("https://esm.sh/@ffmpeg/util@0.12.1");
-  const ffmpeg=new FFmpeg();
-  ffmpeg.on("progress",({progress})=>{const pct=Math.max(0,Math.min(100,Math.round(progress*100)));const s=document.getElementById("nsiClipStatus");if(s)s.textContent="Processing video: "+pct+"%";});
-  const base="https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd";
-  await ffmpeg.load({
-    coreURL:await toBlobURL(base+"/ffmpeg-core.js","text/javascript"),
-    wasmURL:await toBlobURL(base+"/ffmpeg-core.wasm","application/wasm"),
-    workerURL:await toBlobURL(base+"/ffmpeg-core.worker.js","text/javascript")
-  });
-  nsiClipState.ffmpeg=ffmpeg;nsiClipState.loaded=true;return ffmpeg;
-}
+  status.textContent="Loading video engine from a free CDN. Please wait...";
+  let FFmpegClass, utilModule;
+  const moduleSources=[
+    ["https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js",
+     "https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js"],
+    ["https://esm.sh/@ffmpeg/ffmpeg@0.12.10",
+     "https://esm.sh/@ffmpeg/util@0.12.1"]
+  ];
+  let importError;
+  for(const [ffmpegUrl,utilUrl] of moduleSources){
+    try{
+      const ffmpegModule=await import(ffmpegUrl);
+      utilModule=await import(utilUrl);
+      FFmpegClass=ffmpegModule.FFmpeg;
+      if(typeof FFmpegClass!=="function" || typeof utilModule.toBlobURL!=="function"){
+        throw new Error("Video library module was incomplete.");
+      }
+      break;
+    }catch(error){importError=error;}
+  }
+  if(!FFmpegClass){
+    throw new Error("Video engine could not load from either free CDN. Check your internet connection, disable any script/content blocker for this page, and try again. Details: "+(importError?.message||"module download failed"));
+  }
 
+  const ffmpeg=new FFmpegClass();
+  ffmpeg.on("progress",({progress})=>{
+    const pct=Math.max(0,Math.min(100,Math.round((progress||0)*100)));
+    const el=document.getElementById("nsiClipStatus");
+    if(el)el.textContent="Processing video: "+pct+"%";
+  });
+
+  async function makeBlobUrl(url,mime){
+    const response=await fetch(url,{mode:"cors",cache:"force-cache"});
+    if(!response.ok)throw new Error("CDN returned HTTP "+response.status+" for "+url);
+    return URL.createObjectURL(new Blob([await response.arrayBuffer()],{type:mime}));
+  }
+  const cdns=[
+    "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd",
+    "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd"
+  ];
+  let loaded=false, lastError;
+  for(const base of cdns){
+    let coreURL,wasmURL;
+    try{
+      status.textContent="Downloading video engine files...";
+      coreURL=await makeBlobUrl(base+"/ffmpeg-core.js","text/javascript");
+      wasmURL=await makeBlobUrl(base+"/ffmpeg-core.wasm","application/wasm");
+      await ffmpeg.load({coreURL,wasmURL});
+      loaded=true;
+      break;
+    }catch(error){lastError=error;}
+    finally{
+      if(coreURL)URL.revokeObjectURL(coreURL);
+      if(wasmURL)URL.revokeObjectURL(wasmURL);
+    }
+  }
+  if(!loaded){
+    try{await ffmpeg.terminate();}catch(e){}
+    throw new Error("Video engine files could not be downloaded. This is usually a CDN/network or browser security restriction. Try another network or browser. Details: "+(lastError?.message||"download failed"));
+  }
+  nsiClipState.ffmpeg=ffmpeg;
+  nsiClipState.loaded=true;
+  return ffmpeg;
+}
 async function nsiCreateClip(){
   const file=nsiClipState.file;
   const status=document.getElementById("nsiClipStatus");
@@ -5674,7 +5724,8 @@ async function nsiCreateClip(){
     link.href=nsiClipState.outputUrl;link.style.display="inline-block";link.textContent="Download your MP4 clip";
     status.textContent="Clip created successfully. Preview it and download when ready.";
   }catch(error){
-    status.textContent="Could not process this video: "+(error?.message||"Please try another smaller video or browser.");
+    console.error("Next SI Clip Maker error:",error);
+    status.textContent="Clip creation failed: "+(error?.message||"Unknown error. Open the browser console for details.");
   }finally{
     try{await nsiClipState.ffmpeg?.deleteFile(inputName);}catch(e){}
     try{await nsiClipState.ffmpeg?.deleteFile(outputName);}catch(e){}
