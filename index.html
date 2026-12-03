@@ -3389,6 +3389,11 @@ body.light-mode .input-area button:disabled, body.light-mode button:disabled { o
   }
 }
 
+
+/* Productivity tools are part of the dashboard, not the public home page. */
+#toolsDashboard .nsi-extra-category { display:block; margin-top:28px; }
+#toolsDashboard .nsi-extra-category .tools-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; }
+#toolsDashboard .nsi-extra-category .tool-card { width:100%; min-height:150px; text-align:left; }
 </style>
 
 <style>
@@ -3781,9 +3786,6 @@ body.light-mode #toolWorkspace .tool-panel { background: linear-gradient(145deg,
       </div>
     </section>
 
-  </div>
-</section>
-
 <section class="tool-category nsi-extra-category" aria-label="Free Productivity Tools">
       <div class="tool-category-heading"><h2>Free Productivity & Utility Tools</h2><p>Useful browser-based tools. Most run directly on your device; live data tools use free public services.</p></div>
       <div class="tools-grid">
@@ -3803,6 +3805,11 @@ body.light-mode #toolWorkspace .tool-panel { background: linear-gradient(145deg,
         <button class="tool-card" onclick="openTool('notes-maker')"><span class="tool-icon">☷</span><strong>Notes Maker</strong><small>Organize and download study notes.</small></button>
       </div>
     </section>
+
+    </div>
+</section>
+
+
 
     <!-- One isolated workspace is shown at a time -->
 <section id="toolWorkspace" aria-live="polite" style="display:none !important;">
