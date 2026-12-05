@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2950521140706024"
+     crossorigin="anonymous"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -6033,7 +6036,10 @@ if(typeof nsiOriginalOpenTool==="function"){
  window.nsiOptimizeImage=()=>{const f=$('nsiImageFile').files[0];if(!f)return alert('Choose an image first.');const img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{const max=Math.max(1,Number($('nsiImageWidth').value)||1200),scale=Math.min(1,max/img.width),c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);const mime=$('nsiImageFormat').value,q=Math.max(.1,Math.min(1,Number($('nsiImageQuality').value)||.8));c.toBlob(b=>{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='next-si-optimized.'+(mime==='image/png'?'png':mime==='image/webp'?'webp':'jpg');a.click();$('nsiImagePreview').src=u;URL.revokeObjectURL(url);},mime,q);};img.onerror=()=>alert('Could not read this image.');img.src=url;};
  window.nsiWeather=async()=>{const city=$('nsiWeatherCity').value.trim();if(!city)return alert('Enter a city.');set('Finding location…');try{const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language='+lang()+'&format=json').then(r=>r.json());if(!g.results?.length)return set('Location not found.');const x=g.results[0],w=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${x.latitude}&longitude=${x.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code`).then(r=>r.json());set(`${x.name}, ${x.country}\nTemperature: ${w.current.temperature_2m} ${w.current_units.temperature_2m}\nFeels like: ${w.current.apparent_temperature} ${w.current_units.apparent_temperature}\nHumidity: ${w.current.relative_humidity_2m}%\nWind: ${w.current.wind_speed_10m} ${w.current_units.wind_speed_10m}\nWeather code: ${w.current.weather_code}`);}catch(e){set('Weather request failed: '+e.message);}};
  window.nsiConvertCurrency=async()=>{const amount=Number($('nsiAmount').value),from=$('nsiFrom').value.trim().toUpperCase(),to=$('nsiTo').value.trim().toUpperCase();if(!Number.isFinite(amount))return set('Enter a valid amount.');set('Getting rate…');try{const d=await fetch(`https://api.frankfurter.app/latest?amount=${amount}&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`).then(r=>r.json());if(!d.rates||!d.rates[to])throw Error(d.message||'Currency code not supported.');set(`${amount} ${from} = ${d.rates[to]} ${to}\nRate date: ${d.date}`);}catch(e){set('Conversion failed: '+e.message);}};
- window.nsiRunCode=()=>{const html=$('nsiCodeHtml').value,css=$('nsiCodeCss').value,js=$('nsiCodeJs').value;const doc=`<!doctype html><html><head><meta charset="utf-8"><style>${css.replace(/<\/style/gi,'')}</style></head><body>${html}<script>${js.replace(/<\/script/gi,'')}</scr`+`ipt>
+ window.nsiRunCode=()=>{const html=$('nsiCodeHtml').value,css=$('nsiCodeCss').value,js=$('nsiCodeJs').value;const doc=`<!doctype html><html><head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2950521140706024"
+     crossorigin="anonymous"></script>
+<meta charset="utf-8"><style>${css.replace(/<\/style/gi,'')}</style></head><body>${html}<script>${js.replace(/<\/script/gi,'')}</scr`+`ipt>
 
 </body></html>`;$('nsiCodePreview').srcdoc=doc;};
  window.nsiTextAction=action=>{const v=$('nsiTextInput').value;let out='';if(action==='count')out=`Words: ${(v.trim().match(/\S+/g)||[]).length}\nCharacters: ${v.length}\nCharacters (no spaces): ${v.replace(/\s/g,'').length}\nLines: ${v? v.split(/\r?\n/).length:0}`;if(action==='upper')out=v.toLocaleUpperCase();if(action==='lower')out=v.toLocaleLowerCase();if(action==='clean')out=v.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();set(out);};
