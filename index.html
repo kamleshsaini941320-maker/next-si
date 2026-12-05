@@ -3801,6 +3801,7 @@ body.light-mode .nsi-tool-no-results{color:#52677f;background:#fff;border-color:
       <div class="tool-category-heading"><h2>Video Studio</h2><p>Upload videos and create short clips.</p></div>
       <div class="tools-grid">
         <button class="tool-card" onclick="openTool('video-clip-maker')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 5v14M16 5v14M3 9h5M16 15h5"/></svg></span><strong>AI Clip Maker</strong><small>Upload a video and trim a selected clip. AI highlights will be added later.</small></button>
+        <button class="tool-card" onclick="openTool('ai-video-generator')"><span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg></span><strong>AI Video Generator</strong><small>Create a short video from a text prompt.</small></button>
 
       </div>
     </section>
@@ -4289,6 +4290,7 @@ const nextSIToolDetails = {
   "image-video": ["Image to Video","This workspace will animate images after a video service is connected."],
   "video-script": ["Video Script Generator","This tool will help draft video scripts. Its AI connection will be added separately."],
   "video-clip-maker": ["NSI AI Clip Maker","Create a short video clip by choosing the start and end time. Automatic AI highlights will be added in a later version."],
+  "ai-video-generator": ["AI Video Generator","Create a short video from a text prompt using the connected Next SI Worker."],
   "website-generator": ["Website Generator","This workspace will help create website projects. Its tool-specific interface and connection will be added separately."],
   "html-generator": ["HTML Generator","This workspace will generate HTML after its tool interface is connected."],
   "css-generator": ["CSS Generator","This workspace will generate CSS after its tool interface is connected."],
@@ -6037,9 +6039,11 @@ if(typeof nsiOriginalOpenTool==="function"){
  window.nsiWeather=async()=>{const city=$('nsiWeatherCity').value.trim();if(!city)return alert('Enter a city.');set('Finding location…');try{const g=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(city)+'&count=1&language='+lang()+'&format=json').then(r=>r.json());if(!g.results?.length)return set('Location not found.');const x=g.results[0],w=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${x.latitude}&longitude=${x.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,wind_speed_10m,weather_code`).then(r=>r.json());set(`${x.name}, ${x.country}\nTemperature: ${w.current.temperature_2m} ${w.current_units.temperature_2m}\nFeels like: ${w.current.apparent_temperature} ${w.current_units.apparent_temperature}\nHumidity: ${w.current.relative_humidity_2m}%\nWind: ${w.current.wind_speed_10m} ${w.current_units.wind_speed_10m}\nWeather code: ${w.current.weather_code}`);}catch(e){set('Weather request failed: '+e.message);}};
  window.nsiConvertCurrency=async()=>{const amount=Number($('nsiAmount').value),from=$('nsiFrom').value.trim().toUpperCase(),to=$('nsiTo').value.trim().toUpperCase();if(!Number.isFinite(amount))return set('Enter a valid amount.');set('Getting rate…');try{const d=await fetch(`https://api.frankfurter.app/latest?amount=${amount}&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`).then(r=>r.json());if(!d.rates||!d.rates[to])throw Error(d.message||'Currency code not supported.');set(`${amount} ${from} = ${d.rates[to]} ${to}\nRate date: ${d.date}`);}catch(e){set('Conversion failed: '+e.message);}};
  window.nsiRunCode=()=>{const html=$('nsiCodeHtml').value,css=$('nsiCodeCss').value,js=$('nsiCodeJs').value;const doc=`<!doctype html><html><head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2950521140706024"
-     crossorigin="anonymous"></script>
+
 <meta charset="utf-8"><style>${css.replace(/<\/style/gi,'')}</style></head><body>${html}<script>${js.replace(/<\/script/gi,'')}</scr`+`ipt>
+
+
+
 
 </body></html>`;$('nsiCodePreview').srcdoc=doc;};
  window.nsiTextAction=action=>{const v=$('nsiTextInput').value;let out='';if(action==='count')out=`Words: ${(v.trim().match(/\S+/g)||[]).length}\nCharacters: ${v.length}\nCharacters (no spaces): ${v.replace(/\s/g,'').length}\nLines: ${v? v.split(/\r?\n/).length:0}`;if(action==='upper')out=v.toLocaleUpperCase();if(action==='lower')out=v.toLocaleLowerCase();if(action==='clean')out=v.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();set(out);};
@@ -6116,5 +6120,147 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
 })();
 </script>
 
+<script id="nsi-agnes-worker-connect">
+(() => {
+  "use strict";
+  const WORKER = "https://next-si-ai.kamleshsaini941320.workers.dev";
+  let videoPollTimer = null;
+  let activeVideoId = null;
+  const byId = id => document.getElementById(id);
+  const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  async function workerJSON(url, options = {}) {
+    const response = await fetch(url, options);
+    const raw = await response.text();
+    let data;
+    try { data = JSON.parse(raw); } catch { throw new Error("Worker ने JSON response नहीं दिया। कृपया बाद में कोशिश करें।"); }
+    if (!response.ok) throw new Error(data.error || ("Request failed (" + response.status + ")"));
+    return data;
+  }
+  function mountApp(id, html) {
+    const panel = document.querySelector("#toolWorkspace .tool-panel");
+    if (!panel) return null;
+    panel.querySelector("#nsiAgnesApp")?.remove();
+    const app = document.createElement("div");
+    app.id = "nsiAgnesApp";
+    app.className = "nsi-tool-app";
+    app.innerHTML = html;
+    panel.appendChild(app);
+    return app;
+  }
+  function renderImageGenerator() {
+    const app = mountApp("image-generator", `
+      <label for="nsiAgnesImagePrompt">Image description / Prompt</label>
+      <textarea id="nsiAgnesImagePrompt" maxlength="1800" placeholder="Describe the image you want to create..."></textarea>
+      <div class="nsi-tool-row"><button type="button" id="nsiAgnesImageRun">Generate Image</button><span class="nsi-tool-note">Maximum 1800 characters. Your prompt is sent securely to the Next SI Worker.</span></div>
+      <p class="nsi-tool-note" id="nsiAgnesImageStatus" role="status" aria-live="polite">Ready to create an image.</p>
+      <div id="nsiAgnesImageOutput" aria-live="polite"></div>`);
+    if (!app) return;
+    byId("nsiAgnesImageRun").addEventListener("click", async () => {
+      const prompt = byId("nsiAgnesImagePrompt").value.trim();
+      const status = byId("nsiAgnesImageStatus");
+      const button = byId("nsiAgnesImageRun");
+      const output = byId("nsiAgnesImageOutput");
+      if (!prompt) { status.textContent = "पहले image का description लिखें।"; return; }
+      if (prompt.length > 1800) { status.textContent = "Prompt 1800 characters से छोटा रखें।"; return; }
+      button.disabled = true; output.innerHTML = ""; status.textContent = "Image बन रही है… इसमें कुछ समय लग सकता है।";
+      try {
+        const data = await workerJSON(WORKER + "/image-generate", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt })
+        });
+        const src = data.imageData || data.imageUrl;
+        if (!src) throw new Error("Worker से image URL नहीं मिला।");
+        const img = document.createElement("img");
+        img.className = "nsi-preview-img"; img.alt = "Generated by Next SI"; img.src = src;
+        output.appendChild(img);
+        if (data.imageUrl) {
+          const link = document.createElement("a"); link.href = data.imageUrl; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "Open / Download Image"; link.style.display = "inline-block"; link.style.marginTop = "12px"; link.style.color = "#70b7ff"; output.appendChild(link);
+        }
+        status.textContent = "Image successfully generated.";
+      } catch (error) {
+        console.error("Next SI image worker error:", error);
+        status.textContent = error.message || "Image generation failed.";
+      } finally { button.disabled = false; }
+    });
+  }
+  function stopVideoPolling() {
+    if (videoPollTimer) clearTimeout(videoPollTimer);
+    videoPollTimer = null;
+  }
+  function renderVideoGenerator() {
+    stopVideoPolling(); activeVideoId = null;
+    const app = mountApp("ai-video-generator", `
+      <label for="nsiAgnesVideoPrompt">Video description / Prompt</label>
+      <textarea id="nsiAgnesVideoPrompt" maxlength="1500" placeholder="Describe the scene, movement, style and camera view..."></textarea>
+      <div class="nsi-tool-row">
+        <label>Duration<select id="nsiAgnesVideoSeconds"><option value="5">5 seconds</option><option value="8">8 seconds</option></select></label>
+        <label>Aspect ratio<select id="nsiAgnesVideoRatio"><option value="16:9">Landscape 16:9</option><option value="9:16">Portrait 9:16</option><option value="1:1">Square 1:1</option><option value="4:3">4:3</option><option value="3:4">3:4</option></select></label>
+      </div>
+      <button type="button" id="nsiAgnesVideoRun">Generate Video</button>
+      <p class="nsi-tool-note" id="nsiAgnesVideoStatus" role="status" aria-live="polite">Video generation runs asynchronously. Keep this page open while it is processing.</p>
+      <div id="nsiAgnesVideoOutput" aria-live="polite"></div>`);
+    if (!app) return;
+    byId("nsiAgnesVideoRun").addEventListener("click", async () => {
+      const prompt = byId("nsiAgnesVideoPrompt").value.trim();
+      const status = byId("nsiAgnesVideoStatus");
+      const button = byId("nsiAgnesVideoRun");
+      const output = byId("nsiAgnesVideoOutput");
+      if (!prompt) { status.textContent = "पहले video का description लिखें।"; return; }
+      if (prompt.length > 1500) { status.textContent = "Prompt 1500 characters से छोटा रखें।"; return; }
+      stopVideoPolling(); activeVideoId = null; output.innerHTML = ""; button.disabled = true;
+      status.textContent = "Video request भेजी जा रही है…";
+      try {
+        const data = await workerJSON(WORKER + "/video/generate", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt, seconds: Number(byId("nsiAgnesVideoSeconds").value), aspect_ratio: byId("nsiAgnesVideoRatio").value })
+        });
+        if (!data.video_id) throw new Error("Worker ने video job ID नहीं लौटाई।");
+        activeVideoId = data.video_id;
+        status.textContent = "Video queued है। अब status check होगा…";
+        button.disabled = false;
+        pollVideoStatus(data.video_id, 0);
+      } catch (error) {
+        console.error("Next SI video worker error:", error);
+        status.textContent = error.message || "Video generation failed.";
+        button.disabled = false;
+      }
+    });
+  }
+  async function pollVideoStatus(videoId, attempts) {
+    if (activeVideoId !== videoId || !byId("nsiAgnesVideoStatus")) return;
+    const status = byId("nsiAgnesVideoStatus");
+    if (attempts >= 45) { status.textContent = "Video अभी तैयार नहीं हुआ। कुछ देर बाद फिर से Video Status जाँचें।"; return; }
+    try {
+      const data = await workerJSON(WORKER + "/video/status?video_id=" + encodeURIComponent(videoId), { method: "GET" });
+      if (activeVideoId !== videoId) return;
+      const state = String(data.status || "processing").toLowerCase();
+      if (data.videoUrl) {
+        const video = document.createElement("video");
+        video.controls = true; video.playsInline = true; video.src = data.videoUrl; video.style.width = "100%"; video.style.maxHeight = "520px"; video.style.borderRadius = "14px";
+        const link = document.createElement("a"); link.href = data.videoUrl; link.target = "_blank"; link.rel = "noopener noreferrer"; link.download = "next-si-generated-video.mp4"; link.textContent = "Open / Download Video"; link.style.display = "inline-block"; link.style.marginTop = "12px"; link.style.color = "#70b7ff";
+        byId("nsiAgnesVideoOutput").replaceChildren(video, link);
+        status.textContent = "Video तैयार है!"; return;
+      }
+      if (["failed", "error", "cancelled", "canceled"].includes(state)) { status.textContent = data.error || "Video generation पूरा नहीं हो पाया। बाद में फिर कोशिश करें।"; return; }
+      const progress = Number.isFinite(Number(data.progress)) ? " (" + Math.round(Number(data.progress)) + "%)" : "";
+      status.textContent = "Video processing में है: " + state + progress + " — कृपया प्रतीक्षा करें…";
+      videoPollTimer = setTimeout(() => pollVideoStatus(videoId, attempts + 1), 8000);
+    } catch (error) {
+      console.warn("Next SI video status check:", error);
+      status.textContent = (error.message || "Status check असफल हुआ।") + " दोबारा जाँच रहे हैं…";
+      videoPollTimer = setTimeout(() => pollVideoStatus(videoId, attempts + 1), 12000);
+    }
+  }
+  const previousOpenTool = window.openTool;
+  window.openTool = function(toolId) {
+    if (toolId !== "ai-video-generator") stopVideoPolling();
+    if (typeof previousOpenTool === "function") previousOpenTool.apply(this, arguments);
+    if (toolId === "image-generator") renderImageGenerator();
+    if (toolId === "ai-video-generator") renderVideoGenerator();
+    if (toolId !== "image-generator" && toolId !== "ai-video-generator") byId("nsiAgnesApp")?.remove();
+  };
+  const previousBack = window.backToTools;
+  if (typeof previousBack === "function") window.backToTools = function() { stopVideoPolling(); activeVideoId = null; return previousBack.apply(this, arguments); };
+})();
+</script>
 </body>
 </html>
