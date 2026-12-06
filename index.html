@@ -144,7 +144,6 @@ header p {
     padding: 12px 10px;
     font-size: 13px;
   }
-
 .main {
   display: flex;
   flex-direction: column;
@@ -4249,6 +4248,44 @@ pre,code,.code-editor,.monaco-editor,.CodeMirror,.terminal,.preview-frame,iframe
 body{color-scheme:light!important;}
 </style>
 
+
+<style id="nsi-home-identity-update">
+.welcome-banner { position:relative !important; }
+.nsi-home-mark {
+  position:absolute; z-index:2; top:78px; right:clamp(24px,5vw,62px);
+  width:94px; height:94px; opacity:0; transform:translateY(-18px) scale(.82);
+  animation:nsiMarkEntrance .95s cubic-bezier(.2,.8,.2,1) .18s forwards;
+  filter:drop-shadow(0 10px 24px rgba(101,230,210,.2));
+}
+.nsi-home-mark svg { display:block; width:100%; height:100%; }
+@keyframes nsiMarkEntrance { 0%{opacity:0;transform:translateY(-18px) scale(.82) rotate(-9deg)} 70%{opacity:1;transform:translateY(3px) scale(1.04) rotate(2deg)} 100%{opacity:1;transform:translateY(0) scale(1) rotate(0)} }
+.welcome-banner h1 { font-size:clamp(36px,4.2vw,48px) !important; letter-spacing:-1.2px !important; margin-top:18px !important; }
+.welcome-banner h1 span { background:none !important; color:inherit !important; }
+.hero-features { display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)); width:min(760px,100%); gap:11px !important; margin-top:25px !important; }
+.hero-features span { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:76px; padding:12px 10px !important; border-radius:15px !important; text-align:center; background:rgba(255,255,255,.075) !important; border:1px solid rgba(143,214,216,.28) !important; }
+.hero-features b { font-size:13px; line-height:1.35; color:inherit; }
+.hero-features small { margin-top:5px; font-size:10px; line-height:1.35; font-weight:500; opacity:.78; }
+body.light-mode .hero-features span { background:linear-gradient(145deg,#fff,#eff8f5) !important; border-color:#d5e8e4 !important; box-shadow:0 8px 22px rgba(42,92,92,.07); }
+body.light-mode .hero-features b { color:#24545b; }
+body.light-mode .hero-features small { color:#5c7277; }
+@media(max-width:700px) {
+ .nsi-home-mark { top:84px; right:18px; width:62px; height:62px; }
+ .welcome-banner h1 { font-size:34px !important; margin-top:24px !important; }
+ .welcome-banner .hero-kicker { padding-right:48px; padding-left:48px; }
+ .welcome-banner .hero-description { max-width:520px; padding:0 5px; }
+ .hero-features { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px !important; margin-top:20px !important; }
+ .hero-features span { min-height:68px; padding:9px 7px !important; }
+ .hero-features b { font-size:12px; }
+ .hero-features small { font-size:9px; }
+}
+@media(max-width:380px) {
+ .nsi-home-mark { top:82px; right:13px; width:52px; height:52px; }
+ .welcome-banner h1 { font-size:31px !important; }
+ .welcome-banner .hero-kicker { letter-spacing:1.2px !important; }
+}
+@media(prefers-reduced-motion:reduce) { .nsi-home-mark { animation:none; opacity:1; transform:none; } }
+</style>
+
 </head>
 
 <body class="light-mode">
@@ -4258,6 +4295,15 @@ body{color-scheme:light!important;}
     <button type="button" onclick="showContact()">Contact Us</button>
     <button type="button" onclick="showPrivacy()">Privacy Policy</button>
   </nav>
+
+  <div class="nsi-home-mark" aria-label="Next SI NS logo">
+    <svg viewBox="0 0 100 100" role="img" aria-hidden="true">
+      <defs><linearGradient id="nsiMarkGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#65e6d2"/><stop offset="1" stop-color="#a8c5ff"/></linearGradient></defs>
+      <rect x="4" y="4" width="92" height="92" rx="28" fill="rgba(255,255,255,.08)" stroke="url(#nsiMarkGradient)" stroke-width="2.5"/>
+      <path d="M23 70V30h8l22 27V30h9v40h-8L32 43v27z" fill="url(#nsiMarkGradient)"/>
+      <path d="M77 39c-4-5-17-6-20 1-4 9 18 8 18 19 0 12-19 16-30 7" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+  </div>
 
   <div class="india-badge">
   <svg class="india-flag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24" role="img" aria-label="Indian national flag">
@@ -4285,16 +4331,17 @@ body{color-scheme:light!important;}
   <span>INDIAN AI PLATFORM</span>
 </div>
 
-  <h1>Welcome to <span>Next SI</span></h1>
+  <h1>Next SI</h1>
 
   <p class="hero-kicker">Your AI-Powered Workspace</p>
 
   <p class="hero-description">Explore the future of artificial intelligence. Get clear answers, learn new skills and bring your ideas to life.</p>
 
-  <div class="hero-features" aria-label="Platform features">
-    <span>Smart AI Assistant</span>
-    <span>Learning & Research</span>
-    <span>Ideas & Creativity</span>
+  <div class="hero-features" aria-label="Next SI highlights">
+    <span><b>No Sign-Up</b><small>Start exploring easily</small></span>
+    <span><b>100% Free</b><small>Explore without a fee</small></span>
+    <span><b>Future-Ready AI</b><small>Built for what comes next</small></span>
+    <span><b>All in One Place</b><small>Tools, learning & ideas</small></span>
   </div>
 
   <button class="start-btn" onclick="showDashboard()">
