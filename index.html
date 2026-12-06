@@ -6288,8 +6288,29 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
     }
   };
   const languageNames = {en:"English",hi:"Hindi",bn:"Bengali",ta:"Tamil",te:"Telugu",ur:"Urdu",es:"Spanish",fr:"French",ar:"Arabic"};
+  function extractWorkerText(data) {
+    // Accept plain text and common Gemini, Groq, and Cloudflare response shapes.
+    const values = [data?.answer, data?.response, data?.output, data?.text, data?.result];
+    for (const value of values) {
+      if (typeof value === "string" && value.trim()) return value.trim();
+      if (!value || typeof value !== "object") continue;
+      if (typeof value.text === "string" && value.text.trim()) return value.text.trim();
+      if (typeof value.output_text === "string" && value.output_text.trim()) return value.output_text.trim();
+      const gemini = value.candidates?.flatMap(c => c?.content?.parts || [])
+        .map(p => p?.text || "").filter(Boolean).join("\n");
+      if (gemini) return gemini.trim();
+      const groq = value.choices?.map(c => c?.message?.content || c?.text || "")
+        .filter(Boolean).join("\n");
+      if (groq) return groq.trim();
+      if (typeof value.response === "string" && value.response.trim()) return value.response.trim();
+    }
+    return "";
+  }
   function stripFences(v) {
-    return String(v || "").trim().replace(/^```[a-z0-9_-]*\s*/i, "").replace(/\s*```$/, "").trim();
+    return String(v || "").trim()
+      .replace(/^```[a-z0-9_+.-]*\s*/i, "")
+      .replace(/\s*```$/, "")
+      .trim();
   }
   function renderCodeTool(toolId) {
     const cfg = configs[toolId];
@@ -6344,8 +6365,11 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
         const raw = await response.text();
         let data; try { data = JSON.parse(raw); } catch { throw new Error("Worker से valid JSON response नहीं मिला।"); }
         if (!response.ok) throw new Error(data.error || data.details || ("Worker request failed (" + response.status + ")"));
-        result = stripFences(data.answer ?? data.response ?? data.output ?? data.text ?? "");
-        if (!result || result.length < 8) throw new Error("Worker से code नहीं मिला। Prompt बदलकर फिर कोशिश करें।");
+        result = stripFences(extractWorkerText(data));
+        if (!result || result.length < 8) {
+          const keys = data && typeof data === "object" ? Object.keys(data).join(", ") : "unknown";
+          throw new Error("Worker ने usable code/text नहीं भेजा। Response fields: " + (keys || "none") + ". Worker response जाँचें।");
+        }
         if (cfg.kind === "website" && !/<html[\s>]/i.test(result)) throw new Error("Complete HTML page नहीं मिला। कृपया फिर कोशिश करें।");
         $("nsiCodeOutput").textContent = result;
         $("nsiCodeCopy").disabled = false; $("nsiCodeDownload").disabled = false;
