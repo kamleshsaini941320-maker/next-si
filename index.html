@@ -4050,6 +4050,118 @@ body.light-mode #toolsDashboard .nsi-dashboard-search{background:#fff!important}
  #toolsDashboard .tool-card .tool-icon{width:42px!important;height:42px!important}
  #toolsDashboard .tool-category{margin-top:16px;padding:14px!important;border-radius:18px!important}
 }
+
+/* === Next SI Dashboard Settings: final visibility + layering fix === */
+#toolsDashboard {
+  overflow: visible !important;
+}
+#toolsDashboard .tools-wrap,
+#toolsDashboard .tools-top,
+#toolsDashboard .tools-actions,
+#toolsDashboard .dashboard-settings-wrap {
+  overflow: visible !important;
+}
+#toolsDashboard .tools-top {
+  position: relative !important;
+  z-index: 100000 !important;
+}
+#toolsDashboard .tools-actions {
+  position: relative !important;
+  z-index: 100001 !important;
+}
+#toolsDashboard .dashboard-settings-wrap {
+  position: relative !important;
+  z-index: 100002 !important;
+  flex: 0 0 auto !important;
+}
+#toolsDashboard .dashboard-settings-btn {
+  position: relative !important;
+  z-index: 100003 !important;
+  flex: 0 0 48px !important;
+  cursor: pointer !important;
+}
+#toolsDashboard .dashboard-settings-menu {
+  position: absolute !important;
+  z-index: 2147483000 !important;
+  width: min(280px, calc(100vw - 24px)) !important;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 13px !important;
+  border-radius: 16px !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.38) !important;
+  pointer-events: auto !important;
+}
+#toolsDashboard .dashboard-settings-menu[hidden] {
+  display: none !important;
+}
+#toolsDashboard .dashboard-settings-menu .nsi-language-select,
+#toolsDashboard .dashboard-settings-menu .tools-theme-btn,
+#toolsDashboard .dashboard-settings-menu .dashboard-home-btn {
+  width: 100% !important;
+  min-height: 44px !important;
+  flex: 0 0 auto !important;
+}
+@media (max-width: 600px) {
+  #toolsDashboard .tools-top {
+    align-items: flex-start !important;
+    overflow: visible !important;
+  }
+  #toolsDashboard .tools-actions {
+    width: auto !important;
+    margin-left: auto !important;
+    justify-content: flex-end !important;
+  }
+  #toolsDashboard .dashboard-settings-menu {
+    width: min(280px, calc(100vw - 24px)) !important;
+  }
+}
+
+</style>
+
+
+<style id="nsi-light-green-lavender-theme">
+/* Next SI — soft sage green + lavender premium theme */
+:root{
+ --nsi-palette-green:#e7f4e9;
+ --nsi-palette-green-2:#d6eadb;
+ --nsi-palette-lavender:#f0eafa;
+ --nsi-palette-lavender-2:#e5daf5;
+ --nsi-palette-ink:#263448;
+ --nsi-palette-muted:#657286;
+ --nsi-palette-border:#d9e2df;
+ --nsi-palette-accent:#718f7a;
+ --nsi-palette-purple:#8974ad;
+}
+html,body{background:#f7faf8!important;color:var(--nsi-palette-ink)!important}
+body{background:linear-gradient(135deg,#f6fbf7 0%,#f7f4fc 52%,#f3f8f4 100%) fixed!important;color:var(--nsi-palette-ink)!important}
+header,.topbar,.navbar{background:rgba(248,251,249,.94)!important;color:var(--nsi-palette-ink)!important;border-color:var(--nsi-palette-border)!important;box-shadow:0 5px 22px rgba(76,91,86,.07)!important}
+header h1,header h2,header p,.welcome h1,.welcome h2,.welcome h3,.welcome p,.about-container h1,.about-container h2,#contactPage h1,#contactPage h2{color:var(--nsi-palette-ink)!important}
+.sidebar{background:linear-gradient(165deg,#e4f1e7 0%,#eee8f8 100%)!important;border-color:#d6e1dc!important;box-shadow:5px 0 24px rgba(72,91,82,.08)!important}
+.sidebar-brand h2,.sidebar-brand p,.sidebar-heading{color:#344657!important}
+.sidebar button,.sidebar a{background:rgba(255,255,255,.64)!important;color:#344657!important;border:1px solid #d8e2dc!important}
+.sidebar button:hover,.sidebar button:focus-visible,.sidebar a:hover{background:#dceee0!important;color:#263d32!important;border-color:#b9d4c0!important}
+#toolsDashboard,#toolWorkspace,#chatDashboard,#homePage,#aboutPage,#contactPage{color:var(--nsi-palette-ink)!important}
+#toolsDashboard .tools-top,.tools-top{background:linear-gradient(115deg,#e3f2e6 0%,#eee7f8 100%)!important;border:1px solid #d8e3dc!important;box-shadow:0 14px 36px rgba(79,91,87,.09)!important}
+#toolsDashboard .tools-top h1,#toolsDashboard .tools-top h2,#toolsDashboard .tools-top p,.tool-category-heading h2,.tool-category-heading p{color:var(--nsi-palette-ink)!important}
+.tool-card,.tool-category,.tool-panel,.tool-workspace-card,.card,.about-container,.contact-container,.welcome,.dashboard-settings-menu,.modal-content,.modal-card{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(241,248,243,.94))!important;color:var(--nsi-palette-ink)!important;border-color:var(--nsi-palette-border)!important;box-shadow:0 10px 28px rgba(68,83,77,.07)!important}
+.tool-card:nth-child(even){background:linear-gradient(145deg,#fff 0%,#f1ebfa 100%)!important}
+.tool-card:nth-child(odd){background:linear-gradient(145deg,#fff 0%,#eaf5ec 100%)!important}
+.tool-card strong,.tool-card h3,.tool-card p,.tool-card small,.tool-panel h1,.tool-panel h2,.tool-panel h3,.tool-panel label,.tool-panel p{color:var(--nsi-palette-ink)!important}
+button,.btn,.primary-btn,.action-btn,input[type=submit]{background:linear-gradient(120deg,#dcefe0,#e9e0f6)!important;color:#2d3d3b!important;border:1px solid #cbdcd1!important;box-shadow:0 4px 12px rgba(93,111,101,.08)!important}
+button:hover,.btn:hover,.primary-btn:hover,.action-btn:hover,input[type=submit]:hover{background:linear-gradient(120deg,#cce5d2,#ddcff0)!important;color:#263b35!important}
+button.secondary,.secondary,.btn-secondary{background:#f0eafa!important;color:#51446b!important;border-color:#ded3ef!important}
+input,textarea,select,.tool-panel input,.tool-panel textarea,.tool-panel select{background:#fff!important;color:#29384a!important;border:1px solid #d5dfdb!important}
+input::placeholder,textarea::placeholder{color:#89939e!important}
+.dashboard-settings-menu{background:#fff!important;border:1px solid #d9e2de!important}
+.dashboard-settings-menu button{background:#f5f8f6!important;color:#344657!important}
+hr,.sidebar-divider{border-color:#dbe4df!important;background:#dbe4df!important}
+footer{background:#eaf2ec!important;color:#526358!important;border-color:#d8e3dc!important}
+/* Keep code editors and generated previews readable and unchanged. */
+pre,code,.code-editor,.monaco-editor,.CodeMirror,.terminal,.preview-frame,iframe{color:inherit}
+@media(max-width:700px){body{background:linear-gradient(160deg,#f6fbf7,#f5f0fb)!important}.sidebar{box-shadow:0 8px 24px rgba(72,91,82,.08)!important}}
 </style>
 
 </head>
@@ -5532,20 +5644,61 @@ function filterSidebarChats() {
 
 window.addEventListener("DOMContentLoaded", loadChatHistory);
 function toggleDashboardSettings(event) {
-  if (event) event.stopPropagation();
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
   const menu = document.getElementById("dashboardSettingsMenu");
   const toggle = document.getElementById("dashboardSettingsToggle");
-  if (!menu || !toggle) return;
-  const opening = menu.hidden;
-  menu.hidden = !opening;
-  toggle.setAttribute("aria-expanded", opening ? "true" : "false");
+  const wrap = toggle && toggle.closest(".dashboard-settings-wrap");
+  if (!menu || !toggle || !wrap) return;
+
+  if (!menu.hidden) {
+    closeDashboardSettings();
+    return;
+  }
+
+  menu.hidden = false;
+  menu.style.display = "flex";
+  toggle.setAttribute("aria-expanded", "true");
+
+  // Keep the menu anchored to its settings button. The dashboard/header
+  // overflow is made visible by the final CSS below.
+  requestAnimationFrame(() => {
+    if (menu.hidden) return;
+    const wrapRect = wrap.getBoundingClientRect();
+    const menuHeight = Math.min(menu.scrollHeight || 220, Math.max(180, window.innerHeight - 24));
+    menu.style.position = "absolute";
+    menu.style.width = Math.min(280, Math.max(220, window.innerWidth - 24)) + "px";
+    menu.style.left = "auto";
+    menu.style.right = "0";
+    menu.style.zIndex = "2147483000";
+    menu.style.maxHeight = Math.max(180, window.innerHeight - 24) + "px";
+    menu.style.overflowY = "auto";
+
+    if (wrapRect.bottom + 10 + menuHeight > window.innerHeight - 12) {
+      menu.style.top = "auto";
+      menu.style.bottom = "calc(100% + 10px)";
+    } else {
+      menu.style.top = "calc(100% + 10px)";
+      menu.style.bottom = "auto";
+    }
+  });
 }
+
 function closeDashboardSettings() {
   const menu = document.getElementById("dashboardSettingsMenu");
   const toggle = document.getElementById("dashboardSettingsToggle");
-  if (menu) menu.hidden = true;
+  if (menu) {
+    menu.hidden = true;
+    menu.style.display = "none";
+    ["position", "width", "left", "right", "top", "bottom", "zIndex", "maxHeight", "overflowY"].forEach(prop => {
+      menu.style.removeProperty(prop.replace(/[A-Z]/g, m => "-" + m.toLowerCase()));
+    });
+  }
   if (toggle) toggle.setAttribute("aria-expanded", "false");
 }
+
 document.addEventListener("click", function(event) {
   const wrap = document.querySelector(".dashboard-settings-wrap");
   if (wrap && !wrap.contains(event.target)) closeDashboardSettings();
@@ -5553,6 +5706,8 @@ document.addEventListener("click", function(event) {
 document.addEventListener("keydown", function(event) {
   if (event.key === "Escape") closeDashboardSettings();
 });
+window.addEventListener("resize", closeDashboardSettings);
+window.addEventListener("scroll", closeDashboardSettings, true);
 
 /* Next SI language preference and interface translations */
 const nextSILanguageNames = {en:"English",hi:"Hindi",bn:"Bengali",ta:"Tamil",te:"Telugu",ur:"Urdu",es:"Spanish",fr:"French",ar:"Arabic"};
@@ -6509,7 +6664,8 @@ if(typeof nsiOriginalOpenTool==="function"){
  window.nsiConvertCurrency=async()=>{const amount=Number($('nsiAmount').value),from=$('nsiFrom').value.trim().toUpperCase(),to=$('nsiTo').value.trim().toUpperCase();if(!Number.isFinite(amount))return set('Enter a valid amount.');set('Getting rate…');try{const d=await fetch(`https://api.frankfurter.app/latest?amount=${amount}&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`).then(r=>r.json());if(!d.rates||!d.rates[to])throw Error(d.message||'Currency code not supported.');set(`${amount} ${from} = ${d.rates[to]} ${to}\nRate date: ${d.date}`);}catch(e){set('Conversion failed: '+e.message);}};
  window.nsiRunCode=()=>{const html=$('nsiCodeHtml').value,css=$('nsiCodeCss').value,js=$('nsiCodeJs').value;const doc=`<!doctype html><html><head>
 
-<meta charset="utf-8"><style>${css.replace(/<\/style/gi,'')}</style></head><body>${html}<script>${js.replace(/<\/script/gi,'')}</scr`+`ipt>
+<meta charset="utf-8"><style>${css.replace(/<\/style/gi,'')}
+</style></head><body>${html}<script>${js.replace(/<\/script/gi,'')}</scr`+`ipt>
 
 
 
