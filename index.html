@@ -3657,6 +3657,227 @@ body.light-mode .nsi-tool-no-results{color:#52677f;background:#fff;border-color:
 @media(max-width:600px){.nsi-dashboard-search{min-height:54px;padding:0 13px;border-radius:14px}.nsi-dashboard-search kbd{display:none}.nsi-dashboard-search input{font-size:14px!important}}
 </style>
 
+
+<style id="nsi-website-code-mobile-fix">
+/* Next SI Website & Code Studio — responsive desktop/mobile workspace */
+#toolWorkspace,
+#toolWorkspace .tools-wrap,
+#toolWorkspace .tool-panel,
+#toolWorkspace .nsi-tool-app,
+#toolWorkspace .document-tool-form {
+  min-width: 0;
+  max-width: 100%;
+}
+#toolWorkspace .tool-panel {
+  width: 100%;
+  overflow: hidden;
+}
+#nsiWebsiteGeneratorApp,
+#nsiCodeStudioApp {
+  width: 100%;
+  min-width: 0;
+}
+#nsiWebsiteGeneratorApp .document-tool-form,
+#nsiCodeStudioApp .document-tool-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+#nsiWebsiteGeneratorApp textarea,
+#nsiCodeStudioApp textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 112px;
+  padding: 13px 14px;
+  border: 1px solid var(--nsi-border, #6b7280);
+  border-radius: 12px;
+  background: var(--nsi-black-card, #211f1b);
+  color: var(--nsi-white, #fff);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.55;
+  box-sizing: border-box;
+}
+#nsiWebsiteGeneratorApp textarea:focus,
+#nsiCodeStudioApp textarea:focus {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+#nsiWebsiteGeneratorApp .document-tool-actions,
+#nsiCodeStudioApp .document-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  width: 100%;
+}
+#nsiWebsiteGeneratorApp .document-tool-actions button,
+#nsiCodeStudioApp .document-tool-actions button {
+  flex: 1 1 135px;
+  min-width: 0;
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#nsiWebsiteGeneratorApp .nsi-website-preview-wrap {
+  width: 100%;
+  min-width: 0;
+  margin-top: 14px;
+  overflow: hidden;
+}
+#nsiWebsiteGeneratorApp .nsi-website-preview-wrap h3 {
+  margin: 0 0 10px;
+}
+#nsiWebsiteGeneratorApp #nsiCodePreview {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
+  height: 480px;
+  min-height: 360px !important;
+  background: #fff;
+  box-sizing: border-box;
+}
+#nsiWebsiteGeneratorApp details,
+#nsiCodeStudioApp details {
+  min-width: 0;
+  max-width: 100%;
+}
+#nsiWebsiteGeneratorApp pre,
+#nsiCodeStudioApp pre {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  max-height: 55vh !important;
+  overflow: auto !important;
+  white-space: pre !important;
+  overflow-wrap: normal !important;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+}
+#nsiCodeStatus {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+@media (max-width: 700px) {
+  #toolWorkspace {
+    padding: 16px 10px !important;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  #toolWorkspace .tool-panel {
+    width: 100%;
+    max-width: 100%;
+    margin: 14px auto;
+    padding: 14px !important;
+    border-radius: 14px;
+  }
+  #toolWorkspace .tool-panel h2,
+  #toolWorkspace .tool-panel h3 {
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  #nsiWebsiteGeneratorApp .document-tool-actions,
+  #nsiCodeStudioApp .document-tool-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #nsiWebsiteGeneratorApp .document-tool-actions button,
+  #nsiCodeStudioApp .document-tool-actions button {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 8px;
+    font-size: 14px;
+  }
+  #nsiWebsiteGeneratorApp #nsiCodePreview {
+    height: 58vh;
+    min-height: 320px !important;
+    max-height: 620px;
+    border-radius: 10px;
+  }
+  #nsiWebsiteGeneratorApp pre,
+  #nsiCodeStudioApp pre {
+    max-height: 45vh !important;
+    padding: 11px !important;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+@media (max-width: 380px) {
+  #nsiWebsiteGeneratorApp .document-tool-actions,
+  #nsiCodeStudioApp .document-tool-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #toolWorkspace .tool-panel {
+    padding: 11px !important;
+  }
+}
+</style>
+
+
+<style id="nsi-image-studio-workspace">
+/* Next SI Image Studio workspaces */
+.nsi-image-workspace{width:min(100%,980px);margin:22px auto;padding:clamp(16px,3vw,28px);border:1px solid rgba(91,155,255,.25);border-radius:20px;background:linear-gradient(145deg,rgba(20,31,55,.96),rgba(10,18,34,.98));color:#f4f7ff;box-shadow:0 16px 45px rgba(0,0,0,.22)}
+.nsi-image-workspace *{box-sizing:border-box}
+.nsi-image-workspace .nsi-image-intro{margin:0 0 18px;color:#b9c8e3;line-height:1.65}
+.nsi-image-workspace .nsi-image-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.nsi-image-workspace .nsi-image-card{min-width:0;padding:18px;border:1px solid rgba(140,170,220,.2);border-radius:16px;background:rgba(255,255,255,.035)}
+.nsi-image-workspace label{display:block;margin:0 0 8px;font-weight:650;color:#edf4ff}
+.nsi-image-workspace input[type=file],.nsi-image-workspace textarea{width:100%;max-width:100%;padding:12px;border:1px solid rgba(160,185,225,.3);border-radius:11px;background:#0b1426;color:#f4f7ff;font:inherit}
+.nsi-image-workspace textarea{min-height:112px;resize:vertical;line-height:1.5}
+.nsi-image-workspace input[type=file]{font-size:14px}
+.nsi-image-workspace .nsi-image-preview{display:flex;align-items:center;justify-content:center;min-height:210px;margin-top:14px;padding:12px;border:1px dashed rgba(135,170,230,.38);border-radius:13px;background:repeating-conic-gradient(#17243a 0% 25%,#101b2d 0% 50%) 50%/20px 20px;overflow:hidden}
+.nsi-image-workspace .nsi-image-preview img{display:block;max-width:100%;max-height:360px;object-fit:contain;border-radius:8px}
+.nsi-image-workspace .nsi-image-empty{color:#9fb1ce;text-align:center;font-size:14px;line-height:1.6}
+.nsi-image-workspace .nsi-image-status{margin:12px 0 0;padding:11px 12px;border-radius:10px;background:rgba(59,130,246,.1);color:#c9dcff;font-size:13px;line-height:1.55}
+.nsi-image-workspace .nsi-image-status strong{color:#fff}
+.nsi-image-workspace .nsi-image-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.nsi-image-workspace .nsi-image-actions button{min-height:42px;padding:10px 15px;border:1px solid rgba(150,180,235,.3);border-radius:10px;background:#243b65;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.nsi-image-workspace .nsi-image-actions button:disabled{opacity:.55;cursor:not-allowed}
+.nsi-image-workspace .nsi-image-actions .nsi-image-primary{background:linear-gradient(120deg,#2563eb,#5b45ce);border-color:transparent}
+@media(max-width:680px){.nsi-image-workspace{margin:14px auto;padding:14px;border-radius:15px}.nsi-image-workspace .nsi-image-grid{grid-template-columns:1fr;gap:12px}.nsi-image-workspace .nsi-image-card{padding:14px}.nsi-image-workspace .nsi-image-preview{min-height:170px}.nsi-image-workspace .nsi-image-actions button{flex:1 1 100%}}
+@media(prefers-reduced-motion:no-preference){.nsi-image-workspace .nsi-image-card{transition:border-color .2s,transform .2s}.nsi-image-workspace .nsi-image-card:focus-within{border-color:rgba(91,155,255,.65)}}
+body.light-mode .nsi-image-workspace{background:#f7f9fd;color:#17243a;border-color:#cbd8eb}
+body.light-mode .nsi-image-workspace .nsi-image-intro{color:#52627a}
+body.light-mode .nsi-image-workspace .nsi-image-card{background:#fff;border-color:#d7e0ed}
+body.light-mode .nsi-image-workspace label{color:#1c2b43}
+body.light-mode .nsi-image-workspace input[type=file],body.light-mode .nsi-image-workspace textarea{background:#f8fafc;color:#17243a;border-color:#cbd5e1}
+body.light-mode .nsi-image-workspace .nsi-image-empty{color:#52627a}
+body.light-mode .nsi-image-workspace .nsi-image-status{background:#eaf2ff;color:#24436e}
+body.light-mode .nsi-image-workspace .nsi-image-status strong{color:#17243a}
+</style>
+
+
+<style id="nsi-text-creator-styles">
+#toolsDashboard .nsi-text-creator-category{margin-top:30px;padding:22px;border:1px solid var(--nsi-border,rgba(110,170,230,.25));border-radius:22px;background:linear-gradient(145deg,rgba(18,42,72,.42),rgba(9,20,37,.24));box-shadow:0 12px 32px rgba(0,0,0,.10)}
+#toolsDashboard .nsi-text-creator-category .tool-category-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+#toolsDashboard .nsi-text-creator-category .tool-category-heading h2{margin:0 0 6px;font-size:clamp(19px,2.2vw,25px)}
+#toolsDashboard .nsi-text-creator-category .tool-category-heading p{margin:0;max-width:680px;opacity:.78;line-height:1.55}
+#toolsDashboard .nsi-text-studio-count{flex:0 0 auto;padding:7px 11px;border-radius:999px;border:1px solid rgba(70,150,255,.3);background:rgba(30,115,220,.12);font-size:12px;font-weight:750;white-space:nowrap}
+#toolsDashboard .nsi-text-creator-category .tools-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#toolsDashboard .nsi-text-creator-category .tool-card{min-height:145px}
+body.light-mode #toolsDashboard .nsi-text-creator-category{background:linear-gradient(145deg,rgba(235,245,255,.95),rgba(255,255,255,.92));border-color:#d4e1ef}
+@media(max-width:760px){#toolsDashboard .nsi-text-creator-category .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#toolsDashboard .nsi-text-creator-category{padding:15px;border-radius:17px}#toolsDashboard .nsi-text-creator-category .tools-grid{grid-template-columns:1fr;gap:10px}}
+#toolWorkspace .nsi-text-creator-app{display:grid;gap:15px;margin-top:24px}
+#toolWorkspace .nsi-text-creator-app label{display:grid;gap:8px;color:var(--nsi-cream,#eef6ff);font-weight:650}
+#toolWorkspace .nsi-text-creator-app textarea,#toolWorkspace .nsi-text-creator-app select{width:100%;box-sizing:border-box;padding:14px;border:1px solid var(--nsi-border,rgba(110,170,230,.3));border-radius:13px;background:#0b192b;color:#f4f8ff;font:inherit;line-height:1.6}
+#toolWorkspace .nsi-text-creator-app textarea{min-height:170px;resize:vertical}
+#toolWorkspace .nsi-text-creator-app .nsi-tc-actions{display:flex;gap:10px;flex-wrap:wrap}
+#toolWorkspace .nsi-text-creator-app button{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(135deg,#168bff,#5368f5);color:white;font-weight:700;cursor:pointer}
+#toolWorkspace .nsi-text-creator-app button.secondary{background:rgba(120,160,210,.14);border:1px solid rgba(120,170,220,.3);color:inherit}
+#toolWorkspace .nsi-text-creator-app button:disabled{opacity:.55;cursor:wait}
+#toolWorkspace .nsi-tc-status{font-size:13px;color:var(--nsi-muted,#aebed3);line-height:1.6}
+#toolWorkspace .nsi-tc-output{min-height:170px;max-height:600px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid var(--nsi-border,rgba(110,170,230,.3));border-radius:13px;background:rgba(5,15,29,.65);color:#edf5ff;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+#toolWorkspace .nsi-tc-preview{width:100%;min-height:360px;border:1px solid var(--nsi-border);border-radius:13px;background:white}
+body.light-mode #toolWorkspace .nsi-text-creator-app label{color:#20364e}
+body.light-mode #toolWorkspace .nsi-text-creator-app textarea,body.light-mode #toolWorkspace .nsi-text-creator-app select{background:#fff;color:#20364e;border-color:#cbd9e8}
+body.light-mode #toolWorkspace .nsi-tc-output{background:#f5f8fc;color:#1e3148;border-color:#cbd9e8}
+@media(max-width:600px){#toolsDashboard .nsi-text-creator-category .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#toolsDashboard .nsi-text-creator-category .tool-card{min-height:132px;padding:14px!important}#toolWorkspace .nsi-text-creator-app textarea{min-height:145px}#toolWorkspace .nsi-tc-preview{min-height:280px}}
+@media(max-width:390px){#toolsDashboard .nsi-text-creator-category .tools-grid{grid-template-columns:1fr}}
+</style>
+
 </head>
 
 <body>
@@ -4276,8 +4497,8 @@ function showDashboard() {
 
 const nextSIToolDetails = {
   "image-generator": ["AI Image Generator","Create an image from a written description. The image-generation service has not been connected yet."],
-  "image-editor": ["AI Image Editor","Choose this workspace for image editing. The image-editing service has not been connected yet."],
-  "background-remover": ["Background Remover","This workspace will remove backgrounds after a suitable image service is connected."],
+  "image-editor": ["AI Image Editor","Preview an image and prepare an editing instruction. AI processing will be connected in the next Worker update."],
+  "background-remover": ["Background Remover","Preview an image and prepare it for background removal. Processing will be enabled in a later update."],
   "text-video": ["Text to Video","This workspace will create videos from text after a video service is connected."],
   "image-video": ["Image to Video","This workspace will animate images after a video service is connected."],
   "video-script": ["Video Script Generator","This tool will help draft video scripts. Its AI connection will be added separately."],
@@ -4299,6 +4520,87 @@ const nextSIToolDetails = {
   "document-translator": ["AI Document Translator","Upload a document or paste text to translate it into your selected language."]
 };
 
+
+function renderNextSIImageWorkspace(toolId) {
+  const panel = document.querySelector("#toolWorkspace .tool-panel");
+  if (!panel) return;
+  const old = panel.querySelector(".nsi-image-workspace");
+  if (old) old.remove();
+
+  if (toolId !== "image-editor" && toolId !== "background-remover") return;
+
+  const isEditor = toolId === "image-editor";
+  const workspace = document.createElement("section");
+  workspace.className = "nsi-image-workspace";
+  workspace.setAttribute("aria-label", isEditor ? "AI Image Editor workspace" : "Background Remover workspace");
+
+  workspace.innerHTML = `
+    <p class="nsi-image-intro">${isEditor
+      ? "Upload an image, describe the changes you want, and preview your selected image. AI editing will be enabled after the Worker update."
+      : "Upload an image and preview it here. Background removal will be enabled after the free browser-based model is added."}</p>
+    <div class="nsi-image-grid">
+      <div class="nsi-image-card">
+        <label for="nsiImageStudioUpload">Choose an image</label>
+        <input id="nsiImageStudioUpload" type="file" accept="image/png,image/jpeg,image/webp">
+        ${isEditor ? `<div style="margin-top:16px"><label for="nsiImageStudioPrompt">Describe the edits</label><textarea id="nsiImageStudioPrompt" maxlength="1200" placeholder="Example: Make the background look like a clean studio. Keep the main subject unchanged."></textarea></div>` : ""}
+        <div class="nsi-image-actions">
+          <button type="button" id="nsiImageStudioClear">Clear image</button>
+          <button type="button" class="nsi-image-primary" disabled title="Will be enabled after the processing connection is added">${isEditor ? "Edit Image" : "Remove Background"}</button>
+        </div>
+        <p class="nsi-image-status" id="nsiImageStudioStatus" role="status">Select an image to see its preview. Processing is not connected yet.</p>
+      </div>
+      <div class="nsi-image-card">
+        <label>Image preview</label>
+        <div class="nsi-image-preview" id="nsiImageStudioPreview">
+          <span class="nsi-image-empty">Your selected image preview will appear here.</span>
+        </div>
+        <p class="nsi-image-status">${isEditor
+          ? "<strong>Next step:</strong> connect this workspace to the Next SI Worker image-edit route."
+          : "<strong>Next step:</strong> add the browser-side background-removal model. No image will be uploaded to a server by this preview."}</p>
+      </div>
+    </div>`;
+
+  panel.appendChild(workspace);
+
+  const input = workspace.querySelector("#nsiImageStudioUpload");
+  const preview = workspace.querySelector("#nsiImageStudioPreview");
+  const status = workspace.querySelector("#nsiImageStudioStatus");
+  const clear = workspace.querySelector("#nsiImageStudioClear");
+  let previewUrl = null;
+
+  function resetPreview() {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+    input.value = "";
+    preview.innerHTML = '<span class="nsi-image-empty">Your selected image preview will appear here.</span>';
+    status.textContent = "Select an image to see its preview. Processing is not connected yet.";
+  }
+
+  input.addEventListener("change", () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) {
+      resetPreview();
+      status.textContent = "Please choose a PNG, JPG or WebP image.";
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      resetPreview();
+      status.textContent = "Image is too large. Please choose an image under 10 MB.";
+      return;
+    }
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(file);
+    const img = document.createElement("img");
+    img.alt = "Selected image preview";
+    img.src = previewUrl;
+    preview.replaceChildren(img);
+    status.textContent = `${file.name} selected (${(file.size / 1024 / 1024).toFixed(2)} MB). Preview is ready; processing connection will be added later.`;
+  });
+
+  clear.addEventListener("click", resetPreview);
+}
+
 function openTool(toolId) {
   if (toolId === "chatbot") {
     document.getElementById("toolsDashboard").style.setProperty("display", "none", "important");
@@ -4317,6 +4619,7 @@ function openTool(toolId) {
   document.getElementById("chatDashboard").style.setProperty("display", "none", "important");
   document.getElementById("toolWorkspaceTitle").textContent = details[0];
   document.getElementById("toolWorkspaceDescription").textContent = details[1];
+  renderNextSIImageWorkspace(toolId);
   document.getElementById("toolWorkspace").style.setProperty("display", "block", "important");
   window.scrollTo({ top: 0, behavior: "instant" });
 }
@@ -6056,7 +6359,6 @@ if(typeof nsiOriginalOpenTool==="function"){
   const input=document.getElementById('nsiDashboardToolSearch');
   const dashboard=document.getElementById('toolsDashboard');
   if(!input||!dashboard)return;
-  const categories=[...dashboard.querySelectorAll('.tool-category')];
   const status=document.getElementById('nsiToolSearchStatus');
   const empty=document.createElement('div');
   empty.className='nsi-tool-no-results';
@@ -6067,6 +6369,7 @@ if(typeof nsiOriginalOpenTool==="function"){
   window.filterNextSITools=function(value){
     const q=String(value||'').trim().toLocaleLowerCase();
     let visible=0;
+    const categories=[...dashboard.querySelectorAll('.tool-category')];
     categories.forEach(category=>{
       const cards=[...category.querySelectorAll('.tool-card')];
       let inCategory=0;
@@ -6115,7 +6418,7 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
 })();
 </script>
 
-<script id="nsi-agnes-worker-connect">
+<script id="nsi-media-worker-connect">
 (() => {
   "use strict";
   const WORKER = "https://next-si-ai.kamleshsaini941320.workers.dev";
@@ -6134,9 +6437,9 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
   function mountApp(id, html) {
     const panel = document.querySelector("#toolWorkspace .tool-panel");
     if (!panel) return null;
-    panel.querySelector("#nsiAgnesApp")?.remove();
+    panel.querySelector("#nsiMediaApp")?.remove();
     const app = document.createElement("div");
-    app.id = "nsiAgnesApp";
+    app.id = "nsiMediaApp";
     app.className = "nsi-tool-app";
     app.innerHTML = html;
     panel.appendChild(app);
@@ -6144,17 +6447,17 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
   }
   function renderImageGenerator() {
     const app = mountApp("image-generator", `
-      <label for="nsiAgnesImagePrompt">Image description / Prompt</label>
-      <textarea id="nsiAgnesImagePrompt" maxlength="1800" placeholder="Describe the image you want to create..."></textarea>
-      <div class="nsi-tool-row"><button type="button" id="nsiAgnesImageRun">Generate Image</button><span class="nsi-tool-note">Maximum 1800 characters. Your prompt is sent securely to the Next SI Worker.</span></div>
-      <p class="nsi-tool-note" id="nsiAgnesImageStatus" role="status" aria-live="polite">Ready to create an image.</p>
-      <div id="nsiAgnesImageOutput" aria-live="polite"></div>`);
+      <label for="nsiMediaImagePrompt">Image description / Prompt</label>
+      <textarea id="nsiMediaImagePrompt" maxlength="1800" placeholder="Describe the image you want to create..."></textarea>
+      <div class="nsi-tool-row"><button type="button" id="nsiMediaImageRun">Generate Image</button><span class="nsi-tool-note">Maximum 1800 characters. Your prompt is sent securely to the Next SI Worker.</span></div>
+      <p class="nsi-tool-note" id="nsiMediaImageStatus" role="status" aria-live="polite">Ready to create an image.</p>
+      <div id="nsiMediaImageOutput" aria-live="polite"></div>`);
     if (!app) return;
-    byId("nsiAgnesImageRun").addEventListener("click", async () => {
-      const prompt = byId("nsiAgnesImagePrompt").value.trim();
-      const status = byId("nsiAgnesImageStatus");
-      const button = byId("nsiAgnesImageRun");
-      const output = byId("nsiAgnesImageOutput");
+    byId("nsiMediaImageRun").addEventListener("click", async () => {
+      const prompt = byId("nsiMediaImagePrompt").value.trim();
+      const status = byId("nsiMediaImageStatus");
+      const button = byId("nsiMediaImageRun");
+      const output = byId("nsiMediaImageOutput");
       if (!prompt) { status.textContent = "पहले image का description लिखें।"; return; }
       if (prompt.length > 1800) { status.textContent = "Prompt 1800 characters से छोटा रखें।"; return; }
       button.disabled = true; output.innerHTML = ""; status.textContent = "Image बन रही है… इसमें कुछ समय लग सकता है।";
@@ -6184,21 +6487,21 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
   function renderVideoGenerator() {
     stopVideoPolling(); activeVideoId = null;
     const app = mountApp("ai-video-generator", `
-      <label for="nsiAgnesVideoPrompt">Video description / Prompt</label>
-      <textarea id="nsiAgnesVideoPrompt" maxlength="1500" placeholder="Describe the scene, movement, style and camera view..."></textarea>
+      <label for="nsiMediaVideoPrompt">Video description / Prompt</label>
+      <textarea id="nsiMediaVideoPrompt" maxlength="1500" placeholder="Describe the scene, movement, style and camera view..."></textarea>
       <div class="nsi-tool-row">
-        <label>Duration<select id="nsiAgnesVideoSeconds"><option value="5">5 seconds</option><option value="8">8 seconds</option></select></label>
-        <label>Aspect ratio<select id="nsiAgnesVideoRatio"><option value="16:9">Landscape 16:9</option><option value="9:16">Portrait 9:16</option><option value="1:1">Square 1:1</option><option value="4:3">4:3</option><option value="3:4">3:4</option></select></label>
+        <label>Duration<select id="nsiMediaVideoSeconds"><option value="5">5 seconds</option><option value="8">8 seconds</option></select></label>
+        <label>Aspect ratio<select id="nsiMediaVideoRatio"><option value="16:9">Landscape 16:9</option><option value="9:16">Portrait 9:16</option><option value="1:1">Square 1:1</option><option value="4:3">4:3</option><option value="3:4">3:4</option></select></label>
       </div>
-      <button type="button" id="nsiAgnesVideoRun">Generate Video</button>
-      <p class="nsi-tool-note" id="nsiAgnesVideoStatus" role="status" aria-live="polite">Video generation runs asynchronously. Keep this page open while it is processing.</p>
-      <div id="nsiAgnesVideoOutput" aria-live="polite"></div>`);
+      <button type="button" id="nsiMediaVideoRun">Generate Video</button>
+      <p class="nsi-tool-note" id="nsiMediaVideoStatus" role="status" aria-live="polite">Video generation runs asynchronously. Keep this page open while it is processing.</p>
+      <div id="nsiMediaVideoOutput" aria-live="polite"></div>`);
     if (!app) return;
-    byId("nsiAgnesVideoRun").addEventListener("click", async () => {
-      const prompt = byId("nsiAgnesVideoPrompt").value.trim();
-      const status = byId("nsiAgnesVideoStatus");
-      const button = byId("nsiAgnesVideoRun");
-      const output = byId("nsiAgnesVideoOutput");
+    byId("nsiMediaVideoRun").addEventListener("click", async () => {
+      const prompt = byId("nsiMediaVideoPrompt").value.trim();
+      const status = byId("nsiMediaVideoStatus");
+      const button = byId("nsiMediaVideoRun");
+      const output = byId("nsiMediaVideoOutput");
       if (!prompt) { status.textContent = "पहले video का description लिखें।"; return; }
       if (prompt.length > 1500) { status.textContent = "Prompt 1500 characters से छोटा रखें।"; return; }
       stopVideoPolling(); activeVideoId = null; output.innerHTML = ""; button.disabled = true;
@@ -6206,7 +6509,7 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
       try {
         const data = await workerJSON(WORKER + "/video/generate", {
           method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt, seconds: Number(byId("nsiAgnesVideoSeconds").value), aspect_ratio: byId("nsiAgnesVideoRatio").value })
+          body: JSON.stringify({ prompt, seconds: Number(byId("nsiMediaVideoSeconds").value), aspect_ratio: byId("nsiMediaVideoRatio").value })
         });
         if (!data.video_id) throw new Error("Worker ने video job ID नहीं लौटाई।");
         activeVideoId = data.video_id;
@@ -6221,8 +6524,8 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
     });
   }
   async function pollVideoStatus(videoId, attempts) {
-    if (activeVideoId !== videoId || !byId("nsiAgnesVideoStatus")) return;
-    const status = byId("nsiAgnesVideoStatus");
+    if (activeVideoId !== videoId || !byId("nsiMediaVideoStatus")) return;
+    const status = byId("nsiMediaVideoStatus");
     if (attempts >= 45) { status.textContent = "Video अभी तैयार नहीं हुआ। कुछ देर बाद फिर से Video Status जाँचें।"; return; }
     try {
       const data = await workerJSON(WORKER + "/video/status?video_id=" + encodeURIComponent(videoId), { method: "GET" });
@@ -6232,7 +6535,7 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
         const video = document.createElement("video");
         video.controls = true; video.playsInline = true; video.src = data.videoUrl; video.style.width = "100%"; video.style.maxHeight = "520px"; video.style.borderRadius = "14px";
         const link = document.createElement("a"); link.href = data.videoUrl; link.target = "_blank"; link.rel = "noopener noreferrer"; link.download = "next-si-generated-video.mp4"; link.textContent = "Open / Download Video"; link.style.display = "inline-block"; link.style.marginTop = "12px"; link.style.color = "#70b7ff";
-        byId("nsiAgnesVideoOutput").replaceChildren(video, link);
+        byId("nsiMediaVideoOutput").replaceChildren(video, link);
         status.textContent = "Video तैयार है!"; return;
       }
       if (["failed", "error", "cancelled", "canceled"].includes(state)) { status.textContent = data.error || "Video generation पूरा नहीं हो पाया। बाद में फिर कोशिश करें।"; return; }
@@ -6251,7 +6554,7 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
     if (typeof previousOpenTool === "function") previousOpenTool.apply(this, arguments);
     if (toolId === "image-generator") renderImageGenerator();
     if (toolId === "ai-video-generator") renderVideoGenerator();
-    if (toolId !== "image-generator" && toolId !== "ai-video-generator") byId("nsiAgnesApp")?.remove();
+    if (toolId !== "image-generator" && toolId !== "ai-video-generator") byId("nsiMediaApp")?.remove();
   };
   const previousBack = window.backToTools;
   if (typeof previousBack === "function") window.backToTools = function() { stopVideoPolling(); activeVideoId = null; return previousBack.apply(this, arguments); };
@@ -6266,7 +6569,7 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
       title: "Website Generator", kind: "website",
       label: "Describe the website you want to create",
       placeholder: "Example: Create a modern portfolio website for a photographer...",
-      instruction: "Create a complete, self-contained, responsive website as valid HTML. Include CSS in a style tag and JavaScript in a script tag. Return ONLY the complete HTML source."
+      instruction: "Create a complete, self-contained, responsive website as valid HTML. Include <!doctype html>, <html>, <head>, <meta charset='UTF-8'>, <meta name='viewport' content='width=device-width, initial-scale=1.0'>, a useful title, CSS in a style tag, and JavaScript in a script tag. Design mobile-first and ensure it works at 320px, 375px, 390px, 768px and desktop widths. Return ONLY the complete HTML source."
     },
     "html-generator": {
       title: "HTML Generator", kind: "html",
@@ -6359,7 +6662,8 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
       $("nsiCodeOutput").textContent = ""; result = "";
       try {
         const response = await fetch(WORKER_URL, {
-          method: "POST", headers: {"Content-Type":"application/json"},
+          method: "POST", mode: "cors", credentials: "omit", cache: "no-store",
+          headers: {"Content-Type":"application/json", "Accept":"application/json"},
           body: JSON.stringify({message:instruction, language, memories:[], toolId:toolId})
         });
         const raw = await response.text();
@@ -6377,7 +6681,10 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
         $("nsiCodeStatus").textContent = "Code तैयार है। आप इसे copy या download कर सकते हैं।";
       } catch (err) {
         result = "";
-        $("nsiCodeStatus").textContent = "Code generate नहीं हुआ: " + (err.message || "Please try again.");
+        const message = err instanceof TypeError
+          ? "मोबाइल/ब्राउज़र से Next SI Worker तक network या CORS connection नहीं बन पाया। इंटरनेट जाँचें और फिर कोशिश करें। अगर Laptop पर चलता है लेकिन फोन पर नहीं, तो Worker के CORS/OPTIONS response की जाँच करनी होगी।"
+          : (err.message || "Please try again.");
+        $("nsiCodeStatus").textContent = "Code generate नहीं हुआ: " + message;
       } finally { generate.disabled = false; }
     });
     $("nsiCodeCopy").addEventListener("click", async () => {
@@ -6404,5 +6711,84 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
   };
 })();
 </script>
+
+<script id="nsi-text-creator-engine">
+(function(){
+ "use strict";
+ const WORKER_URL="https://next-si-ai.kamleshsaini941320.workers.dev/";
+ const tools=[
+  {id:"app-builder",name:"AI App Builder",desc:"Create a responsive mini web app from your written idea.",label:"Describe the app you want",placeholder:"Example: Build a student study planner with tasks, subjects and a weekly timetable.",instruction:"Create a complete, self-contained, mobile-first web app as valid HTML with embedded CSS and JavaScript. Include viewport metadata, accessible controls, responsive layout and useful empty states. Return ONLY complete HTML code.",kind:"html",ext:"html"},
+  {id:"code-assistant",name:"AI Code Assistant",desc:"Generate, explain, improve or debug code from instructions.",label:"Describe the coding task",placeholder:"Paste code or explain the feature, language and expected behavior...",instruction:"Act as an expert programming assistant. Solve the user's coding request. Explain important assumptions briefly, provide complete code where appropriate, and identify likely errors. Never include secrets or unsafe code.",kind:"text",ext:"txt"},
+  {id:"svg-logo-maker",name:"AI SVG Logo Creator",desc:"Create a scalable logo design as editable SVG code.",label:"Describe your logo",placeholder:"Example: Minimal blue and silver technology logo with the initials NSI...",instruction:"Create a clean, original, scalable SVG logo. Use only SVG vector shapes and text, a viewBox, accessible title, and no external assets or scripts. Return ONLY valid SVG markup.",kind:"svg",ext:"svg"},
+  {id:"presentation-maker",name:"AI Presentation Maker",desc:"Prepare slide-by-slide presentation content and speaker notes.",label:"Presentation topic and requirements",placeholder:"Example: 8 slides about renewable energy for a school presentation. Include simple language and speaker notes...",instruction:"Create a well-organized slide-by-slide presentation plan. Include a title slide, concise bullet points, suggested visual for each slide, speaker notes and a closing slide. Do not claim to create a .pptx file; return structured slide content in plain text.",kind:"text",ext:"txt"},
+  {id:"business-planner",name:"AI Business Planner",desc:"Turn a business idea into a practical starter plan.",label:"Describe your business idea",placeholder:"What product or service, target customers, location/market and budget range should the plan consider?",instruction:"Prepare a realistic starter business plan. Separate user-provided facts from assumptions. Include customer need, value proposition, basic operations, marketing, cost categories, risks and first steps. Do not guarantee profit or invent verified market data.",kind:"text",ext:"txt"},
+  {id:"story-studio",name:"AI Story Studio",desc:"Write stories, scripts, scenes and creative outlines.",label:"Describe your story",placeholder:"Example: A short mystery story for young readers, set in a small town, with a hopeful ending...",instruction:"Write an original, age-appropriate story or script based on the user's request. Use a clear structure, engaging but non-graphic scenes, and a satisfying ending. Follow requested language and length.",kind:"text",ext:"txt"},
+  {id:"mind-map-maker",name:"AI Mind Map Maker",desc:"Organize a topic into a clear text-based mind map.",label:"Enter the topic",placeholder:"Example: Class 10 Science – Electricity. Include main branches and subtopics...",instruction:"Create a clear hierarchical mind map in plain text using a central topic, main branches, sub-branches and concise keywords. Keep the structure easy to copy into a visual mind-map app.",kind:"text",ext:"txt"},
+  {id:"data-analyzer",name:"AI Data Analyzer",desc:"Analyze pasted tables or CSV text and explain key patterns.",label:"Paste your data (CSV or table text)",placeholder:"Paste column headers and rows. Remove private or sensitive information before submitting.",instruction:"Analyze only the data supplied by the user. Summarize columns, patterns, totals or simple comparisons that can be calculated from the provided data. State limitations, show calculation steps for important numbers, and never invent missing rows or values.",kind:"text",ext:"txt"},
+  {id:"email-writer",name:"AI Email Writer",desc:"Draft clear, polite and professional emails.",label:"What should the email say?",placeholder:"Recipient role, purpose, important details, preferred tone and desired outcome...",instruction:"Draft a complete, clear email with a suitable subject line and body. Do not invent recipient email addresses, names or facts. Use a tone appropriate to the user's request.",kind:"text",ext:"txt"},
+  {id:"sql-assistant",name:"AI SQL Assistant",desc:"Write and explain SQL queries for your database task.",label:"Describe the database task",placeholder:"Mention the database type, table names, columns and what result you need. Do not paste passwords or private records.",instruction:"Act as a careful SQL assistant. Write a query for the stated database dialect. Explain assumptions and query behavior. Prefer read-only SELECT unless the user explicitly requests a data change; for destructive statements, explain the effect and require careful review.",kind:"text",ext:"sql"},
+  {id:"chart-maker",name:"AI Chart Maker",desc:"Turn small datasets into SVG chart code.",label:"Paste data and choose the chart",placeholder:"Example data: Month,Sales\nJan,120\nFeb,160\nMar,145",instruction:"Create a valid standalone SVG chart from the supplied data and chart preference. Label axes and values where practical, include a title and accessible SVG title/description. Do not fabricate data. Return ONLY SVG markup.",kind:"svg",ext:"svg"},
+  {id:"prompt-studio",name:"AI Prompt Studio",desc:"Create detailed prompts for image, video and other AI tools.",label:"What do you want another AI tool to create?",placeholder:"Describe the subject, style, mood, composition, audience and any constraints...",instruction:"Create a precise, well-structured prompt for the requested target AI tool. Include subject, context, style, composition, lighting or tone where relevant, output format and constraints. Do not claim that this tool itself generates images or videos.",kind:"text",ext:"txt"}
+ ];
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function addCards(){
+  const dash=document.getElementById('toolsDashboard');if(!dash||dash.querySelector('.nsi-text-creator-category'))return;
+  const studios=[
+   {id:'development',title:'AI Development Studio',desc:'Build web apps, write and improve code, and work with databases.',ids:['app-builder','code-assistant','sql-assistant']},
+   {id:'design',title:'AI Design Studio',desc:'Create vector logos, data charts and high-quality prompts for other creative AI tools.',ids:['svg-logo-maker','chart-maker','prompt-studio']},
+   {id:'business',title:'AI Business Studio',desc:'Prepare presentations, plan business ideas and write professional emails.',ids:['presentation-maker','business-planner','email-writer']},
+   {id:'learning',title:'AI Learning & Creativity Studio',desc:'Create stories, organize ideas into mind maps and understand supplied data.',ids:['story-studio','mind-map-maker','data-analyzer']}
+  ];
+  const productivity=dash.querySelector('.nsi-extra-category');
+  studios.forEach(studio=>{
+   const section=document.createElement('section');section.className='tool-category nsi-text-creator-category nsi-text-studio-'+studio.id;section.setAttribute('aria-label',studio.title);
+   section.innerHTML=`<div class="tool-category-heading"><div><h2>${esc(studio.title)}</h2><p>${esc(studio.desc)}</p></div><span class="nsi-text-studio-count">3 AI TOOLS</span></div><div class="tools-grid"></div>`;
+   const grid=section.querySelector('.tools-grid');
+   studio.ids.forEach(id=>{const t=tools.find(x=>x.id===id);if(!t)return;const b=document.createElement('button');b.type='button';b.className='tool-card';b.setAttribute('onclick',`window.openTool('${t.id}')`);b.innerHTML=`<span class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 17h3"/><path d="m16 16 2 2 3-4"/></svg></span><strong>${esc(t.name)}</strong><small>${esc(t.desc)}</small>`;grid.appendChild(b);});
+   if(productivity)productivity.insertAdjacentElement('beforebegin',section);else dash.querySelector('.tools-wrap')?.appendChild(section);
+  });
+ }
+ function openWorkspace(t){
+  const dash=document.getElementById('toolsDashboard'),chat=document.getElementById('chatDashboard'),ws=document.getElementById('toolWorkspace');
+  if(dash)dash.style.setProperty('display','none','important');if(chat){chat.classList.remove('chat-active');chat.style.setProperty('display','none','important');}
+  window.nextSICurrentToolId=t.id;
+  document.getElementById('toolWorkspaceTitle').textContent=t.name;
+  document.getElementById('toolWorkspaceDescription').textContent=t.desc;
+  ws.style.setProperty('display','block','important');
+  const panel=ws.querySelector('.tool-panel');panel.querySelector('.nsi-text-creator-app')?.remove();panel.querySelector('.nsi-tool-app')?.remove();
+  const app=document.createElement('div');app.className='nsi-text-creator-app';app.id='nsiTextCreatorApp';
+  app.innerHTML=`<label for="nsiTCInput">${esc(t.label)}</label><textarea id="nsiTCInput" maxlength="2600" placeholder="${esc(t.placeholder)}"></textarea><label for="nsiTCOutputLanguage">Output language</label><select id="nsiTCOutputLanguage"><option value="auto">Auto / Follow request</option><option value="English">English</option><option value="Hindi">Hindi</option><option value="Bengali">Bengali</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option></select><div class="nsi-tc-actions"><button type="button" id="nsiTCGenerate">Create with Next SI</button><button type="button" class="secondary" id="nsiTCCopy" disabled>Copy result</button><button type="button" class="secondary" id="nsiTCDownload" disabled>Download</button></div><p class="nsi-tc-status" id="nsiTCStatus" role="status" aria-live="polite">Your request will be sent to the Next SI Worker. Do not enter passwords or sensitive personal information.</p><label>Generated result</label><pre class="nsi-tc-output" id="nsiTCResult"></pre>${t.kind==='html'?'<label>App preview</label><iframe class="nsi-tc-preview" id="nsiTCPreview" title="Generated app preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>':''}`;
+  panel.appendChild(app);
+  const $=id=>app.querySelector('#'+id);let result='';
+  $('nsiTCGenerate').addEventListener('click',async()=>{
+   const userText=$('nsiTCInput').value.trim();if(!userText){$('nsiTCStatus').textContent='पहले अपना निर्देश लिखें।';return;}
+   const lang=$('nsiTCOutputLanguage').value;const language=localStorage.getItem('nextSILanguage')||'en';
+   const prompt='You are Next SI Text Creator. '+t.instruction+'\nOutput language: '+(lang==='auto'?'Follow the user request; if unclear use the selected website language '+language:lang)+'.\nUser request/data:\n'+userText+'\nReturn a useful, complete result. Do not claim actions or files were created unless the response contains the requested content.';
+   if(prompt.length>3900){$('nsiTCStatus').textContent='Request बहुत लंबा है। कृपया छोटा करें।';return;}
+   const run=$('nsiTCGenerate');run.disabled=true;$('nsiTCCopy').disabled=true;$('nsiTCDownload').disabled=true;$('nsiTCResult').textContent='';result='';$('nsiTCStatus').textContent='Next SI AI जवाब तैयार कर रहा है…';
+   try{
+    const response=await fetch(WORKER_URL,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({message:prompt,language,memories:[],toolId:t.id})});
+    const raw=await response.text();let data;try{data=JSON.parse(raw)}catch{throw new Error('Worker से valid JSON response नहीं मिला।')}
+    if(!response.ok)throw new Error(data.error||data.details||('Worker request failed ('+response.status+')'));
+    const candidates=[data.answer,data.response,data.output,data.text,data.result];
+    for(const v of candidates){if(typeof v==='string'&&v.trim()){result=v.trim();break;}if(v&&typeof v==='object'){if(typeof v.text==='string'&&v.text.trim()){result=v.text.trim();break;}if(typeof v.output_text==='string'&&v.output_text.trim()){result=v.output_text.trim();break;}const parts=v.candidates?.flatMap(c=>c?.content?.parts||[]).map(p=>p?.text||'').filter(Boolean).join('\n');if(parts){result=parts.trim();break;}const choices=v.choices?.map(c=>c?.message?.content||c?.text||'').filter(Boolean).join('\n');if(choices){result=choices.trim();break;}}}
+    result=result.replace(/^```[a-z0-9_+.-]*\s*/i,'').replace(/\s*```$/,'').trim();if(result.length<8)throw new Error('AI ने उपयोगी जवाब नहीं भेजा। Worker response जाँचें।');
+    $('nsiTCResult').textContent=result;$('nsiTCCopy').disabled=false;$('nsiTCDownload').disabled=false;
+    if(t.kind==='html'){$('nsiTCPreview').srcdoc=result;if(!/<html[\s>]/i.test(result)&&!/<body[\s>]/i.test(result))$('nsiTCStatus').textContent='Result मिला, लेकिन पूरा HTML page नहीं दिख रहा। Preview जाँचें।';else $('nsiTCStatus').textContent='App तैयार है। Preview sandbox में दिख रहा है; Code copy/download कर सकते हैं।';}
+    else if(t.kind==='svg')$('nsiTCStatus').textContent='SVG code तैयार है। इसे डाउनलोड करके किसी SVG viewer/editor में खोलें।';
+    else $('nsiTCStatus').textContent='Result तैयार है। Copy या Download कर सकते हैं।';
+   }catch(e){$('nsiTCStatus').textContent='Generation असफल: '+(e instanceof TypeError?'Worker network/CORS connection नहीं बना। इंटरनेट जाँचें।':(e.message||'फिर कोशिश करें।'));}
+   finally{run.disabled=false;}
+  });
+  $('nsiTCCopy').addEventListener('click',async()=>{if(!result)return;try{await navigator.clipboard.writeText(result);$('nsiTCStatus').textContent='Result clipboard में copy हो गया।';}catch{$('nsiTCStatus').textContent='Copy उपलब्ध नहीं हुआ। Result select करके copy करें।';}});
+  $('nsiTCDownload').addEventListener('click',()=>{if(!result)return;const mime=t.ext==='html'?'text/html;charset=utf-8':t.ext==='svg'?'image/svg+xml;charset=utf-8':t.ext==='sql'?'text/plain;charset=utf-8':'text/plain;charset=utf-8';const blob=new Blob([result],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='next-si-'+t.id+'.'+t.ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);});
+  window.scrollTo({top:0,behavior:'instant'});
+ }
+ const previousOpen=window.openTool;
+ window.openTool=function(id){const t=tools.find(x=>x.id===id);if(t){openWorkspace(t);return;}if(typeof previousOpen==='function')return previousOpen.apply(this,arguments);};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addCards);else addCards();
+})();
+</script>
+
 </body>
 </html>
