@@ -4252,7 +4252,7 @@ body{color-scheme:light!important;}
 <style id="nsi-home-identity-update">
 .welcome-banner { position:relative !important; }
 .nsi-home-mark {
-  position:absolute; z-index:2; top:78px; right:clamp(24px,5vw,62px);
+  position:absolute; z-index:2; top:78px; left:clamp(24px,5vw,62px); right:auto;
   width:94px; height:94px; opacity:0; transform:translateY(-18px) scale(.82);
   animation:nsiMarkEntrance .95s cubic-bezier(.2,.8,.2,1) .18s forwards;
   filter:drop-shadow(0 10px 24px rgba(101,230,210,.2));
@@ -4260,6 +4260,20 @@ body{color-scheme:light!important;}
 .nsi-home-mark svg { display:block; width:100%; height:100%; }
 @keyframes nsiMarkEntrance { 0%{opacity:0;transform:translateY(-18px) scale(.82) rotate(-9deg)} 70%{opacity:1;transform:translateY(3px) scale(1.04) rotate(2deg)} 100%{opacity:1;transform:translateY(0) scale(1) rotate(0)} }
 .welcome-banner h1 { font-size:clamp(36px,4.2vw,48px) !important; letter-spacing:-1.2px !important; margin-top:18px !important; }
+.nsi-title-word { display:inline-block; white-space:nowrap; }
+.nsi-title-letter { display:inline-block; opacity:0; animation:nsiTitleLetterIn .78s cubic-bezier(.18,.8,.25,1) forwards; }
+.nsi-title-word:first-child .nsi-title-letter:nth-child(odd) { --nsi-from-x:-58px; --nsi-from-y:-24px; }
+.nsi-title-word:first-child .nsi-title-letter:nth-child(even) { --nsi-from-x:46px; --nsi-from-y:28px; }
+.nsi-title-word:last-child .nsi-title-letter:nth-child(odd) { --nsi-from-x:58px; --nsi-from-y:-24px; }
+.nsi-title-word:last-child .nsi-title-letter:nth-child(even) { --nsi-from-x:-46px; --nsi-from-y:28px; }
+.nsi-title-letter:nth-child(1) { animation-delay:.08s; }
+.nsi-title-letter:nth-child(2) { animation-delay:.16s; }
+.nsi-title-letter:nth-child(3) { animation-delay:.24s; }
+.nsi-title-letter:nth-child(4) { animation-delay:.32s; }
+.nsi-title-letter:nth-child(5) { animation-delay:.40s; }
+.nsi-title-letter:nth-child(6) { animation-delay:.48s; }
+.nsi-title-letter:nth-child(7) { animation-delay:.56s; }
+@keyframes nsiTitleLetterIn { 0% { opacity:0; transform:translate(var(--nsi-from-x,0),var(--nsi-from-y,22px)) scale(.82); filter:blur(5px); } 75% { opacity:1; transform:translate(0,0) scale(1.06); filter:blur(0); } 100% { opacity:1; transform:translate(0,0) scale(1); filter:blur(0); } }
 .welcome-banner h1 span { background:none !important; color:inherit !important; }
 .hero-features { display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)); width:min(760px,100%); gap:11px !important; margin-top:25px !important; }
 .hero-features span { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:76px; padding:12px 10px !important; border-radius:15px !important; text-align:center; background:rgba(255,255,255,.075) !important; border:1px solid rgba(143,214,216,.28) !important; }
@@ -4269,7 +4283,7 @@ body.light-mode .hero-features span { background:linear-gradient(145deg,#fff,#ef
 body.light-mode .hero-features b { color:#24545b; }
 body.light-mode .hero-features small { color:#5c7277; }
 @media(max-width:700px) {
- .nsi-home-mark { top:84px; right:18px; width:62px; height:62px; }
+ .nsi-home-mark { top:84px; left:16px; right:auto; width:62px; height:62px; }
  .welcome-banner h1 { font-size:34px !important; margin-top:24px !important; }
  .welcome-banner .hero-kicker { padding-right:48px; padding-left:48px; }
  .welcome-banner .hero-description { max-width:520px; padding:0 5px; }
@@ -4279,11 +4293,11 @@ body.light-mode .hero-features small { color:#5c7277; }
  .hero-features small { font-size:9px; }
 }
 @media(max-width:380px) {
- .nsi-home-mark { top:82px; right:13px; width:52px; height:52px; }
+ .nsi-home-mark { top:82px; left:12px; right:auto; width:52px; height:52px; }
  .welcome-banner h1 { font-size:31px !important; }
  .welcome-banner .hero-kicker { letter-spacing:1.2px !important; }
 }
-@media(prefers-reduced-motion:reduce) { .nsi-home-mark { animation:none; opacity:1; transform:none; } }
+@media(prefers-reduced-motion:reduce) { .nsi-home-mark { animation:none; opacity:1; transform:none; } .nsi-title-letter { animation:none; opacity:1; transform:none; filter:none; } }
 </style>
 
 </head>
@@ -4331,7 +4345,7 @@ body.light-mode .hero-features small { color:#5c7277; }
   <span>INDIAN AI PLATFORM</span>
 </div>
 
-  <h1>Next SI</h1>
+  <h1 aria-label="Next SI"><span class="nsi-title-word"><span class="nsi-title-letter">N</span><span class="nsi-title-letter">e</span><span class="nsi-title-letter">x</span><span class="nsi-title-letter">t</span></span><span aria-hidden="true">&nbsp;</span><span class="nsi-title-word"><span class="nsi-title-letter">S</span><span class="nsi-title-letter">I</span></span></h1>
 
   <p class="hero-kicker">Your AI-Powered Workspace</p>
 
