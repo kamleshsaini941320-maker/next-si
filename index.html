@@ -6038,183 +6038,7 @@ if(typeof nsiOriginalOpenTool==="function"){
 
 
 
-<script id="nsi-website-generator-worker">
-(() => {
-  "use strict";
-  const WORKER_URL = "https://next-si-ai.kamleshsaini941320.workers.dev/";
 
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, ch => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[ch]));
-  }
-
-  function cleanCode(value) {
-    let code = String(value || "").trim();
-    code = code.replace(/^```(?:html)?\s*/i, "").replace(/\s*```$/, "");
-    return code.trim();
-  }
-
-  function renderWebsiteGenerator() {
-    const panel = document.querySelector("#toolWorkspace .tool-panel");
-    if (!panel) return;
-    panel.querySelector("#nsiWebsiteGeneratorApp")?.remove();
-
-    const app = document.createElement("div");
-    app.id = "nsiWebsiteGeneratorApp";
-    app.className = "nsi-tool-app";
-    app.innerHTML = `
-      <div class="document-tool-form">
-        <label for="nsiWebsitePurpose">What website do you want to build?</label>
-        <textarea id="nsiWebsitePurpose" maxlength="1800" rows="4"
-          placeholder="Example: Create a modern portfolio website for a photographer..."></textarea>
-
-        <div class="nsi-tool-row">
-          <label for="nsiWebsiteType">Website type
-            <select id="nsiWebsiteType">
-              <option>Portfolio</option>
-              <option>Business</option>
-              <option>Education</option>
-              <option>Blog</option>
-              <option>Landing page</option>
-              <option>Online store layout (demo only)</option>
-              <option>Other</option>
-            </select>
-          </label>
-          <label for="nsiWebsiteStyle">Design style
-            <select id="nsiWebsiteStyle">
-              <option>Modern and professional</option>
-              <option>Futuristic</option>
-              <option>Minimal</option>
-              <option>Creative and colorful</option>
-              <option>Elegant</option>
-            </select>
-          </label>
-        </div>
-
-        <label for="nsiWebsiteFeatures">Required sections or features (optional)</label>
-        <textarea id="nsiWebsiteFeatures" maxlength="900" rows="3"
-          placeholder="Example: Home, About, Services, Contact form, mobile responsive..."></textarea>
-
-        <div class="document-tool-actions">
-          <button type="button" id="nsiWebsiteGenerate">Generate Website Code</button>
-          <button type="button" class="secondary" id="nsiWebsiteDownload" disabled>Download HTML</button>
-          <button type="button" class="secondary" id="nsiWebsitePreviewBtn" disabled>Update Preview</button>
-        </div>
-        <p class="document-tool-hint" id="nsiWebsiteStatus" role="status" aria-live="polite">
-          Ready. Your request will be sent to the Next SI Worker for AI generation.
-        </p>
-        <div class="nsi-website-preview-wrap">
-          <h3>Website Preview</h3>
-          <iframe id="nsiWebsitePreview" title="Generated website preview"
-            sandbox="allow-scripts" referrerpolicy="no-referrer"
-            style="width:100%;min-height:420px;border:1px solid #64748b;border-radius:12px;background:#fff"></iframe>
-        </div>
-        <details style="margin-top:16px">
-          <summary>View generated HTML code</summary>
-          <pre id="nsiWebsiteCode" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto;padding:14px;border-radius:10px;background:#111827;color:#e5e7eb"></pre>
-        </details>
-      </div>`;
-    panel.appendChild(app);
-
-    let generatedCode = "";
-    const $ = id => document.getElementById(id);
-    const status = $("nsiWebsiteStatus");
-    const generate = $("nsiWebsiteGenerate");
-    const download = $("nsiWebsiteDownload");
-    const previewButton = $("nsiWebsitePreviewBtn");
-    const codeBox = $("nsiWebsiteCode");
-    const preview = $("nsiWebsitePreview");
-
-    function updatePreview() {
-      if (!generatedCode) return;
-      preview.srcdoc = generatedCode;
-      status.textContent = "Preview updated. Check the layout on desktop and mobile.";
-    }
-
-    previewButton.addEventListener("click", updatePreview);
-    download.addEventListener("click", () => {
-      if (!generatedCode) return;
-      const blob = new Blob([generatedCode], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "next-si-generated-website.html";
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
-    });
-
-    generate.addEventListener("click", async () => {
-      const purpose = $("nsiWebsitePurpose").value.trim();
-      const features = $("nsiWebsiteFeatures").value.trim();
-      const type = $("nsiWebsiteType").value;
-      const style = $("nsiWebsiteStyle").value;
-      if (!purpose) {
-        status.textContent = "पहले वेबसाइट का उद्देश्य और विवरण लिखें।";
-        return;
-      }
-
-      const language = localStorage.getItem("nextSILanguage") || "en";
-      const languageNames = { en:"English", hi:"Hindi", bn:"Bengali", ta:"Tamil", te:"Telugu", ur:"Urdu", es:"Spanish", fr:"French", ar:"Arabic" };
-      const outputLanguage = languageNames[language] || language;
-      const instruction =
-        "You are Next SI Website Development Studio. Generate one complete, self-contained, responsive website as valid HTML. Put CSS inside a style tag and JavaScript inside a script tag. Return ONLY the complete HTML source, without Markdown fences or explanations. Make the design polished, accessible, mobile responsive, and suitable for the requested purpose. Use semantic HTML, clear navigation, responsive layout, and working front-end interactions where appropriate. Do not invent real business contact details, payment integrations, or backend services. If a feature needs a backend, create a clearly labelled front-end demo only. Avoid external paid APIs and unnecessary dependencies. Use the visitor's selected language for visible website text: " + outputLanguage +
-        ". Website type: " + type +
-        ". Design style: " + style +
-        ". Website brief: " + purpose +
-        ". Required sections/features: " + (features || "Choose suitable sections based on the brief.") +
-        ". Keep the code reasonably compact and ensure all tags are properly closed.";
-
-      if (instruction.length > 3950) {
-        status.textContent = "Request is too long. Please shorten the website description.";
-        return;
-      }
-
-      generate.disabled = true;
-      download.disabled = true;
-      previewButton.disabled = true;
-      status.textContent = "Next SI Worker वेबसाइट का कोड तैयार कर रहा है…";
-      codeBox.textContent = "";
-      try {
-        const response = await fetch(WORKER_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: instruction, language, memories: [], toolId: "website-generator" })
-        });
-        const raw = await response.text();
-        let data;
-        try { data = JSON.parse(raw); }
-        catch { throw new Error("Worker ने valid JSON response नहीं दिया।"); }
-        if (!response.ok) throw new Error(data.error || data.details || ("Worker request failed (" + response.status + ")"));
-
-        const answer = String(data.answer ?? data.response ?? data.output ?? data.text ?? "").trim();
-        generatedCode = cleanCode(answer);
-        if (!generatedCode || !/<html[\s>]/i.test(generatedCode)) {
-          throw new Error("Worker से complete HTML code नहीं मिला। कृपया prompt बदलकर दोबारा कोशिश करें।");
-        }
-
-        codeBox.textContent = generatedCode;
-        download.disabled = false;
-        previewButton.disabled = false;
-        updatePreview();
-        status.textContent = "Website code तैयार है। Preview देखें या HTML डाउनलोड करें।";
-      } catch (error) {
-        generatedCode = "";
-        status.textContent = "Website generate नहीं हो पाई: " + (error.message || "Please try again.");
-      } finally {
-        generate.disabled = false;
-      }
-    });
-  }
-
-  const previousOpenTool = window.openTool;
-  window.openTool = function(toolId) {
-    if (typeof previousOpenTool === "function") previousOpenTool.apply(this, arguments);
-    if (toolId === "website-generator") renderWebsiteGenerator();
-    else document.getElementById("nsiWebsiteGeneratorApp")?.remove();
-  };
-})();
-</script>
 
 </body></html>`;$('nsiCodePreview').srcdoc=doc;};
  window.nsiTextAction=action=>{const v=$('nsiTextInput').value;let out='';if(action==='count')out=`Words: ${(v.trim().match(/\S+/g)||[]).length}\nCharacters: ${v.length}\nCharacters (no spaces): ${v.replace(/\s/g,'').length}\nLines: ${v? v.split(/\r?\n/).length:0}`;if(action==='upper')out=v.toLocaleUpperCase();if(action==='lower')out=v.toLocaleLowerCase();if(action==='clean')out=v.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();set(out);};
@@ -6431,6 +6255,183 @@ else setTimeout(()=>setNextSILanguage(getNextSILanguage()),0);
   };
   const previousBack = window.backToTools;
   if (typeof previousBack === "function") window.backToTools = function() { stopVideoPolling(); activeVideoId = null; return previousBack.apply(this, arguments); };
+})();
+</script>
+<script id="nsi-website-generator-worker">
+(() => {
+  "use strict";
+  const WORKER_URL = "https://next-si-ai.kamleshsaini941320.workers.dev/";
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+  }
+
+  function cleanCode(value) {
+    let code = String(value || "").trim();
+    code = code.replace(/^```(?:html)?\s*/i, "").replace(/\s*```$/, "");
+    return code.trim();
+  }
+
+  function renderWebsiteGenerator() {
+    const panel = document.querySelector("#toolWorkspace .tool-panel");
+    if (!panel) return;
+    panel.querySelector("#nsiWebsiteGeneratorApp")?.remove();
+
+    const app = document.createElement("div");
+    app.id = "nsiWebsiteGeneratorApp";
+    app.className = "nsi-tool-app";
+    app.innerHTML = `
+      <div class="document-tool-form">
+        <label for="nsiWebsitePurpose">What website do you want to build?</label>
+        <textarea id="nsiWebsitePurpose" maxlength="1800" rows="4"
+          placeholder="Example: Create a modern portfolio website for a photographer..."></textarea>
+
+        <div class="nsi-tool-row">
+          <label for="nsiWebsiteType">Website type
+            <select id="nsiWebsiteType">
+              <option>Portfolio</option>
+              <option>Business</option>
+              <option>Education</option>
+              <option>Blog</option>
+              <option>Landing page</option>
+              <option>Online store layout (demo only)</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label for="nsiWebsiteStyle">Design style
+            <select id="nsiWebsiteStyle">
+              <option>Modern and professional</option>
+              <option>Futuristic</option>
+              <option>Minimal</option>
+              <option>Creative and colorful</option>
+              <option>Elegant</option>
+            </select>
+          </label>
+        </div>
+
+        <label for="nsiWebsiteFeatures">Required sections or features (optional)</label>
+        <textarea id="nsiWebsiteFeatures" maxlength="900" rows="3"
+          placeholder="Example: Home, About, Services, Contact form, mobile responsive..."></textarea>
+
+        <div class="document-tool-actions">
+          <button type="button" id="nsiWebsiteGenerate">Generate Website Code</button>
+          <button type="button" class="secondary" id="nsiWebsiteDownload" disabled>Download HTML</button>
+          <button type="button" class="secondary" id="nsiWebsitePreviewBtn" disabled>Update Preview</button>
+        </div>
+        <p class="document-tool-hint" id="nsiWebsiteStatus" role="status" aria-live="polite">
+          Ready. Your request will be sent to the Next SI Worker for AI generation.
+        </p>
+        <div class="nsi-website-preview-wrap">
+          <h3>Website Preview</h3>
+          <iframe id="nsiWebsitePreview" title="Generated website preview"
+            sandbox="allow-scripts" referrerpolicy="no-referrer"
+            style="width:100%;min-height:420px;border:1px solid #64748b;border-radius:12px;background:#fff"></iframe>
+        </div>
+        <details style="margin-top:16px">
+          <summary>View generated HTML code</summary>
+          <pre id="nsiWebsiteCode" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto;padding:14px;border-radius:10px;background:#111827;color:#e5e7eb"></pre>
+        </details>
+      </div>`;
+    panel.appendChild(app);
+
+    let generatedCode = "";
+    const $ = id => document.getElementById(id);
+    const status = $("nsiWebsiteStatus");
+    const generate = $("nsiWebsiteGenerate");
+    const download = $("nsiWebsiteDownload");
+    const previewButton = $("nsiWebsitePreviewBtn");
+    const codeBox = $("nsiWebsiteCode");
+    const preview = $("nsiWebsitePreview");
+
+    function updatePreview() {
+      if (!generatedCode) return;
+      preview.srcdoc = generatedCode;
+      status.textContent = "Preview updated. Check the layout on desktop and mobile.";
+    }
+
+    previewButton.addEventListener("click", updatePreview);
+    download.addEventListener("click", () => {
+      if (!generatedCode) return;
+      const blob = new Blob([generatedCode], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "next-si-generated-website.html";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    });
+
+    generate.addEventListener("click", async () => {
+      const purpose = $("nsiWebsitePurpose").value.trim();
+      const features = $("nsiWebsiteFeatures").value.trim();
+      const type = $("nsiWebsiteType").value;
+      const style = $("nsiWebsiteStyle").value;
+      if (!purpose) {
+        status.textContent = "पहले वेबसाइट का उद्देश्य और विवरण लिखें।";
+        return;
+      }
+
+      const language = localStorage.getItem("nextSILanguage") || "en";
+      const languageNames = { en:"English", hi:"Hindi", bn:"Bengali", ta:"Tamil", te:"Telugu", ur:"Urdu", es:"Spanish", fr:"French", ar:"Arabic" };
+      const outputLanguage = languageNames[language] || language;
+      const instruction =
+        "You are Next SI Website Development Studio. Generate one complete, self-contained, responsive website as valid HTML. Put CSS inside a style tag and JavaScript inside a script tag. Return ONLY the complete HTML source, without Markdown fences or explanations. Make the design polished, accessible, mobile responsive, and suitable for the requested purpose. Use semantic HTML, clear navigation, responsive layout, and working front-end interactions where appropriate. Do not invent real business contact details, payment integrations, or backend services. If a feature needs a backend, create a clearly labelled front-end demo only. Avoid external paid APIs and unnecessary dependencies. Use the visitor's selected language for visible website text: " + outputLanguage +
+        ". Website type: " + type +
+        ". Design style: " + style +
+        ". Website brief: " + purpose +
+        ". Required sections/features: " + (features || "Choose suitable sections based on the brief.") +
+        ". Keep the code reasonably compact and ensure all tags are properly closed.";
+
+      if (instruction.length > 3950) {
+        status.textContent = "Request is too long. Please shorten the website description.";
+        return;
+      }
+
+      generate.disabled = true;
+      download.disabled = true;
+      previewButton.disabled = true;
+      status.textContent = "Next SI Worker वेबसाइट का कोड तैयार कर रहा है…";
+      codeBox.textContent = "";
+      try {
+        const response = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: instruction, language, memories: [], toolId: "website-generator" })
+        });
+        const raw = await response.text();
+        let data;
+        try { data = JSON.parse(raw); }
+        catch { throw new Error("Worker ने valid JSON response नहीं दिया।"); }
+        if (!response.ok) throw new Error(data.error || data.details || ("Worker request failed (" + response.status + ")"));
+
+        const answer = String(data.answer ?? data.response ?? data.output ?? data.text ?? "").trim();
+        generatedCode = cleanCode(answer);
+        if (!generatedCode || !/<html[\s>]/i.test(generatedCode)) {
+          throw new Error("Worker से complete HTML code नहीं मिला। कृपया prompt बदलकर दोबारा कोशिश करें।");
+        }
+
+        codeBox.textContent = generatedCode;
+        download.disabled = false;
+        previewButton.disabled = false;
+        updatePreview();
+        status.textContent = "Website code तैयार है। Preview देखें या HTML डाउनलोड करें।";
+      } catch (error) {
+        generatedCode = "";
+        status.textContent = "Website generate नहीं हो पाई: " + (error.message || "Please try again.");
+      } finally {
+        generate.disabled = false;
+      }
+    });
+  }
+
+  const previousOpenTool = window.openTool;
+  window.openTool = function(toolId) {
+    if (typeof previousOpenTool === "function") previousOpenTool.apply(this, arguments);
+    if (toolId === "website-generator") renderWebsiteGenerator();
+    else document.getElementById("nsiWebsiteGeneratorApp")?.remove();
+  };
 })();
 </script>
 </body>
