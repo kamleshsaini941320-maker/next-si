@@ -144,7 +144,6 @@ header p {
     padding: 12px 10px;
     font-size: 13px;
   }
-
 .main {
   display: flex;
   flex-direction: column;
@@ -6744,7 +6743,7 @@ if(typeof nsiOriginalOpenTool==="function"){
 
 \n
 
-<script>document.getElementById("nsiHomeYear")&&(document.getElementById("nsiHomeYear").textContent=new Date().getFullYear());</script>
+
 </body></html>`;$('nsiCodePreview').srcdoc=doc;};
  window.nsiTextAction=action=>{const v=$('nsiTextInput').value;let out='';if(action==='count')out=`Words: ${(v.trim().match(/\S+/g)||[]).length}\nCharacters: ${v.length}\nCharacters (no spaces): ${v.replace(/\s/g,'').length}\nLines: ${v? v.split(/\r?\n/).length:0}`;if(action==='upper')out=v.toLocaleUpperCase();if(action==='lower')out=v.toLocaleLowerCase();if(action==='clean')out=v.replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();set(out);};
  window.nsiBuildQuiz=()=>{const lines=$('nsiQuizInput').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),items=lines.map(x=>x.split('|')).filter(x=>x.length>=2).map(x=>({q:x[0].trim(),a:x.slice(1).join('|').trim()}));const out=$('nsiQuizOut');if(!items.length){out.textContent='Add lines in Question | Answer format.';return;}out.innerHTML=items.map((x,i)=>`<label>${i+1}. ${esc(x.q)}<input data-answer="${esc(x.a)}" placeholder="Your answer"></label>`).join('')+`<button onclick="nsiCheckQuiz()">Check answers</button><p id="nsiQuizScore"></p>`;};
